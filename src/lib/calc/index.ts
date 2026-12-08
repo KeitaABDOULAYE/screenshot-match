@@ -1,0 +1,16 @@
+/** Catalogue des modules de dimensionnement (titre, description, adresse). */
+export const CALCS = [
+  { kind: "bilan-puissance", path: "/dimensionnement/bilan-puissance", title: "Bilan de puissance", description: "Récepteurs, coefficients ku et ks, puissance totale et puissance appelée." },
+  { kind: "cables", path: "/dimensionnement/cables", title: "Câbles", description: "Section normalisée, courant admissible, mode de pose, température, chute de tension." },
+  { kind: "protections", path: "/dimensionnement/protections", title: "Protections", description: "Disjoncteurs, différentiels, fusibles, courbes et coordination avec le câble." },
+  { kind: "chute-tension", path: "/dimensionnement/chute-tension", title: "Chute de tension", description: "Monophasé et triphasé, résultat en volts et en pourcentage, comparaison à la limite." },
+  { kind: "moteurs", path: "/dimensionnement/moteurs", title: "Moteurs", description: "Intensité nominale, protections et câble d'alimentation." },
+  { kind: "terre", path: "/dimensionnement/terre", title: "Mise à la terre", description: "Résistance de terre estimée et vérification de sécurité." },
+  { kind: "eclairage", path: "/dimensionnement/eclairage", title: "Éclairage", description: "Nombre de luminaires et puissance totale selon le local." },
+] as const;
+
+export type CalcKind = (typeof CALCS)[number]["kind"];
+
+export function calcMeta(kind: string) {
+  return CALCS.find((c) => c.kind === kind);
+}

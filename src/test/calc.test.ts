@@ -1,0 +1,100 @@
+import { describe, expect, it } from "vitest";
+
+import { sizeCable } from "@/lib/calc/cable";
+import { earthResistance, maxEarthResistance } from "@/lib/calc/earthing";
+import { luminaireCount } from "@/lib/calc/lighting";
+import { motorCurrent } from "@/lib/calc/motor";
+import { powerBalance } from "@/lib/calc/power-balance";
+import { fuseK3, selectProtection } from "@/lib/calc/protection";
+import { tempFactor } from "@/lib/calc/tables";
+import { voltageDrop } from "@/lib/calc/voltage-drop";
+import { isProActive, PRO_PRICE_FCFA, TRIAL_DAYS } from "@/lib/plan";
+
+describe("chute de tension", () => {
+  it("monophasé : ΔU = 2 × Ib × L × ρ1/S à cos φ = 1", () => {
+    const d = voltageDrop({ system: "mono", voltage: 230, current: 16, length: 20, section: 2.5, material: "cu", cosphi: 1 });
+    expect(d.dU).toBeCloseTo(5.76, 2);
+    expect(d.pct).toBeCloseTo(2.504, 2);
+  });
+  it("triphasé : facteur √3 et réactance prise en compte", () => {
+    const d = voltageDrop({ system: "tri", voltage: 400, current: 100, length: 50, section: 35, material: "cu", cosphi: 0.8 });
+    expect(d.dU).toBeCloseTo(Math.sqrt(3) * 100 * 50 * ((0.0225 / 35) * 0.8 + 0.00008 * 0.6), 6);
+  });
+});
+
+describe("câbles", () => {
+  const base = { system: "mono", voltage: 230, cosphi: 1, material: "cu", insulation: "pvc", method: "B", ambient: 30, grouped: 1, maxDropPct: 5 } as const;
+  it("20 A sur 15 m en pose B1 : 2,5 mm² (24 A admissibles), calibre 20 A", () => {
+    const r = sizeCable({ ...base, current: 20, length: 15 });
+    expect(r.In).toBe(20);
+    expect(r.section).toBe(2.5);
+    expect(r.governing).toBe("thermique");
+  });
+  it("augmente la section quand la chute de tension dépasse la limite", () => {
+    const r = sizeCable({ ...base, current: 16, length: 80 });
+    expect(r.thermalSection).toBe(1.5);
+    expect(r.section).toBe(6);
+    expect(r.pct).toBeLessThanOrEqual(5);
+    expect(r.governing).toBe("chute de tension");
+  });
+  it("facteur de température PVC à 40 °C ≈ 0,87 ; PR ≈ 0,91", () => {
+    expect(tempFactor("pvc", "B", 40)).toBeCloseTo(0.87, 2);
+    expect(tempFactor("pr", "B", 40)).toBeCloseTo(0.91, 2);
+    expect(tempFactor("pvc", "B", 30)).toBe(1);
+  });
+});
+
+describe("protections", () => {
+  it("disjoncteur : In ≤ Iz", () => {
+    expect(selectProtection(14, 21, false)).toMatchObject({ In: 16, coordinated: true });
+    expect(selectProtection(18, 17.5, false)).toMatchObject({ In: 20, coordinated: false });
+  });
+  it("fusible gG : In × k3 ≤ Iz avec k3 = 1,31 sous 16 A et 1,10 au-delà", () => {
+    expect(fuseK3(10)).toBe(1.31);
+    expect(fuseK3(16)).toBe(1.1);
+    expect(selectProtection(15, 17, true).coordinated).toBe(false);
+    expect(selectProtection(15, 18, true).coordinated).toBe(true);
+  });
+});
+
+describe("moteur, terre, éclairage, bilan", () => {
+  it("moteur triphasé 7,5 kW 400 V η 0,88 cos φ 0,85 ≈ 14,5 A", () => {
+    expect(motorCurrent("tri", 400, 7.5, 0.88, 0.85)).toBeCloseTo(14.47, 1);
+  });
+  it("terre : piquet R = ρ/L, boucle R = 2ρ/L, RA max = UL / IΔn", () => {
+    expect(earthResistance("piquet", 100, 2)).toBe(50);
+    expect(earthResistance("piquet", 100, 2, 2)).toBe(25);
+    expect(earthResistance("boucle", 100, 40)).toBe(5);
+    expect(maxEarthResistance(50, 500)).toBe(100);
+    expect(maxEarthResistance(50, 30)).toBeCloseTo(1666.67, 1);
+  });
+  it("éclairage : N = E × S / (Φ × U × Fm) arrondi au supérieur", () => {
+    expect(luminaireCount(500, 40, 3600, 0.5, 0.8)).toBe(14);
+    expect(luminaireCount(100, 36, 3600, 0.5, 0.5)).toBe(4);
+  });
+  it("bilan de puissance : ku par récepteur puis ks global", () => {
+    const b = powerBalance("tri", 400, 0.8, [
+      { name: "a", power: 10, qty: 1, cosphi: 1, ku: 1 },
+      { name: "b", power: 5, qty: 2, cosphi: 0.8, ku: 0.5 },
+    ]);
+    expect(b.installed).toBe(20);
+    expect(b.used).toBe(15);
+    expect(b.p).toBeCloseTo(12, 6);
+    expect(b.q).toBeCloseTo(3, 6);
+    expect(b.current).toBeCloseTo((Math.sqrt(153) * 1000) / (Math.sqrt(3) * 400), 6);
+  });
+});
+
+describe("offre PRO", () => {
+  it("1 000 FCFA par mois, essai de 7 jours", () => {
+    expect(PRO_PRICE_FCFA).toBe(1000);
+    expect(TRIAL_DAYS).toBe(7);
+  });
+  it("PRO actif pendant l'essai, inactif ensuite", () => {
+    const now = new Date("2026-12-08T12:00:00Z");
+    expect(isProActive({ trial_ends_at: "2026-12-10T00:00:00Z", pro_until: null }, now)).toBe(true);
+    expect(isProActive({ trial_ends_at: "2026-12-01T00:00:00Z", pro_until: null }, now)).toBe(false);
+    expect(isProActive({ trial_ends_at: null, pro_until: "2027-01-01T00:00:00Z" }, now)).toBe(true);
+    expect(isProActive(null, now)).toBe(false);
+  });
+});
