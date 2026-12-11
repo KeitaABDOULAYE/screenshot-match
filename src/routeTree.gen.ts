@@ -10,33 +10,333 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AbonnementRouteImport } from './routes/abonnement'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BibliothequeRouteImport } from './routes/bibliotheque'
+import { Route as CalculatricesRouteImport } from './routes/calculatrices'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SchemasRouteImport } from './routes/schemas'
+import { Route as AuthenticatedCompteRouteImport } from './routes/_authenticated/compte'
+import { Route as DimensionnementIndexRouteImport } from './routes/dimensionnement.index'
+import { Route as DimensionnementBilanPuissanceRouteImport } from './routes/dimensionnement.bilan-puissance'
+import { Route as DimensionnementCablesRouteImport } from './routes/dimensionnement.cables'
+import { Route as DimensionnementChuteTensionRouteImport } from './routes/dimensionnement.chute-tension'
+import { Route as DimensionnementEclairageRouteImport } from './routes/dimensionnement.eclairage'
+import { Route as DimensionnementMoteursRouteImport } from './routes/dimensionnement.moteurs'
+import { Route as DimensionnementProtectionsRouteImport } from './routes/dimensionnement.protections'
+import { Route as DimensionnementTerreRouteImport } from './routes/dimensionnement.terre'
+import { Route as FormationIndexRouteImport } from './routes/formation.index'
+import { Route as FormationExercicesRouteImport } from './routes/formation.exercices'
+import { Route as FormationFormulesRouteImport } from './routes/formation.formules'
+import { Route as FormationQuizRouteImport } from './routes/formation.quiz'
+import { Route as AuthenticatedProjetsIndexRouteImport } from './routes/_authenticated/projets.index'
+import { Route as AuthenticatedProjetsIdRouteImport } from './routes/_authenticated/projets.$id'
+import { Route as FormationCoursSlugRouteImport } from './routes/formation.cours.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AbonnementRoute = AbonnementRouteImport.update({
+  id: '/abonnement',
+  path: '/abonnement',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BibliothequeRoute = BibliothequeRouteImport.update({
+  id: '/bibliotheque',
+  path: '/bibliotheque',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalculatricesRoute = CalculatricesRouteImport.update({
+  id: '/calculatrices',
+  path: '/calculatrices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchemasRoute = SchemasRouteImport.update({
+  id: '/schemas',
+  path: '/schemas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCompteRoute = AuthenticatedCompteRouteImport.update({
+  id: '/compte',
+  path: '/compte',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const DimensionnementIndexRoute = DimensionnementIndexRouteImport.update({
+  id: '/dimensionnement/',
+  path: '/dimensionnement/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DimensionnementBilanPuissanceRoute =
+  DimensionnementBilanPuissanceRouteImport.update({
+    id: '/dimensionnement/bilan-puissance',
+    path: '/dimensionnement/bilan-puissance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DimensionnementCablesRoute = DimensionnementCablesRouteImport.update({
+  id: '/dimensionnement/cables',
+  path: '/dimensionnement/cables',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DimensionnementChuteTensionRoute =
+  DimensionnementChuteTensionRouteImport.update({
+    id: '/dimensionnement/chute-tension',
+    path: '/dimensionnement/chute-tension',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DimensionnementEclairageRoute =
+  DimensionnementEclairageRouteImport.update({
+    id: '/dimensionnement/eclairage',
+    path: '/dimensionnement/eclairage',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DimensionnementMoteursRoute = DimensionnementMoteursRouteImport.update({
+  id: '/dimensionnement/moteurs',
+  path: '/dimensionnement/moteurs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DimensionnementProtectionsRoute =
+  DimensionnementProtectionsRouteImport.update({
+    id: '/dimensionnement/protections',
+    path: '/dimensionnement/protections',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DimensionnementTerreRoute = DimensionnementTerreRouteImport.update({
+  id: '/dimensionnement/terre',
+  path: '/dimensionnement/terre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormationIndexRoute = FormationIndexRouteImport.update({
+  id: '/formation/',
+  path: '/formation/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormationExercicesRoute = FormationExercicesRouteImport.update({
+  id: '/formation/exercices',
+  path: '/formation/exercices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormationFormulesRoute = FormationFormulesRouteImport.update({
+  id: '/formation/formules',
+  path: '/formation/formules',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormationQuizRoute = FormationQuizRouteImport.update({
+  id: '/formation/quiz',
+  path: '/formation/quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedProjetsIndexRoute =
+  AuthenticatedProjetsIndexRouteImport.update({
+    id: '/projets/',
+    path: '/projets/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedProjetsIdRoute = AuthenticatedProjetsIdRouteImport.update({
+  id: '/projets/$id',
+  path: '/projets/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const FormationCoursSlugRoute = FormationCoursSlugRouteImport.update({
+  id: '/formation/cours/$slug',
+  path: '/formation/cours/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/abonnement': typeof AbonnementRoute
+  '/auth': typeof AuthRoute
+  '/bibliotheque': typeof BibliothequeRoute
+  '/calculatrices': typeof CalculatricesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/schemas': typeof SchemasRoute
+  '/compte': typeof AuthenticatedCompteRoute
+  '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
+  '/dimensionnement/cables': typeof DimensionnementCablesRoute
+  '/dimensionnement/chute-tension': typeof DimensionnementChuteTensionRoute
+  '/dimensionnement/eclairage': typeof DimensionnementEclairageRoute
+  '/dimensionnement/moteurs': typeof DimensionnementMoteursRoute
+  '/dimensionnement/protections': typeof DimensionnementProtectionsRoute
+  '/dimensionnement/terre': typeof DimensionnementTerreRoute
+  '/formation/exercices': typeof FormationExercicesRoute
+  '/formation/formules': typeof FormationFormulesRoute
+  '/formation/quiz': typeof FormationQuizRoute
+  '/dimensionnement/': typeof DimensionnementIndexRoute
+  '/formation/': typeof FormationIndexRoute
+  '/projets/$id': typeof AuthenticatedProjetsIdRoute
+  '/formation/cours/$slug': typeof FormationCoursSlugRoute
+  '/projets/': typeof AuthenticatedProjetsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/abonnement': typeof AbonnementRoute
+  '/auth': typeof AuthRoute
+  '/bibliotheque': typeof BibliothequeRoute
+  '/calculatrices': typeof CalculatricesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/schemas': typeof SchemasRoute
+  '/compte': typeof AuthenticatedCompteRoute
+  '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
+  '/dimensionnement/cables': typeof DimensionnementCablesRoute
+  '/dimensionnement/chute-tension': typeof DimensionnementChuteTensionRoute
+  '/dimensionnement/eclairage': typeof DimensionnementEclairageRoute
+  '/dimensionnement/moteurs': typeof DimensionnementMoteursRoute
+  '/dimensionnement/protections': typeof DimensionnementProtectionsRoute
+  '/dimensionnement/terre': typeof DimensionnementTerreRoute
+  '/formation/exercices': typeof FormationExercicesRoute
+  '/formation/formules': typeof FormationFormulesRoute
+  '/formation/quiz': typeof FormationQuizRoute
+  '/dimensionnement': typeof DimensionnementIndexRoute
+  '/formation': typeof FormationIndexRoute
+  '/projets/$id': typeof AuthenticatedProjetsIdRoute
+  '/formation/cours/$slug': typeof FormationCoursSlugRoute
+  '/projets': typeof AuthenticatedProjetsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/abonnement': typeof AbonnementRoute
+  '/auth': typeof AuthRoute
+  '/bibliotheque': typeof BibliothequeRoute
+  '/calculatrices': typeof CalculatricesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/schemas': typeof SchemasRoute
+  '/_authenticated/compte': typeof AuthenticatedCompteRoute
+  '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
+  '/dimensionnement/cables': typeof DimensionnementCablesRoute
+  '/dimensionnement/chute-tension': typeof DimensionnementChuteTensionRoute
+  '/dimensionnement/eclairage': typeof DimensionnementEclairageRoute
+  '/dimensionnement/moteurs': typeof DimensionnementMoteursRoute
+  '/dimensionnement/protections': typeof DimensionnementProtectionsRoute
+  '/dimensionnement/terre': typeof DimensionnementTerreRoute
+  '/formation/exercices': typeof FormationExercicesRoute
+  '/formation/formules': typeof FormationFormulesRoute
+  '/formation/quiz': typeof FormationQuizRoute
+  '/dimensionnement/': typeof DimensionnementIndexRoute
+  '/formation/': typeof FormationIndexRoute
+  '/_authenticated/projets/$id': typeof AuthenticatedProjetsIdRoute
+  '/formation/cours/$slug': typeof FormationCoursSlugRoute
+  '/_authenticated/projets/': typeof AuthenticatedProjetsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/abonnement'
+    | '/auth'
+    | '/bibliotheque'
+    | '/calculatrices'
+    | '/reset-password'
+    | '/schemas'
+    | '/compte'
+    | '/dimensionnement/bilan-puissance'
+    | '/dimensionnement/cables'
+    | '/dimensionnement/chute-tension'
+    | '/dimensionnement/eclairage'
+    | '/dimensionnement/moteurs'
+    | '/dimensionnement/protections'
+    | '/dimensionnement/terre'
+    | '/formation/exercices'
+    | '/formation/formules'
+    | '/formation/quiz'
+    | '/dimensionnement/'
+    | '/formation/'
+    | '/projets/$id'
+    | '/formation/cours/$slug'
+    | '/projets/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/abonnement'
+    | '/auth'
+    | '/bibliotheque'
+    | '/calculatrices'
+    | '/reset-password'
+    | '/schemas'
+    | '/compte'
+    | '/dimensionnement/bilan-puissance'
+    | '/dimensionnement/cables'
+    | '/dimensionnement/chute-tension'
+    | '/dimensionnement/eclairage'
+    | '/dimensionnement/moteurs'
+    | '/dimensionnement/protections'
+    | '/dimensionnement/terre'
+    | '/formation/exercices'
+    | '/formation/formules'
+    | '/formation/quiz'
+    | '/dimensionnement'
+    | '/formation'
+    | '/projets/$id'
+    | '/formation/cours/$slug'
+    | '/projets'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/abonnement'
+    | '/auth'
+    | '/bibliotheque'
+    | '/calculatrices'
+    | '/reset-password'
+    | '/schemas'
+    | '/_authenticated/compte'
+    | '/dimensionnement/bilan-puissance'
+    | '/dimensionnement/cables'
+    | '/dimensionnement/chute-tension'
+    | '/dimensionnement/eclairage'
+    | '/dimensionnement/moteurs'
+    | '/dimensionnement/protections'
+    | '/dimensionnement/terre'
+    | '/formation/exercices'
+    | '/formation/formules'
+    | '/formation/quiz'
+    | '/dimensionnement/'
+    | '/formation/'
+    | '/_authenticated/projets/$id'
+    | '/formation/cours/$slug'
+    | '/_authenticated/projets/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AbonnementRoute: typeof AbonnementRoute
+  AuthRoute: typeof AuthRoute
+  BibliothequeRoute: typeof BibliothequeRoute
+  CalculatricesRoute: typeof CalculatricesRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SchemasRoute: typeof SchemasRoute
+  DimensionnementBilanPuissanceRoute: typeof DimensionnementBilanPuissanceRoute
+  DimensionnementCablesRoute: typeof DimensionnementCablesRoute
+  DimensionnementChuteTensionRoute: typeof DimensionnementChuteTensionRoute
+  DimensionnementEclairageRoute: typeof DimensionnementEclairageRoute
+  DimensionnementMoteursRoute: typeof DimensionnementMoteursRoute
+  DimensionnementProtectionsRoute: typeof DimensionnementProtectionsRoute
+  DimensionnementTerreRoute: typeof DimensionnementTerreRoute
+  FormationExercicesRoute: typeof FormationExercicesRoute
+  FormationFormulesRoute: typeof FormationFormulesRoute
+  FormationQuizRoute: typeof FormationQuizRoute
+  DimensionnementIndexRoute: typeof DimensionnementIndexRoute
+  FormationIndexRoute: typeof FormationIndexRoute
+  FormationCoursSlugRoute: typeof FormationCoursSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +348,207 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/abonnement': {
+      id: '/abonnement'
+      path: '/abonnement'
+      fullPath: '/abonnement'
+      preLoaderRoute: typeof AbonnementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bibliotheque': {
+      id: '/bibliotheque'
+      path: '/bibliotheque'
+      fullPath: '/bibliotheque'
+      preLoaderRoute: typeof BibliothequeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calculatrices': {
+      id: '/calculatrices'
+      path: '/calculatrices'
+      fullPath: '/calculatrices'
+      preLoaderRoute: typeof CalculatricesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schemas': {
+      id: '/schemas'
+      path: '/schemas'
+      fullPath: '/schemas'
+      preLoaderRoute: typeof SchemasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/compte': {
+      id: '/_authenticated/compte'
+      path: '/compte'
+      fullPath: '/compte'
+      preLoaderRoute: typeof AuthenticatedCompteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/dimensionnement/': {
+      id: '/dimensionnement/'
+      path: '/dimensionnement'
+      fullPath: '/dimensionnement/'
+      preLoaderRoute: typeof DimensionnementIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dimensionnement/bilan-puissance': {
+      id: '/dimensionnement/bilan-puissance'
+      path: '/dimensionnement/bilan-puissance'
+      fullPath: '/dimensionnement/bilan-puissance'
+      preLoaderRoute: typeof DimensionnementBilanPuissanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dimensionnement/cables': {
+      id: '/dimensionnement/cables'
+      path: '/dimensionnement/cables'
+      fullPath: '/dimensionnement/cables'
+      preLoaderRoute: typeof DimensionnementCablesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dimensionnement/chute-tension': {
+      id: '/dimensionnement/chute-tension'
+      path: '/dimensionnement/chute-tension'
+      fullPath: '/dimensionnement/chute-tension'
+      preLoaderRoute: typeof DimensionnementChuteTensionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dimensionnement/eclairage': {
+      id: '/dimensionnement/eclairage'
+      path: '/dimensionnement/eclairage'
+      fullPath: '/dimensionnement/eclairage'
+      preLoaderRoute: typeof DimensionnementEclairageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dimensionnement/moteurs': {
+      id: '/dimensionnement/moteurs'
+      path: '/dimensionnement/moteurs'
+      fullPath: '/dimensionnement/moteurs'
+      preLoaderRoute: typeof DimensionnementMoteursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dimensionnement/protections': {
+      id: '/dimensionnement/protections'
+      path: '/dimensionnement/protections'
+      fullPath: '/dimensionnement/protections'
+      preLoaderRoute: typeof DimensionnementProtectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dimensionnement/terre': {
+      id: '/dimensionnement/terre'
+      path: '/dimensionnement/terre'
+      fullPath: '/dimensionnement/terre'
+      preLoaderRoute: typeof DimensionnementTerreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/formation/': {
+      id: '/formation/'
+      path: '/formation'
+      fullPath: '/formation/'
+      preLoaderRoute: typeof FormationIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/formation/exercices': {
+      id: '/formation/exercices'
+      path: '/formation/exercices'
+      fullPath: '/formation/exercices'
+      preLoaderRoute: typeof FormationExercicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/formation/formules': {
+      id: '/formation/formules'
+      path: '/formation/formules'
+      fullPath: '/formation/formules'
+      preLoaderRoute: typeof FormationFormulesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/formation/quiz': {
+      id: '/formation/quiz'
+      path: '/formation/quiz'
+      fullPath: '/formation/quiz'
+      preLoaderRoute: typeof FormationQuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/projets/': {
+      id: '/_authenticated/projets/'
+      path: '/projets'
+      fullPath: '/projets/'
+      preLoaderRoute: typeof AuthenticatedProjetsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/projets/$id': {
+      id: '/_authenticated/projets/$id'
+      path: '/projets/$id'
+      fullPath: '/projets/$id'
+      preLoaderRoute: typeof AuthenticatedProjetsIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/formation/cours/$slug': {
+      id: '/formation/cours/$slug'
+      path: '/formation/cours/$slug'
+      fullPath: '/formation/cours/$slug'
+      preLoaderRoute: typeof FormationCoursSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCompteRoute: typeof AuthenticatedCompteRoute
+  AuthenticatedProjetsIdRoute: typeof AuthenticatedProjetsIdRoute
+  AuthenticatedProjetsIndexRoute: typeof AuthenticatedProjetsIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCompteRoute: AuthenticatedCompteRoute,
+  AuthenticatedProjetsIdRoute: AuthenticatedProjetsIdRoute,
+  AuthenticatedProjetsIndexRoute: AuthenticatedProjetsIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AbonnementRoute: AbonnementRoute,
+  AuthRoute: AuthRoute,
+  BibliothequeRoute: BibliothequeRoute,
+  CalculatricesRoute: CalculatricesRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SchemasRoute: SchemasRoute,
+  DimensionnementBilanPuissanceRoute: DimensionnementBilanPuissanceRoute,
+  DimensionnementCablesRoute: DimensionnementCablesRoute,
+  DimensionnementChuteTensionRoute: DimensionnementChuteTensionRoute,
+  DimensionnementEclairageRoute: DimensionnementEclairageRoute,
+  DimensionnementMoteursRoute: DimensionnementMoteursRoute,
+  DimensionnementProtectionsRoute: DimensionnementProtectionsRoute,
+  DimensionnementTerreRoute: DimensionnementTerreRoute,
+  FormationExercicesRoute: FormationExercicesRoute,
+  FormationFormulesRoute: FormationFormulesRoute,
+  FormationQuizRoute: FormationQuizRoute,
+  DimensionnementIndexRoute: DimensionnementIndexRoute,
+  FormationIndexRoute: FormationIndexRoute,
+  FormationCoursSlugRoute: FormationCoursSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

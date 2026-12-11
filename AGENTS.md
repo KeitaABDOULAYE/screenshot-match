@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Every calculation lives in `src/lib/calc/<module>.ts` as a pure function plus a `CalcDef` returning a `Report` (summary, checks, steps, hypotheses, limits, references); pages render it through `CalcPage`/`ReportView`. Why: one report shape feeds the screen, saved projects and the PDF.
+- Reference tables (ampacities, ratings, factors) stay in `src/lib/calc/tables.ts` with their source cited. Why: results must be traceable, never invented.
+- New calculation rule = new case in `src/test/calc.test.ts`.
+- PRO access is decided by `public.is_pro()` in database policies; `isProActive` in `src/lib/plan.ts` only mirrors it for the UI. Why: the client must not be able to grant itself PRO.
+- No payment code or simulated payment until Wave / Orange Money is integrated.
+- Projects/account pages live under `src/routes/_authenticated/`; calculators stay public.
