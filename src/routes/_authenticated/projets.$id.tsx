@@ -41,7 +41,7 @@ function Page() {
 
   const update = useMutation({
     mutationFn: async (v: { name: string; description: string; installation: Installation }) => {
-      const { error } = await supabase.from("projects").update({ name: v.name, description: v.description, installation: v.installation as unknown as Json }).eq("id", id);
+      const { error } = await supabase.from("projects").update({ name: v.name, description: v.description, installation: v.installation as unknown as NonNullable<Json> }).eq("id", id);
       if (error) throw error;
     },
     onSuccess: async () => {

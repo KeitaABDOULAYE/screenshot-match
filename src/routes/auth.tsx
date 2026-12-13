@@ -47,7 +47,7 @@ function Page() {
     try {
       if (mode === "signin") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) return toast.error("E-mail ou mot de passe incorrect, ou adresse non confirmée.");
+        if (error) { toast.error("E-mail ou mot de passe incorrect, ou adresse non confirmée."); return; }
         await navigate({ to: "/projets" });
       } else if (mode === "signup") {
         const { data, error } = await supabase.auth.signUp({
@@ -55,12 +55,12 @@ function Page() {
           password,
           options: { emailRedirectTo: window.location.origin, data: profile },
         });
-        if (error) return toast.error("L'inscription a échoué. Vérifiez l'adresse et choisissez un mot de passe plus robuste.");
+        if (error) { toast.error("L'inscription a échoué. Vérifiez l'adresse et choisissez un mot de passe plus robuste."); return; }
         if (data.session) await navigate({ to: "/projets" });
         else setNotice("Compte créé. Ouvrez l'e-mail de confirmation que nous venons d'envoyer pour activer votre compte.");
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
-        if (error) return toast.error("L'envoi a échoué. Réessayez dans un instant.");
+        if (error) { toast.error("L'envoi a échoué. Réessayez dans un instant."); return; }
         setNotice("Si un compte existe pour cette adresse, un e-mail de réinitialisation vient d'être envoyé.");
       }
     } finally {

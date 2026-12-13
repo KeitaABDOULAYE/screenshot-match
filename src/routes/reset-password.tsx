@@ -32,7 +32,7 @@ function Page() {
             setBusy(true);
             const { error } = await supabase.auth.updateUser({ password });
             setBusy(false);
-            if (error) return toast.error("Le mot de passe n'a pas pu être modifié. Choisissez-en un plus robuste.");
+            if (error) { toast.error("Le mot de passe n'a pas pu être modifié. Choisissez-en un plus robuste."); return; }
             toast.success("Mot de passe modifié.");
             await navigate({ to: "/compte" });
           }}

@@ -29,7 +29,7 @@ function Page() {
     mutationFn: async (v: { name: string; description: string; installation: Installation }) => {
       const { data, error } = await supabase
         .from("projects")
-        .insert({ name: v.name, description: v.description, installation: v.installation as unknown as Json })
+        .insert({ name: v.name, description: v.description, installation: v.installation as unknown as NonNullable<Json> })
         .select("id")
         .single();
       if (error) throw error;

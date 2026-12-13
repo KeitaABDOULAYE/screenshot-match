@@ -79,7 +79,7 @@ export function CalcPage<T extends object>({ def, extra }: { def: CalcDef<T>; ex
       if (!editing || !report) return;
       const { error } = await supabase
         .from("calculations")
-        .update({ inputs: values as unknown as Json, report: { ...report, title: editing.title } as unknown as Json })
+        .update({ inputs: values as unknown as NonNullable<Json>, report: { ...report, title: editing.title } as unknown as NonNullable<Json> })
         .eq("id", editing.id);
       if (error) throw error;
     },
@@ -214,8 +214,8 @@ function SaveDialog({ report, inputs, kind, onClose }: { report: Report; inputs:
         project_id: id,
         kind,
         title: name,
-        inputs: inputs as unknown as Json,
-        report: { ...report, title: name } as unknown as Json,
+        inputs: inputs as unknown as NonNullable<Json>,
+        report: { ...report, title: name } as unknown as NonNullable<Json>,
       });
       if (error) throw error;
       return id;
