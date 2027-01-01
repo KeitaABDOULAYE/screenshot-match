@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Download, Plus, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 
@@ -64,6 +64,7 @@ function Page() {
   return (
     <div>
       <PageHeader eyebrow="Schémas" title="Schéma unifilaire d'un tableau" description="Décrivez les départs : le schéma se dessine au fur et à mesure. Les calibres et sections sont ceux que vous saisissez ; vérifiez-les avec les modules de dimensionnement.">
+        <Button variant="outline" asChild><Link to="/coffrets">Vue de face du coffret</Link></Button>
         <Button onClick={download}><Download /> Télécharger le schéma</Button>
       </PageHeader>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">

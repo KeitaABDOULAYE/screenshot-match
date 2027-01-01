@@ -190,7 +190,7 @@ export function CalcPage<T extends object>({ def, extra }: { def: CalcDef<T>; ex
   );
 }
 
-function SaveDialog({ report, inputs, kind, onClose }: { report: Report; inputs: object; kind: string; onClose: () => void }) {
+export function SaveDialog({ report, inputs, kind, onClose }: { report: Report; inputs: object; kind: string; onClose: () => void }) {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const projects = useQuery(projectsQuery);

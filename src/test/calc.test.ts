@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { sizeCable } from "@/lib/calc/cable";
+import { autoArrange, EMPTY_COFFRET, inspectCoffret } from "@/lib/calc/coffret";
 import { earthResistance, maxEarthResistance } from "@/lib/calc/earthing";
 import { luminaireCount } from "@/lib/calc/lighting";
 import { motorCurrent } from "@/lib/calc/motor";
@@ -96,5 +97,31 @@ describe("offre PRO", () => {
     expect(isProActive({ trial_ends_at: "2026-12-01T00:00:00Z", pro_until: null }, now)).toBe(false);
     expect(isProActive({ trial_ends_at: null, pro_until: "2027-01-01T00:00:00Z" }, now)).toBe(true);
     expect(isProActive(null, now)).toBe(false);
+  });
+});
+
+describe("implantation des coffrets", () => {
+  const device = { id: "Q1", name: "Appareil", reference: "Notice utilisateur", modules: 2, row: 1, start: 1, characteristics: "" };
+  it("calcule capacité, places libres et réserve arrondie au supérieur", () => {
+    expect(inspectCoffret({ ...EMPTY_COFFRET, devices: [device] })).toMatchObject({ capacity: 26, occupied: 2, free: 24, requiredFree: 6, reserveMet: true });
+  });
+  it("signale les chevauchements sans compter deux fois les mêmes places", () => {
+    const c = inspectCoffret({ ...EMPTY_COFFRET, devices: [device, { ...device, id: "Q2", start: 2 }] });
+    expect(c.occupied).toBe(3);
+    expect(c.issues.join(" ")).toContain("chevauchement");
+  });
+  it("signale les appareils hors coffret et réserve insuffisante", () => {
+    const c = inspectCoffret({ ...EMPTY_COFFRET, rows: 1, perRow: 2, devices: [{ ...device, start: 2 }] });
+    expect(c.issues.join(" ")).toContain("dépassement");
+    expect(inspectCoffret({ ...EMPTY_COFFRET, rows: 1, perRow: 2, devices: [device] }).reserveMet).toBe(false);
+  });
+  it("réorganise par rangées et refuse une capacité insuffisante", () => {
+    const v = { ...EMPTY_COFFRET, perRow: 3, devices: [device, { ...device, id: "Q2" }] };
+    expect(autoArrange(v).devices.map((d) => [d.row, d.start])).toEqual([[1, 1], [2, 1]]);
+    expect(() => autoArrange({ ...v, rows: 1 })).toThrow("Capacité insuffisante");
+  });
+  it("refuse les dimensions absentes et les repères dupliqués", () => {
+    expect(() => inspectCoffret({ ...EMPTY_COFFRET, devices: [{ ...device, modules: NaN }] })).toThrow("Largeur");
+    expect(() => inspectCoffret({ ...EMPTY_COFFRET, devices: [device, device] })).toThrow("uniques");
   });
 });
