@@ -20,6 +20,10 @@ describe('Quiz par thème',()=>{
   it('associe les cours fondamentaux aux bases',()=>{
     for(const slug of ['grandeurs-loi-ohm','puissances-alternatif','lois-kirchhoff','energie-electrique']) expect(courseQuizTheme(slug)).toBe('bases');
   });
+  it('associe les nouveaux fondamentaux aux bases et la plaque moteur à la commande',()=>{
+    for(const slug of ['circuits-serie-parallele','alternatif-sinusoidal','reseau-triphase-equilibre','facteur-puissance','mesures-electriques-principes']) expect(courseQuizTheme(slug)).toBe('bases');
+    expect(courseQuizTheme('lecture-plaque-moteur')).toBe('industrie');
+  });
   it('associe câbles, terre, protections, bilan et éclairage au dimensionnement',()=>{
     for(const slug of ['chute-de-tension','section-cable','protection-circuits','mise-a-la-terre','bilan-puissance','eclairage-methodologie']) expect(courseQuizTheme(slug)).toBe('dimensionnement');
   });

@@ -21,8 +21,8 @@ export function quizSelectionCount(counts:{theme:string;level:string;count:numbe
   return counts.filter(c=>(!filters.level || c.level===filters.level) && (!filters.theme || c.theme===filters.theme)).reduce((n,c)=>n+c.count,0);
 }
 export function courseQuizTheme(slug:string): QuizTheme {
-  if (['grandeurs-loi-ohm','puissances-alternatif','lois-kirchhoff','energie-electrique'].includes(slug)) return 'bases';
+  if (['grandeurs-loi-ohm','puissances-alternatif','lois-kirchhoff','energie-electrique','circuits-serie-parallele','alternatif-sinusoidal','reseau-triphase-equilibre','facteur-puissance','mesures-electriques-principes'].includes(slug)) return 'bases';
   if (['chute-de-tension','section-cable','protection-circuits','mise-a-la-terre','bilan-puissance','eclairage-methodologie'].includes(slug)) return 'dimensionnement';
-  if (['commande-demarrage-direct','commande-etoile-triangle','variateur-principes'].includes(slug)) return 'industrie';
+  if (['commande-demarrage-direct','commande-etoile-triangle','variateur-principes','lecture-plaque-moteur'].includes(slug)) return 'industrie';
   return '';
 }
