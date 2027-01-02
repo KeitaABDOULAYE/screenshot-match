@@ -6,7 +6,9 @@ import { earthResistance, maxEarthResistance } from "@/lib/calc/earthing";
 import { luminaireCount } from "@/lib/calc/lighting";
 import { motorCurrent } from "@/lib/calc/motor";
 import { generateInstallation, generatorReport } from "@/lib/calc/generator";
+import { generatorSchemaProposal } from '@/lib/calc/generator-schema';
 import { EMPTY_GENERATOR, type GeneratorInput } from "@/lib/generator-input";
+import { setPendingSchemaDraft, takePendingSchemaDraft } from '@/lib/pending-calc';
 import { powerBalance } from "@/lib/calc/power-balance";
 import { fuseK3, selectProtection } from "@/lib/calc/protection";
 import { tempFactor } from "@/lib/calc/tables";
@@ -407,5 +409,57 @@ describe('pré-dimensionnement des départs du générateur', () => {
     expect(report.steps.find(s => s.title === 'Câble C1 · Charge')?.detail).toContain('Relevé utilisateur');
     expect(report.limits.join(' ')).toContain('minima d’usage');
     expect(report.hypotheses.join(' ')).toContain('sans réduction par ku ou ks');
+  });
+});
+
+describe('schéma prévisionnel du générateur', () => {
+  const base: GeneratorInput = { ...EMPTY_GENERATOR, voltage: 230, earthing: 'TT', rooms: [{ id: 'r', name: 'Bureau', usage: '', surface: null }],
+    distribution: { general: 40, reference: 'Étude utilisateur', differentials: [{ id: 'ID0', rating: 40, sensitivity: 30, type: 'A', reference: 'Notice déclarée' }, { id: 'ID1', rating: 25, sensitivity: 30, type: 'AC', reference: 'Autre notice' }] },
+    equipment: [0,1].map(i => ({ id: `e${i}`, roomId: 'r', name: `Charge ${i}`, type: 'Équipement', quantity: 1, power: 2.3, cosphi: 1, ku: 1, supply: 'mono', price: null, distribution: { differentialId: `ID${i}`, phase: null }, cable: { length: 20, material: 'cu', insulation: 'pvc', method: 'B', ambient: 30, grouped: 1, maxDropPct: 3, reference: 'Relevé utilisateur' } })) };
+  it('conserve tous les départs et reprend sections, calibres et groupes déclarés sans valeurs d’exemple', () => {
+    const p = generatorSchemaProposal(base);
+    expect(p.issues).toEqual([]); expect(p.values?.circuits).toHaveLength(2);
+    expect(p.values?.general).toBe('40');
+    expect(p.values?.circuits[0]).toMatchObject({ id: 'Q1', rating: '10', section: '1.5', phase: 'L1', differentialId: 'ID0', connected: { phase: true, neutral: true, pe: true } });
+    expect(p.values?.differentials?.[1]).toMatchObject({ id: 'ID1', rating: '25', type: 'AC', reference: 'Autre notice' });
+  });
+  it('garde les neutres aval séparés et le PE hors des appareils de coupure', () => {
+    const p = generatorSchemaProposal(base); if (!p.values) throw new Error('Schéma attendu');
+    const wires = schemaTopology(p.values).wires;
+    expect(wires).toContainEqual({ from: 'bus:ID0:N', to: 'Q1:in:N', conductor: 'N' });
+    expect(wires).toContainEqual({ from: 'bus:ID1:N', to: 'Q2:in:N', conductor: 'N' });
+    expect(wires.some(w => w.conductor === 'PE' && (w.from.startsWith('ID') || w.to.startsWith('ID') || w.to.startsWith('Q')))).toBe(false);
+    expect(wires.some(w => w.conductor === 'N' && w.to.includes('PE'))).toBe(false);
+  });
+  it('refuse un dessin incomplet sans inventer protections, groupes ou sections', () => {
+    const { distribution, ...old } = base;
+    expect(generatorSchemaProposal(old).values).toBeNull();
+    expect(generatorSchemaProposal({ ...base, distribution: { ...distribution!, general: null } }).issues.join(' ')).toContain('Q0');
+    expect(generatorSchemaProposal({ ...base, distribution: { ...distribution!, differentials: [{ ...distribution!.differentials[0]!, type: null, reference: '' }] } }).values).toBeNull();
+    expect(generatorSchemaProposal({ ...base, equipment: [{ ...base.equipment[0]!, cable: { ...base.equipment[0]!.cable!, length: null } }] }).issues.join(' ')).toContain('câble non pré-dimensionné');
+    expect(generatorSchemaProposal({ ...base, equipment: [{ ...base.equipment[0]!, distribution: { phase: null, differentialId: 'ID9' } }] }).issues.join(' ')).toContain('différentiel existant');
+  });
+  it('exige la phase des départs mono sur réseau tri sans équilibrage arbitraire', () => {
+    expect(generatorSchemaProposal({ ...base, system: 'tri', voltage: 400 }).values).toBeNull();
+    const p = generatorSchemaProposal({ ...base, system: 'tri', voltage: 400, equipment: base.equipment.map(e => ({ ...e, distribution: { ...e.distribution!, phase: 'L3' } })) });
+    expect(p.values?.circuits.map(c => c.phase)).toEqual(['L3', 'L3']);
+    expect(generatorSchemaProposal({ ...base, equipment: [{ ...base.equipment[0]!, distribution: { ...base.equipment[0]!.distribution!, phase: 'L2' } }] }).values).toBeNull();
+  });
+  it('bloque les récepteurs tri, plus de douze départs et les régimes non couverts sans tronquer', () => {
+    expect(generatorSchemaProposal({ ...base, system: 'tri', voltage: 400, equipment: [{ ...base.equipment[0]!, supply: 'tri' }] }).issues.join(' ')).toContain('récepteur triphasé');
+    const many = { ...base, equipment: Array.from({ length: 13 }, (_, i) => ({ ...base.equipment[0]!, id: `e${i}` })) };
+    expect(generateInstallation(many).circuits).toHaveLength(13); expect(generatorSchemaProposal(many).values).toBeNull();
+    expect(generatorSchemaProposal({ ...base, earthing: 'TN-C' }).values).toBeNull();
+  });
+  it('détecte les groupes dupliqués et les calibres non disponibles dans l’éditeur', () => {
+    expect(generatorSchemaProposal({ ...base, distribution: { ...base.distribution!, differentials: [base.distribution!.differentials[0]!, base.distribution!.differentials[0]!] } }).issues.join(' ')).toContain('dupliqué');
+    expect(generatorSchemaProposal({ ...base, distribution: { ...base.distribution!, general: 39 } }).values).toBeNull();
+    expect(generatorSchemaProposal({ ...base, equipment: [{ ...base.equipment[0]!, power: 30 }] }).issues.join(' ')).toContain('125 A');
+  });
+  it('transfère une copie indépendante comme nouveau brouillon sans identifiant enregistré', () => {
+    const before = structuredClone(base); const p = generatorSchemaProposal(base); if (!p.values) throw new Error('Schéma attendu');
+    setPendingSchemaDraft(p.values); p.values.circuits[0]!.name = 'Modifié après transfert';
+    const draft = takePendingSchemaDraft(); expect(draft?.circuits[0]?.name).toBe('Charge 0');
+    expect(takePendingSchemaDraft()).toBeNull(); expect(base).toEqual(before);
   });
 });

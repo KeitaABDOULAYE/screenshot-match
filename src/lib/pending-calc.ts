@@ -1,4 +1,5 @@
 /** Calcul enregistré en attente de réouverture dans son module (lu une seule fois, côté navigateur). */
+import type { SchemaValues } from './calc/schema';
 export interface PendingCalc {
   id: string;
   kind: string;
@@ -19,4 +20,13 @@ export function takePendingCalc(kind: string): PendingCalc | null {
   const p = pending;
   pending = null;
   return p;
+}
+
+// Browser event hand-off only. Not a saved project and never given a fake calculation id.
+let schemaDraft: SchemaValues | null = null;
+export function setPendingSchemaDraft(values: SchemaValues) { schemaDraft = structuredClone(values); }
+export function takePendingSchemaDraft(): SchemaValues | null {
+  const draft = schemaDraft;
+  schemaDraft = null;
+  return draft;
 }

@@ -17,7 +17,7 @@ import { DEFAULT_SCHEMA, schemaDef, schemaDifferentials, removeSchemaDifferentia
 import { RATINGS, SECTION_OPTIONS } from '@/lib/calc/tables';
 import type { Report } from '@/lib/calc/types';
 import { exportReportsPdf } from '@/lib/pdf';
-import { takePendingCalc, type PendingCalc } from '@/lib/pending-calc';
+import { takePendingCalc, takePendingSchemaDraft, type PendingCalc } from '@/lib/pending-calc';
 import { seo } from '@/lib/seo';
 
 export const Route = createFileRoute('/schemas')({
@@ -31,10 +31,11 @@ function Page() {
   const [ready, setReady] = useState(false);
   const [dialog, setDialog] = useState(false);
   const [editing, setEditing] = useState<PendingCalc | null>(null);
+  const [generated, setGenerated] = useState(false);
   const svg = useRef<SVGSVGElement>(null);
   const { isPro } = useSubscription();
   const queryClient = useQueryClient();
-  useEffect(() => { setReady(true); const p = takePendingCalc('schema'); if (p) { setValues(p.inputs as SchemaValues); setEditing(p); } }, []);
+  useEffect(() => { setReady(true); const draft = takePendingSchemaDraft(); if (draft) { setValues(draft); setGenerated(true); return; } const p = takePendingCalc('schema'); if (p) { setValues(p.inputs as SchemaValues); setEditing(p); } }, []);
   let report: Report | null = null;
   let error = '';
   try { report = { title: schemaDef.title, inputs: [{ label: 'Disjoncteur général', value: `${values.general} A` }], ...schemaDef.compute(values) }; }
@@ -65,6 +66,7 @@ function Page() {
     </PageHeader>
     <Panel><div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]"><div className="min-w-0"><h2 className="font-semibold">Commande et puissance industrielles</h2><p className="mt-1 text-sm text-muted-foreground">Démarrage direct d’un moteur triphasé : arrêt, marche, auto-maintien et raccordements modifiables. Modèle pédagogique à vérifier.</p></div><Button variant="outline" asChild><Link to="/schemas-industriels">Ouvrir le démarrage direct</Link></Button></div></Panel>
     {editing && <Panel><p className="mb-3 text-sm">Modification de <strong>{editing.title}</strong> · {editing.projectName}</p><div className="flex flex-wrap gap-2"><Button disabled={!isPro || !report || update.isPending} onClick={() => update.mutate()}>Mettre à jour</Button><Button variant="outline" asChild><Link to="/projets/$id" params={{ id: editing.projectId }}>Retour au projet</Link></Button></div></Panel>}
+    {generated && <Panel><h2 className="font-semibold">Nouveau brouillon issu du générateur</h2><p className="mt-2 text-sm text-muted-foreground">Aucun schéma enregistré n’a été remplacé. Vérifiez et modifiez les appareils, raccordements et caractéristiques, puis enregistrez ce schéma séparément dans un projet. Les valeurs importées sont prévisionnelles, pas une validation de conformité.</p></Panel>}
     <Panel>
       <h2 className="mb-4 font-semibold">Alimentation et protection générale</h2>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

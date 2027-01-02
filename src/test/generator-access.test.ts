@@ -6,6 +6,10 @@ describe('Générateur réservé au PRO', () => {
     for (const right of [false, null, undefined, 'true', 1]) expect(generatorForAccess(right, EMPTY_GENERATOR)).toEqual({ allowed: false });
   });
   it('génère uniquement après un droit vérifié', () => {
-    expect(generatorForAccess(true, { ...EMPTY_GENERATOR, rooms: [{ id: 'r', name: 'Bureau', usage: '', surface: null }] }).allowed).toBe(true);
+    const result = generatorForAccess(true, { ...EMPTY_GENERATOR, rooms: [{ id: 'r', name: 'Bureau', usage: '', surface: null }] });
+    expect(result.allowed).toBe(true);
+    if (!result.allowed) throw new Error('Proposition attendue');
+    expect(result.schema.values).toBeNull();
+    expect(result.report.checks.find(c => c.label === 'Schéma prévisionnel')?.detail).toContain('Renseignez la distribution');
   });
 });

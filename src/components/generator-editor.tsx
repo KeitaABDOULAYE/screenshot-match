@@ -5,6 +5,7 @@ import { Panel } from "@/components/app-shell";
 import type { GeneratorInput } from "@/lib/generator-input";
 import { EMPTY_GENERATOR_CABLE } from '@/lib/generator-input';
 import { MATERIAL_LABELS, INSULATION_LABELS, METHOD_LABELS } from '@/lib/calc/tables';
+import { GeneratorDistribution } from '@/components/generator-distribution';
 
 export function GeneratorEditor({ value: v, onChange, disabled }: { value: GeneratorInput; onChange: (v: GeneratorInput) => void; disabled: boolean }) {
   const number = (label: string, value: number | null, change: (n: number | null) => void, step: string = 'any') => <Label className="block space-y-2"><span>{label}</span><Input aria-label={label} type="number" step={step} value={value ?? ''} onChange={e => change(e.target.value === '' ? null : Number(e.target.value))} /></Label>;
@@ -50,5 +51,6 @@ export function GeneratorEditor({ value: v, onChange, disabled }: { value: Gener
         <Label className="block space-y-2 sm:col-span-2"><span>Source des données de pose {i + 1}</span><Input aria-label={`Source des données de pose ${i + 1}`} maxLength={500} value={e.cable?.reference ?? ''} onChange={x => edit({ cable: { ...EMPTY_GENERATOR_CABLE, ...e.cable, reference: x.target.value } })} /></Label>
       </div><p className="text-xs text-muted-foreground">Température du sol en pose enterrée. Chute du départ seul : tenir compte de l’amont. Tables du module câbles existant à contrôler avec les notices et les référentiels applicables ; une source saisie n’est pas vérifiée automatiquement.</p></div></details><Button type="button" variant="ghost" className="mt-3" onClick={() => onChange({ ...v, equipment: v.equipment.filter(x => x.id !== e.id) })}>Supprimer le groupe {i + 1}</Button></div>; })}
     </Panel>
+    <GeneratorDistribution value={v} onChange={onChange} />
   </fieldset>;
 }
