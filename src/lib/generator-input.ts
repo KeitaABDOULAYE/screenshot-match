@@ -10,8 +10,18 @@ export const generatorCableSchema = z.object({
 export const EMPTY_GENERATOR_CABLE: z.infer<typeof generatorCableSchema> = {
   length: null, material: null, insulation: null, method: null, ambient: null, grouped: null, maxDropPct: null, reference: '',
 };
+export const generatorCableCompositionSchema = z.object({
+  phases: z.number().int().min(1).max(3).nullable(), total: z.number().int().min(1).max(5).nullable(),
+  neutral: z.boolean().nullable(), pe: z.boolean().nullable(),
+  phaseSection: z.number().positive().max(120).nullable(),
+  neutralSection: z.number().positive().max(120).nullable(), peSection: z.number().positive().max(120).nullable(),
+});
+export const EMPTY_GENERATOR_CABLE_COMPOSITION: z.infer<typeof generatorCableCompositionSchema> = {
+  phases: null, total: null, neutral: null, pe: null, phaseSection: null, neutralSection: null, peSection: null,
+};
 export const generatorCablePurchaseSchema = z.object({
   designation: z.string().trim().max(160), reference: z.string().trim().max(160),
+  composition: generatorCableCompositionSchema.optional(),
   count: z.number().int().min(1).max(100).nullable(),
   extraLength: z.number().min(0).max(1e6).nullable(), price: z.number().min(0).max(1e9).nullable(),
 });

@@ -4,6 +4,7 @@ import { generateInstallation } from './generator';
 import { generatorSchemaProposal } from './generator-schema';
 import { generatorCoffretProposal } from './generator-coffret';
 import { generatorCableTakeoff } from './generator-takeoff';
+import { generatorCableComposition } from './generator-composition';
 
 export interface GeneratorQuoteProposal { values: QuoteValues | null; issues: string[] }
 /** Route lengths are one cable run per departure, not metres of individual conductors or per receiver. */
@@ -22,7 +23,9 @@ export function generatorQuoteProposal(v: GeneratorInput): GeneratorQuoteProposa
       const takeoff = generatorCableTakeoff(c);
       if (takeoff.status === 'pending') issues.push(`${c.id} : câble non repris, ${takeoff.detail}`);
       else {
-        lines.push({ id: `cable:${c.equipmentId}`, designation: `${c.id} · ${takeoff.designation} · ${c.sizing.result.section} mm² ${c.cable.material === 'cu' ? 'cuivre' : 'aluminium'} · PE ${c.sizing.result.pe} mm² · composition à vérifier`, unit: 'm', quantity: takeoff.quantity, unitPrice: takeoff.unitPrice });
+        const composition = generatorCableComposition(c, c.sizing.result);
+        lines.push({ id: `cable:${c.equipmentId}`, designation: `${c.id} · ${takeoff.designation} · calcul ${c.sizing.result.section} mm² ${c.cable.material === 'cu' ? 'cuivre' : 'aluminium'} · PE proposé ${c.sizing.result.pe} mm² · ${composition.designation}`, unit: 'm', quantity: takeoff.quantity, unitPrice: takeoff.unitPrice });
+        issues.push(`${c.id} : ${composition.detail}`);
         if (c.cablePurchase) issues.push(`${c.id} : ${takeoff.detail}`);
       }
     } else issues.push(`${c.id} : câble non repris, pré-dimensionnement à compléter ou hors domaine.`);

@@ -3,6 +3,7 @@ import { powerBalance, type BalanceResult, type Receiver } from "./power-balance
 import { loadCurrent, sizeCable, type CableResult } from './cable';
 import { MATERIAL_LABELS, METHOD_LABELS, REF_52 } from './tables';
 import { generatorCableTakeoff } from './generator-takeoff';
+import { generatorCableComposition } from './generator-composition';
 import { CalcError, fmt, type CalcDef, type ReportBody } from "./types";
 
 type DepartureSizing = { status: 'pending' | 'blocked'; detail: string } | { status: 'sized'; current: number; voltage: number; result: CableResult; detail: string };
@@ -93,6 +94,7 @@ export function generatorReport(v: GeneratorInput): ReportBody {
       { label: "Répartition des circuits", status: "warn", detail: "Un départ de travail par groupe déclaré, sans regroupement ni circuit dédié imposé. Répartition des phases, limites de points, commandes et circuits spécialisés à étudier." },
       { label: "Câbles, protections et coffret", status: "warn", detail: "Aucune section sans données de pose complètes. Sections et calibres indicatifs calculés par le module existant ; minima d’usage, court-circuit, courbe, pouvoir de coupure, différentiels et notices à vérifier. Coffret et largeurs non générés." },
       ...g.circuits.filter(c => c.cablePurchase).map(c => ({ label: `Métré d’achat ${c.id}`, status: 'warn' as const, detail: generatorCableTakeoff(c).detail })),
+      ...g.circuits.filter(c => c.cablePurchase).map(c => ({ label: `Composition ${c.id}`, status: 'warn' as const, detail: generatorCableComposition(c, c.sizing.status === 'sized' ? c.sizing.result : undefined).detail })),
       ...g.circuits.map(c => ({ label: `Pré-dimensionnement ${c.id} · ${c.name}`, status: c.sizing.status === 'sized' ? 'info' as const : 'warn' as const, detail: c.sizing.detail })),
       { label: "Neutre et terre", status: "warn", detail: `Régime déclaré : ${v.earthing}. N et PE sont distincts dans cette proposition ; aucune liaison N-PE ni architecture PEN générée. IT et TN-C nécessitent une étude spécifique.` },
       { label: "Budget", status: "warn", detail: `${g.missingPrices} prix de groupe non renseigné(s). Seuls les équipements chiffrés sont additionnés ; câbles, protections, coffret, main-d’œuvre et frais exclus.` },
@@ -109,6 +111,7 @@ export function generatorReport(v: GeneratorInput): ReportBody {
         detail: c.sizing.status === 'sized' && c.cable ? `${c.sizing.detail} U du départ = ${fmt(c.sizing.voltage)} V ; L = ${c.cable.length} m ; ${METHOD_LABELS[c.cable.method!]} ; température = ${c.cable.ambient} °C ; θmax = ${c.cable.insulation === 'pvc' ? 70 : 90} °C ; θref = ${c.cable.method === 'D' ? 20 : 30} °C ; circuits groupés = ${c.cable.grouped} ; ktemp = ${fmt(c.sizing.result.kTemp, 3)} ; kgroup = ${fmt(c.sizing.result.kGroup, 3)} ; critère dimensionnant : ${c.sizing.result.governing}. ρ1 et λ issus du module câbles existant. Source saisie : ${c.cable.reference}.` : '',
       })),
       ...g.circuits.filter(c => c.cablePurchase).map(c => ({ title: `Métré d’achat ${c.id}`, formula: 'Q = (Lparcours + Lsurplus par câble) × nombre de câbles identiques ; montant = arrondi(Q × prix/m)', detail: generatorCableTakeoff(c).detail + ' Stock non posé : aucune modification de L dans le calcul électrique ; les mètres ne sont pas arrondis avant chiffrage.' })),
+      ...g.circuits.filter(c => c.cablePurchase).map(c => ({ title: `Composition ${c.id}`, formula: 'Nombre total déclaré = phases + N présent (1 ou 0) + PE présent (1 ou 0)', detail: generatorCableComposition(c, c.sizing.status === 'sized' ? c.sizing.result : undefined).detail })),
       ...v.rooms.map(r => ({ title: `Pièce · ${r.name}`, formula: r.usage || "Usage à préciser", detail: `${r.surface === null ? 'Surface à préciser' : `${fmt(r.surface)} m²`} ; ${v.equipment.filter(e => e.roomId === r.id).map(e => `${e.name} × ${e.quantity}`).join(' ; ') || 'Équipements à préciser'}` })),
     ],
     hypotheses: ["Puissances actives absorbées en kW saisies par l’utilisateur, coefficients ku/ks et cos φ sans valeur implicite.", "Pour les câbles : pleine charge de tous les équipements du départ, sans réduction par ku ou ks. Protection par disjoncteur ; 2 conducteurs chargés en mono, 3 en tri.", "Départ mono sur réseau tri : tension phase-neutre = tension entre phases / √3 ; présence du neutre et équilibrage à vérifier. Charge tri supposée équilibrée.", "Un groupe d’équipements correspond à un départ de travail modifiable, pas à une obligation normative.", `Conditions particulières : ${v.conditions || 'non renseignées'}.`],

@@ -2,6 +2,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { EMPTY_GENERATOR_CABLE_PURCHASE, type GeneratorInput } from '@/lib/generator-input';
+import { GeneratorCableCompositionEditor } from './generator-cable-composition';
 
 export function GeneratorCablePurchase({ equipment: e, index: i, onChange }: { equipment: GeneratorInput['equipment'][number]; index: number; onChange: (patch: Partial<GeneratorInput['equipment'][number]>) => void }) {
   const p = e.cablePurchase;
@@ -14,6 +15,6 @@ export function GeneratorCablePurchase({ equipment: e, index: i, onChange }: { e
       {number(`Nombre de câbles identiques à acheter ${i}`, p.count, count => patch({ count }), 100, '1')}
       {number(`Surplus d’achat par câble ${i} (m)`, p.extraLength, extraLength => patch({ extraLength }), 1e6)}
       {number(`Prix du câble ${i} (FCFA/m)`, p.price, price => patch({ price }), 1e9)}
-    </div><p className="text-xs text-muted-foreground">Quantité = (parcours électrique + surplus d’achat par câble) × nombre déclaré. Le surplus est du stock non posé : une longueur réellement installée doit être ajoutée à « Longueur du câble » pour recalculer la chute de tension. Un surplus nul doit être saisi comme 0 ; vide signifie à compléter. Aucun nombre de conducteurs ni composition ne sont validés automatiquement.</p><Button type="button" variant="ghost" onClick={() => onChange({ cablePurchase: undefined })}>Revenir au métré simple {i}</Button></>}
+    </div><GeneratorCableCompositionEditor purchase={p} index={i} onChange={patch} /><p className="text-xs text-muted-foreground">Quantité = (parcours électrique + surplus d’achat par câble) × nombre déclaré. Le surplus est du stock non posé : une longueur réellement installée doit être ajoutée à « Longueur du câble » pour recalculer la chute de tension. Un surplus nul doit être saisi comme 0 ; vide signifie à compléter. Aucun nombre de conducteurs ni composition ne sont validés automatiquement.</p><Button type="button" variant="ghost" onClick={() => onChange({ cablePurchase: undefined })}>Revenir au métré simple {i}</Button></>}
   </div></details>;
 }

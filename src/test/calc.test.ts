@@ -15,6 +15,8 @@ import { powerBalance } from "@/lib/calc/power-balance";
 import { fuseK3, selectProtection } from "@/lib/calc/protection";
 import { tempFactor } from "@/lib/calc/tables";
 import { DEFAULT_SCHEMA, schemaTopology, schemaDifferentials, removeSchemaDifferential, schemaReport } from "@/lib/calc/schema";
+import { generatorCableComposition } from '@/lib/calc/generator-composition';
+import { EMPTY_GENERATOR_CABLE_COMPOSITION } from '@/lib/generator-input';
 import { generatorCableTakeoff } from '@/lib/calc/generator-takeoff';
 import { generatorInputSchema, EMPTY_GENERATOR_CABLE_PURCHASE } from '@/lib/generator-input';
 import { generatorBudgetTargets } from '@/lib/generator-budget';
@@ -575,6 +577,57 @@ describe('quantitatif issu du générateur', () => {
     expect(complete.observations).toContain('Aucun budget complet ni validation technique automatique');
   });
   const purchase = { designation: 'Câble déclaré 3G1,5', reference: 'Notice utilisateur', count: 2, extraLength: 2.5, price: 100.4 };
+  const composition = { phases: 1, total: 3, neutral: true, pe: true, phaseSection: 1.5, neutralSection: 1.5, peSection: 1.5 };
+  const composed = { ...base.equipment[0]!, cablePurchase: { ...purchase, composition } };
+  it('compte explicitement phases N et PE et conserve la composition au devis', () => {
+    const sizing = generateInstallation(base).circuits[0]!.sizing;
+    if (sizing.status !== 'sized') throw new Error('Câble attendu');
+    expect(generatorCableComposition(composed, sizing.result).status).toBe('declared');
+    const quote = generatorQuoteProposal({ ...base, equipment: [composed] }).values!;
+    expect(quote.lines.find(l => l.id === 'cable:e')?.designation).toContain('3 conducteurs déclarés');
+    expect(quote.observations).toContain('N 1,5 mm² ; PE 1,5 mm²');
+    expect(quote.observations).toContain('N non dimensionné');
+  });
+  it('signale les anciennes compositions et les données partielles sans inventer de conducteurs', () => {
+    expect(generatorCableComposition(base.equipment[0]!).status).toBe('pending');
+    expect(generatorCableComposition({ ...composed, cablePurchase: { ...purchase, composition: EMPTY_GENERATOR_CABLE_COMPOSITION } }).status).toBe('pending');
+    expect(generatorQuoteProposal({ ...base, equipment: [composed] }).values!.lines.find(l => l.id === 'cable:e')?.quantity).toBe(45);
+  });
+  it('signale le nombre total et les phases incohérents sans supprimer le matériel', () => {
+    for (const patch of [{ total: 5 }, { phases: 3 }]) {
+      const e = { ...composed, cablePurchase: { ...purchase, composition: { ...composition, ...patch } } };
+      expect(generatorCableComposition(e).status).toBe('warn');
+      expect(generatorQuoteProposal({ ...base, equipment: [e] }).values?.lines.find(l => l.id === 'cable:e')).toBeDefined();
+    }
+  });
+  it('ne confond pas absence de PE avec dispense et refuse le neutre absent du départ mono', () => {
+    const noPe = { ...composed, cablePurchase: { ...purchase, composition: { ...composition, total: 2, pe: false, peSection: null } } };
+    expect(generatorCableComposition(noPe).detail).toContain('aucune dispense accordée');
+    const noN = { ...composed, cablePurchase: { ...purchase, composition: { ...composition, total: 2, neutral: false, neutralSection: null } } };
+    expect(generatorCableComposition(noN)).toMatchObject({ status: 'warn' });
+    expect(generatorCableComposition(noN).detail).toContain('Neutre absent');
+    expect(generatorCableComposition({ ...composed, cablePurchase: { ...purchase, composition: { ...composition, neutral: false } } }).detail).toContain('Section N renseignée');
+  });
+  it('accepte une déclaration triphasée sans N sans valider son usage ni produire un schéma mono', () => {
+    const e = { ...composed, supply: 'tri' as const, cablePurchase: { ...purchase, composition: { ...composition, phases: 3, total: 4, neutral: false, neutralSection: null } } };
+    expect(generatorCableComposition(e).status).toBe('declared');
+    expect(generatorSchemaProposal({ ...base, system: 'tri', voltage: 400, equipment: [e] }).values).toBeNull();
+  });
+  it('signale les sections différentes et ne modifie pas le calcul ni les métrés', () => {
+    const e = { ...composed, cablePurchase: { ...purchase, composition: { ...composition, phaseSection: 2.5, peSection: 1 } } };
+    const before = generateInstallation(base).circuits[0]!.sizing;
+    const after = generateInstallation({ ...base, equipment: [e] }).circuits[0]!.sizing;
+    expect(after).toEqual(before);
+    if (after.status !== 'sized') throw new Error('Câble attendu');
+    const check = generatorCableComposition(e, after.result);
+    expect(check.status).toBe('warn'); expect(check.detail).toContain('Section de phase déclarée différente'); expect(check.detail).toContain('Section PE inférieure');
+    expect(generatorCableTakeoff(e).status).toBe('documented');
+    expect(generatorReport({ ...base, equipment: [e] }).checks.find(c => c.label === 'Composition C1')?.detail).toContain('Section PE inférieure');
+  });
+  it('valide les bornes de saisie de la composition', () => {
+    for (const patch of [{ phases: 0 }, { phases: 4 }, { total: 6 }, { total: 2.5 }, { phaseSection: 0 }, { peSection: 121 }])
+      expect(generatorInputSchema.safeParse({ ...base, equipment: [{ ...composed, cablePurchase: { ...purchase, composition: { ...composition, ...patch } } }] }).success).toBe(false);
+  });
   it('calcule le métré d’achat sans multiplier par les récepteurs et conserve le prix/m', () => {
     const e = { ...base.equipment[0]!, cablePurchase: purchase };
     expect(generatorCableTakeoff(e)).toMatchObject({ status: 'documented', quantity: 45, unitPrice: 100.4 });
