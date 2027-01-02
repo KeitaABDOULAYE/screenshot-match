@@ -4,6 +4,8 @@ import { generatorSchemaProposal } from '@/lib/calc/generator-schema';
 import { schemaReport } from '@/lib/calc/schema';
 import { generatorCoffretProposal } from '@/lib/calc/generator-coffret';
 import { coffretReport } from '@/lib/calc/coffret';
+import { generatorQuoteProposal } from '@/lib/calc/generator-quote';
+import { money, quoteTotals } from '@/lib/calc/devis';
 
 /** Called with a server-verified database right, never a client entitlement. */
 export function generatorForAccess(isPro: unknown, input: GeneratorInput) {
@@ -11,16 +13,18 @@ export function generatorForAccess(isPro: unknown, input: GeneratorInput) {
   const schema = generatorSchemaProposal(input);
   const coffret = generatorCoffretProposal(input);
   const report = generatorReport(input);
+  const quote = generatorQuoteProposal(input);
+  const quoteTotal = quote.values ? quoteTotals(quote.values) : null;
   const drawingReport = schema.values ? schemaReport(schema.values) : null;
   const enclosureReport = coffret.values ? coffretReport(coffret.values) : null;
-  return { allowed: true as const, schema, coffret, report: { title: "Proposition d’installation · premier lot", inputs: [
+  return { allowed: true as const, schema, coffret, quote, report: { title: "Proposition d’installation · premier lot", inputs: [
     { label: "Bâtiment", value: input.building },
     { label: "Alimentation", value: `${input.system === 'mono' ? 'Monophasé' : 'Triphasé'} · ${input.voltage ?? 'à préciser'} V` },
     { label: "Surface totale", value: input.surface === null ? 'À préciser' : `${input.surface} m²` },
     { label: "Niveaux", value: input.levels === null ? 'À préciser' : String(input.levels) },
   ], ...report,
-    summary: [...report.summary, { label: 'Schéma prévisionnel', value: schema.values ? `${schema.values.circuits.length} départ(s) · à vérifier` : 'Non préparé · données ou domaine à vérifier' }, ...(enclosureReport?.summary.map(s => ({ label: `Coffret · ${s.label}`, value: s.value })) ?? [])],
-    checks: [...report.checks.map(c => c.label === 'Câbles, protections et coffret' ? { ...c, detail: c.detail.replace('Coffret et largeurs non générés.', 'Coffret proposé uniquement avec capacité, réserve et largeurs documentées ; contrôle géométrique, sans validation électrique.') } : c), { label: 'Schéma prévisionnel', status: 'warn' as const, detail: schema.values ? 'Distribution préparée avec vos différentiels et affectations ; calibres de départ indicatifs issus des câbles. Coordination, neutre, PE, équilibrage et conformité à vérifier.' : schema.issues.join(' ') }, { label: 'Coffret proposé', status: 'warn' as const, detail: coffret.values ? coffret.issues.join(' ') || 'Appareils placés avec les largeurs saisies ; contrôle géométrique seulement. Accessoires, dissipation et prescriptions fabricant à vérifier.' : coffret.issues.join(' ') }, ...(enclosureReport?.checks.map(c => ({ ...c, label: `Coffret · ${c.label}` })) ?? [])],
+    summary: [...report.summary, { label: 'Quantitatif prévisionnel', value: quote.values && quoteTotal ? `${quote.values.lines.length} article(s) · ${money(quoteTotal.material)} renseignés · incomplet` : 'Non préparé' }, { label: 'Schéma prévisionnel', value: schema.values ? `${schema.values.circuits.length} départ(s) · à vérifier` : 'Non préparé · données ou domaine à vérifier' }, ...(enclosureReport?.summary.map(s => ({ label: `Coffret · ${s.label}`, value: s.value })) ?? [])],
+    checks: [{ label: 'Budget prévisionnel', status: 'warn' as const, detail: quote.issues.join(' ') + ' Prix et forfaits à compléter dans le nouveau devis ; sous-total renseigné uniquement.' }, ...report.checks.filter(c => c.label !== 'Budget').map(c => c.label === 'Câbles, protections et coffret' ? { ...c, detail: c.detail.replace('Coffret et largeurs non générés.', 'Coffret proposé uniquement avec capacité, réserve et largeurs documentées ; contrôle géométrique, sans validation électrique.') } : c), { label: 'Schéma prévisionnel', status: 'warn' as const, detail: schema.values ? 'Distribution préparée avec vos différentiels et affectations ; calibres de départ indicatifs issus des câbles. Coordination, neutre, PE, équilibrage et conformité à vérifier.' : schema.issues.join(' ') }, { label: 'Coffret proposé', status: 'warn' as const, detail: coffret.values ? coffret.issues.join(' ') || 'Appareils placés avec les largeurs saisies ; contrôle géométrique seulement. Accessoires, dissipation et prescriptions fabricant à vérifier.' : coffret.issues.join(' ') }, ...(enclosureReport?.checks.map(c => ({ ...c, label: `Coffret · ${c.label}` })) ?? [])],
     steps: [...report.steps, ...(drawingReport?.steps ?? []), ...(schema.values ? [
       { title: 'Q0 · choix déclaré', formula: `Calibre général = ${schema.values.general} A`, detail: `Référentiel : ${schema.values.reference}. Protection générale déclarée ; adéquation à l’installation à vérifier.` },
       ...schema.values.differentials!.map(group => ({ title: `Différentiel ${group.id} · choix déclaré`, formula: `${group.rating} A / ${group.sensitivity} mA · type ${group.type}`, detail: `Notice : ${group.reference}. Affectation : ${schema.values!.circuits.filter(c => c.differentialId === group.id).map(c => `${c.id} (${c.name})`).join(', ') || 'Aucun départ'}.` })),

@@ -21,6 +21,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SchemasRouteImport } from './routes/schemas'
 import { Route as SchemasIndustrielsRouteImport } from './routes/schemas-industriels'
 import { Route as AuthenticatedCompteRouteImport } from './routes/_authenticated/compte'
+import { Route as AuthenticatedDevisGenerateurRouteImport } from './routes/_authenticated/devis-generateur'
 import { Route as DimensionnementIndexRouteImport } from './routes/dimensionnement.index'
 import { Route as DimensionnementBilanPuissanceRouteImport } from './routes/dimensionnement.bilan-puissance'
 import { Route as DimensionnementCablesRouteImport } from './routes/dimensionnement.cables'
@@ -99,6 +100,12 @@ const AuthenticatedCompteRoute = AuthenticatedCompteRouteImport.update({
   path: '/compte',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDevisGenerateurRoute =
+  AuthenticatedDevisGenerateurRouteImport.update({
+    id: '/devis-generateur',
+    path: '/devis-generateur',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const DimensionnementIndexRoute = DimensionnementIndexRouteImport.update({
   id: '/dimensionnement/',
   path: '/dimensionnement/',
@@ -208,6 +215,7 @@ export interface FileRoutesByFullPath {
   '/schemas': typeof SchemasRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
   '/compte': typeof AuthenticatedCompteRoute
+  '/devis-generateur': typeof AuthenticatedDevisGenerateurRoute
   '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
   '/dimensionnement/cables': typeof DimensionnementCablesRoute
   '/dimensionnement/chute-tension': typeof DimensionnementChuteTensionRoute
@@ -239,6 +247,7 @@ export interface FileRoutesByTo {
   '/schemas': typeof SchemasRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
   '/compte': typeof AuthenticatedCompteRoute
+  '/devis-generateur': typeof AuthenticatedDevisGenerateurRoute
   '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
   '/dimensionnement/cables': typeof DimensionnementCablesRoute
   '/dimensionnement/chute-tension': typeof DimensionnementChuteTensionRoute
@@ -272,6 +281,7 @@ export interface FileRoutesById {
   '/schemas': typeof SchemasRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
   '/_authenticated/compte': typeof AuthenticatedCompteRoute
+  '/_authenticated/devis-generateur': typeof AuthenticatedDevisGenerateurRoute
   '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
   '/dimensionnement/cables': typeof DimensionnementCablesRoute
   '/dimensionnement/chute-tension': typeof DimensionnementChuteTensionRoute
@@ -305,6 +315,7 @@ export interface FileRouteTypes {
     | '/schemas'
     | '/schemas-industriels'
     | '/compte'
+    | '/devis-generateur'
     | '/dimensionnement/bilan-puissance'
     | '/dimensionnement/cables'
     | '/dimensionnement/chute-tension'
@@ -336,6 +347,7 @@ export interface FileRouteTypes {
     | '/schemas'
     | '/schemas-industriels'
     | '/compte'
+    | '/devis-generateur'
     | '/dimensionnement/bilan-puissance'
     | '/dimensionnement/cables'
     | '/dimensionnement/chute-tension'
@@ -368,6 +380,7 @@ export interface FileRouteTypes {
     | '/schemas'
     | '/schemas-industriels'
     | '/_authenticated/compte'
+    | '/_authenticated/devis-generateur'
     | '/dimensionnement/bilan-puissance'
     | '/dimensionnement/cables'
     | '/dimensionnement/chute-tension'
@@ -503,6 +516,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCompteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/devis-generateur': {
+      id: '/_authenticated/devis-generateur'
+      path: '/devis-generateur'
+      fullPath: '/devis-generateur'
+      preLoaderRoute: typeof AuthenticatedDevisGenerateurRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/dimensionnement/': {
       id: '/dimensionnement/'
       path: '/dimensionnement'
@@ -634,6 +654,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedCompteRoute: typeof AuthenticatedCompteRoute
+  AuthenticatedDevisGenerateurRoute: typeof AuthenticatedDevisGenerateurRoute
   AuthenticatedProjetsIdRoute: typeof AuthenticatedProjetsIdRoute
   AuthenticatedProjetsIndexRoute: typeof AuthenticatedProjetsIndexRoute
   AuthenticatedProjetsIdDevisRoute: typeof AuthenticatedProjetsIdDevisRoute
@@ -641,6 +662,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCompteRoute: AuthenticatedCompteRoute,
+  AuthenticatedDevisGenerateurRoute: AuthenticatedDevisGenerateurRoute,
   AuthenticatedProjetsIdRoute: AuthenticatedProjetsIdRoute,
   AuthenticatedProjetsIndexRoute: AuthenticatedProjetsIndexRoute,
   AuthenticatedProjetsIdDevisRoute: AuthenticatedProjetsIdDevisRoute,

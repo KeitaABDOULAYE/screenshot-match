@@ -15,6 +15,8 @@ import { powerBalance } from "@/lib/calc/power-balance";
 import { fuseK3, selectProtection } from "@/lib/calc/protection";
 import { tempFactor } from "@/lib/calc/tables";
 import { DEFAULT_SCHEMA, schemaTopology, schemaDifferentials, removeSchemaDifferential, schemaReport } from "@/lib/calc/schema";
+import { generatorQuoteProposal } from '@/lib/calc/generator-quote';
+import { setPendingQuoteDraft, takePendingQuoteDraft } from '@/lib/pending-calc';
 import { EMPTY_QUOTE, quoteTotals } from "@/lib/calc/devis";
 import { DEFAULT_INDUSTRIAL, INDUSTRIAL_CONNECTIONS, industrialTopology, industrialReport, industrialWiringSchedule } from "@/lib/calc/industrial";
 import { calcMeta } from "@/lib/calc";
@@ -513,5 +515,60 @@ describe('coffret proposé par le générateur', () => {
     const before = structuredClone(base); const p = generatorCoffretProposal(base); if (!p.values) throw new Error('Coffret attendu');
     setPendingCoffretDraft(p.values); p.values.devices[0]!.modules = 10;
     const draft = takePendingCoffretDraft(); expect(draft?.devices[0]?.modules).toBe(2); expect(takePendingCoffretDraft()).toBeNull(); expect(base).toEqual(before);
+  });
+});
+
+
+describe('quantitatif issu du générateur', () => {
+  const base: GeneratorInput = { ...EMPTY_GENERATOR, voltage: 230, earthing: 'TT', rooms: [{ id: 'r', name: 'Bureau', usage: '', surface: null }],
+    distribution: { general: 40, reference: 'Étude utilisateur', differentials: [{ id: 'ID0', rating: 40, sensitivity: 30, type: 'A', reference: 'Notice déclarée' }] },
+    equipment: [{ id: 'e', roomId: 'r', name: 'Éclairage', type: 'Éclairage', quantity: 4, power: 0.02, cosphi: 1, ku: 1, supply: 'mono', price: 1000.4, distribution: { differentialId: 'ID0', phase: null }, cable: { length: 20, material: 'cu', insulation: 'pvc', method: 'B', ambient: 30, grouped: 1, maxDropPct: 3, reference: 'Relevé' } }],
+    coffret: { enclosure: 'Apparent plastique', rows: 1, perRow: 12, reserve: 20, reference: 'Notice coffret', devices: [{ key: 'general', modules: 2, reference: 'Notice Q0' }, { key: 'diff:ID0', modules: 2, reference: 'Notice ID0' }, { key: 'equipment:e', modules: 1, reference: 'Notice Q1' }] } };
+  it('reprend quantité, prix saisi, parcours unique, protections et enveloppe sans doublonner les appareils du coffret', () => {
+    const p = generatorQuoteProposal(base); const v = p.values; if (!v) throw new Error('Devis attendu');
+    expect(v.lines.map(l => l.id)).toEqual(['equipment:e','cable:e','general','diff:ID0','protection:e','enclosure']);
+    expect(v.lines[0]).toMatchObject({ quantity: 4, unitPrice: 1000.4 });
+    expect(v.lines[1]).toMatchObject({ quantity: 20, unit: 'm', unitPrice: null });
+    expect(quoteTotals(v)).toMatchObject({ material: 4002, complete: false });
+    expect(v.labor).toBeNull(); expect(v.fees).toBeNull(); expect(v.client).toBe(''); expect(v.date).toBe('');
+    expect(v.observations).toContain('sans multiplication');
+  });
+  it('distingue un prix absent de zéro et n’invente aucun prix de protection', () => {
+    for (const price of [null, 0]) {
+      const v = generatorQuoteProposal({ ...base, equipment: [{ ...base.equipment[0]!, price }] }).values!;
+      expect(v.lines[0]?.unitPrice).toBe(price); expect(v.lines.slice(1).every(l => l.unitPrice === null)).toBe(true);
+      expect(quoteTotals(v).missing).toContain('Main-d’œuvre');
+      expect(quoteTotals(v).missing.includes('Prix de la ligne 1')).toBe(price === null);
+    }
+  });
+  it('signale les câbles, protections et enveloppe non préparés sans perdre les équipements', () => {
+    const p = generatorQuoteProposal({ ...base, distribution: { ...base.distribution!, general: null }, equipment: [{ ...base.equipment[0]!, cable: { ...base.equipment[0]!.cable!, length: null } }] });
+    expect(p.values?.lines.map(l => l.id)).toEqual(['equipment:e']);
+    expect(p.issues.join(' ')).toContain('câble non repris'); expect(p.issues.join(' ')).toContain('Protections non reprises'); expect(p.issues.join(' ')).toContain('Enveloppe non reprise');
+    expect(p.values?.observations).toContain('Protections non reprises');
+  });
+  it('refuse un devis vide et conserve les 200 lignes d’une grande proposition', () => {
+    expect(generatorQuoteProposal({ ...base, equipment: [] }).values).toBeNull();
+    const equipment = Array.from({ length: 100 }, (_, i) => ({ ...base.equipment[0]!, id: `e${i}` }));
+    const hundred = generatorQuoteProposal({ ...base, equipment }); expect(hundred.values?.lines).toHaveLength(200);
+    const over = { ...base, equipment: [{ ...base.equipment[0]!, quantity: 10000, price: 1e9 }] };
+    expect(generatorQuoteProposal(over).values?.lines[0]?.quantity).toBe(10000);
+  });
+  it('garde les clés et prix liés aux équipements après réorganisation', () => {
+    const equipment = [base.equipment[0]!, { ...base.equipment[0]!, id: 'other', name: 'Autre', price: 2500 }];
+    const reversed = generatorQuoteProposal({ ...base, equipment: [...equipment].reverse() }).values!;
+    expect(reversed.lines.find(l => l.id === 'equipment:e')?.unitPrice).toBe(1000.4);
+    expect(reversed.lines.find(l => l.id === 'equipment:other')?.unitPrice).toBe(2500);
+  });
+  it('transfère une copie indépendante une seule fois sans toucher aux données ni au calcul enregistré', () => {
+    const before = structuredClone(base); const v = generatorQuoteProposal(base).values!;
+    setPendingQuoteDraft(v); v.lines[0]!.quantity = 99;
+    expect(takePendingQuoteDraft()?.lines[0]?.quantity).toBe(4); expect(takePendingQuoteDraft()).toBeNull(); expect(base).toEqual(before);
+  });
+  it('réutilise les totaux du devis quand le chiffrage est renseigné sans revendiquer la complétude technique', () => {
+    const v = generatorQuoteProposal(base).values!;
+    const complete = { ...v, labor: 1000, fees: 500, lines: v.lines.map(l => ({ ...l, unitPrice: 100 })) };
+    expect(quoteTotals(complete)).toMatchObject({ complete: true, material: 2800, total: 4300 });
+    expect(complete.observations).toContain('Aucun budget complet ni validation technique automatique');
   });
 });

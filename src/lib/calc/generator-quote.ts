@@ -1,0 +1,38 @@
+import type { GeneratorInput } from '@/lib/generator-input';
+import { EMPTY_QUOTE, quoteTotals, type QuoteValues, type QuoteLine } from './devis';
+import { generateInstallation } from './generator';
+import { generatorSchemaProposal } from './generator-schema';
+import { generatorCoffretProposal } from './generator-coffret';
+
+export interface GeneratorQuoteProposal { values: QuoteValues | null; issues: string[] }
+/** Route lengths are one cable run per departure, not metres of individual conductors or per receiver. */
+export function generatorQuoteProposal(v: GeneratorInput): GeneratorQuoteProposal {
+  const g = generateInstallation(v);
+  const schema = generatorSchemaProposal(v);
+  const coffret = generatorCoffretProposal(v);
+  const issues: string[] = [];
+  const lines: QuoteLine[] = [];
+  for (const c of g.circuits) {
+    lines.push({ id: `equipment:${c.equipmentId}`, designation: `${c.room} · ${c.name}`, unit: 'u', quantity: c.quantity, unitPrice: c.price });
+    if (c.sizing.status === 'sized' && c.cable?.length != null) {
+      lines.push({ id: `cable:${c.equipmentId}`, designation: `${c.id} · Câble à préciser · ${c.sizing.result.section} mm² ${c.cable.material === 'cu' ? 'cuivre' : 'aluminium'} · PE ${c.sizing.result.pe} mm² · composition à vérifier`, unit: 'm', quantity: c.cable.length, unitPrice: null });
+    } else issues.push(`${c.id} : câble non repris, pré-dimensionnement à compléter ou hors domaine.`);
+  }
+  if (schema.values) {
+    const s = schema.values;
+    lines.push({ id: 'general', designation: `Q0 · Disjoncteur général · ${s.general} A déclaré · ${v.distribution!.reference}`, unit: 'u', quantity: 1, unitPrice: null });
+    for (const d of s.differentials ?? []) lines.push({ id: `diff:${d.id}`, designation: `${d.id} · Différentiel ${d.rating} A / ${d.sensitivity} mA · type ${d.type} · ${d.reference}`, unit: 'u', quantity: 1, unitPrice: null });
+    for (const [i, c] of s.circuits.entries()) lines.push({ id: `protection:${v.equipment[i]!.id}`, designation: `${c.id} · Disjoncteur de départ · ${c.rating} A indicatif · ${c.name} · courbe et pouvoir de coupure à préciser`, unit: 'u', quantity: 1, unitPrice: null });
+  } else issues.push('Protections non reprises : le schéma prévisionnel n’est pas préparé. Ajoutez les appareils après étude.');
+  if (coffret.values) {
+    const c = coffret.values;
+    lines.push({ id: 'enclosure', designation: `Enveloppe seule · ${c.enclosure} · ${c.rows} rangée(s) × ${c.perRow} modules · ${v.coffret!.reference}`, unit: 'u', quantity: 1, unitPrice: null });
+    issues.push(...coffret.issues);
+  } else issues.push('Enveloppe non reprise : le coffret proposé n’est pas préparé.');
+  issues.push('Quantitatif prévisionnel : longueurs = un parcours par départ, sans multiplication par le nombre de récepteurs. Composition des câbles, neutre/PE, métrés, chutes, accessoires, borniers, peignes, terre, commandes et autres matériels à vérifier et compléter.');
+  if (!lines.length) return { values: null, issues: ['Ajoutez au moins un équipement avant de préparer le devis.', ...issues] };
+  if (lines.length > 200) return { values: null, issues: ['Le quantitatif dépasse les 200 lignes du devis ; aucun article n’a été supprimé. Scindez l’étude en plusieurs propositions.', ...issues] };
+  const values: QuoteValues = { ...EMPTY_QUOTE, lines, observations: `Source : générateur d’installation · ${v.building}.\n${issues.join('\n')}\nPrix fournisseurs, main-d’œuvre, frais et conditions commerciales à renseigner. Aucun budget complet ni validation technique automatique.` };
+  quoteTotals(values);
+  return { values, issues };
+}
