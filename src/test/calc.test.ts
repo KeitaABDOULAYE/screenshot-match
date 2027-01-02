@@ -15,6 +15,8 @@ import { powerBalance } from "@/lib/calc/power-balance";
 import { fuseK3, selectProtection } from "@/lib/calc/protection";
 import { tempFactor } from "@/lib/calc/tables";
 import { DEFAULT_SCHEMA, schemaTopology, schemaDifferentials, removeSchemaDifferential, schemaReport } from "@/lib/calc/schema";
+import { generatorCableTakeoff } from '@/lib/calc/generator-takeoff';
+import { generatorInputSchema, EMPTY_GENERATOR_CABLE_PURCHASE } from '@/lib/generator-input';
 import { generatorQuoteProposal } from '@/lib/calc/generator-quote';
 import { setPendingQuoteDraft, takePendingQuoteDraft } from '@/lib/pending-calc';
 import { EMPTY_QUOTE, quoteTotals } from "@/lib/calc/devis";
@@ -571,4 +573,53 @@ describe('quantitatif issu du générateur', () => {
     expect(quoteTotals(complete)).toMatchObject({ complete: true, material: 2800, total: 4300 });
     expect(complete.observations).toContain('Aucun budget complet ni validation technique automatique');
   });
+  const purchase = { designation: 'Câble déclaré 3G1,5', reference: 'Notice utilisateur', count: 2, extraLength: 2.5, price: 100.4 };
+  it('calcule le métré d’achat sans multiplier par les récepteurs et conserve le prix/m', () => {
+    const e = { ...base.equipment[0]!, cablePurchase: purchase };
+    expect(generatorCableTakeoff(e)).toMatchObject({ status: 'documented', quantity: 45, unitPrice: 100.4 });
+    const v = generatorQuoteProposal({ ...base, equipment: [e] }).values!;
+    expect(v.lines.find(l => l.id === 'cable:e')).toMatchObject({ quantity: 45, unitPrice: 100.4 });
+    expect(quoteTotals(v).material).toBe(8520);
+    expect(v.observations).toContain('Notice utilisateur'); expect(v.observations).toContain('2,50 m');
+  });
+  it('ne modifie ni la section ni la chute électrique avec du surplus d’achat ou plusieurs câbles achetés', () => {
+    const before = generateInstallation(base).circuits[0]!.sizing;
+    const after = generateInstallation({ ...base, equipment: [{ ...base.equipment[0]!, cablePurchase: purchase }] }).circuits[0]!.sizing;
+    expect(after).toEqual(before); expect(base.equipment[0]?.cable?.length).toBe(20);
+    expect(generatorReport({ ...base, equipment: [{ ...base.equipment[0]!, cablePurchase: purchase }] }).steps.find(s => s.title === 'Métré d’achat C1')?.detail).toContain('Stock non posé');
+  });
+  it('ne transforme pas un métré documenté incomplet en ancien parcours implicite', () => {
+    for (const patch of [{ designation: '' }, { reference: '' }, { count: null }, { extraLength: null }]) {
+      const e = { ...base.equipment[0]!, cablePurchase: { ...purchase, ...patch } };
+      expect(generatorCableTakeoff(e).status).toBe('pending');
+      const p = generatorQuoteProposal({ ...base, equipment: [e] });
+      expect(p.values?.lines.find(l => l.id === 'cable:e')).toBeUndefined(); expect(p.values?.lines.find(l => l.id === 'equipment:e')).toBeDefined();
+      expect(p.issues.join(' ')).toContain('câble non repris');
+    }
+  });
+  it('distingue le surplus nul, le prix nul et les données absentes', () => {
+    const e = { ...base.equipment[0]!, cablePurchase: { ...purchase, count: 1, extraLength: 0, price: 0 } };
+    expect(generatorCableTakeoff(e)).toMatchObject({ quantity: 20, unitPrice: 0, status: 'documented' });
+    expect(generatorCableTakeoff({ ...e, cablePurchase: { ...e.cablePurchase, price: null } })).toMatchObject({ quantity: 20, unitPrice: null });
+    expect(generatorCableTakeoff({ ...e, cablePurchase: EMPTY_GENERATOR_CABLE_PURCHASE }).status).toBe('pending');
+  });
+  it('refuse les quantités et montants hors domaine et signale un métré dépassant un million de mètres', () => {
+    for (const patch of [{ count: 0 }, { count: 1.5 }, { count: 101 }, { extraLength: -1 }, { extraLength: 1000001 }, { price: -1 }, { price: 1000000001 }]) {
+      expect(generatorInputSchema.safeParse({ ...base, equipment: [{ ...base.equipment[0]!, cablePurchase: { ...purchase, ...patch } }] }).success).toBe(false);
+    }
+    const p = generatorQuoteProposal({ ...base, equipment: [{ ...base.equipment[0]!, cablePurchase: { ...purchase, count: 100, extraLength: 1000000 } }] });
+    expect(p.values?.lines.find(l => l.id === 'cable:e')).toBeUndefined(); expect(p.issues.join(' ')).toContain('1 000 000 m');
+  });
+  it('préserve les anciens métrés et les données d’achat lors du transfert indépendant', () => {
+    expect(generatorCableTakeoff(base.equipment[0]!)).toMatchObject({ quantity: 20, status: 'legacy', unitPrice: null });
+    const input = { ...base, equipment: [{ ...base.equipment[0]!, cablePurchase: purchase }] }; const before = structuredClone(input);
+    const v = generatorQuoteProposal(input).values!; setPendingQuoteDraft(v); v.lines.find(l => l.id === 'cable:e')!.quantity = 99;
+    expect(takePendingQuoteDraft()?.lines.find(l => l.id === 'cable:e')?.quantity).toBe(45); expect(input).toEqual(before);
+  });
+  it('garde les fractions de mètre jusqu’au chiffrage puis arrondit au franc par ligne', () => {
+    const v = generatorQuoteProposal({ ...base, equipment: [{ ...base.equipment[0]!, cable: { ...base.equipment[0]!.cable!, length: 20.125 }, cablePurchase: { ...purchase, count: 3, extraLength: 0.125, price: 12.3 } }] }).values!;
+    const line = v.lines.find(l => l.id === 'cable:e')!; expect(line.quantity).toBe(60.75);
+    expect(quoteTotals(v).amounts[v.lines.indexOf(line)]).toBe(747);
+  });
+
 });

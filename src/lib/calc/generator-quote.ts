@@ -3,6 +3,7 @@ import { EMPTY_QUOTE, quoteTotals, type QuoteValues, type QuoteLine } from './de
 import { generateInstallation } from './generator';
 import { generatorSchemaProposal } from './generator-schema';
 import { generatorCoffretProposal } from './generator-coffret';
+import { generatorCableTakeoff } from './generator-takeoff';
 
 export interface GeneratorQuoteProposal { values: QuoteValues | null; issues: string[] }
 /** Route lengths are one cable run per departure, not metres of individual conductors or per receiver. */
@@ -15,7 +16,12 @@ export function generatorQuoteProposal(v: GeneratorInput): GeneratorQuoteProposa
   for (const c of g.circuits) {
     lines.push({ id: `equipment:${c.equipmentId}`, designation: `${c.room} · ${c.name}`, unit: 'u', quantity: c.quantity, unitPrice: c.price });
     if (c.sizing.status === 'sized' && c.cable?.length != null) {
-      lines.push({ id: `cable:${c.equipmentId}`, designation: `${c.id} · Câble à préciser · ${c.sizing.result.section} mm² ${c.cable.material === 'cu' ? 'cuivre' : 'aluminium'} · PE ${c.sizing.result.pe} mm² · composition à vérifier`, unit: 'm', quantity: c.cable.length, unitPrice: null });
+      const takeoff = generatorCableTakeoff(c);
+      if (takeoff.status === 'pending') issues.push(`${c.id} : câble non repris, ${takeoff.detail}`);
+      else {
+        lines.push({ id: `cable:${c.equipmentId}`, designation: `${c.id} · ${takeoff.designation} · ${c.sizing.result.section} mm² ${c.cable.material === 'cu' ? 'cuivre' : 'aluminium'} · PE ${c.sizing.result.pe} mm² · composition à vérifier`, unit: 'm', quantity: takeoff.quantity, unitPrice: takeoff.unitPrice });
+        if (c.cablePurchase) issues.push(`${c.id} : ${takeoff.detail}`);
+      }
     } else issues.push(`${c.id} : câble non repris, pré-dimensionnement à compléter ou hors domaine.`);
   }
   if (schema.values) {
@@ -29,7 +35,7 @@ export function generatorQuoteProposal(v: GeneratorInput): GeneratorQuoteProposa
     lines.push({ id: 'enclosure', designation: `Enveloppe seule · ${c.enclosure} · ${c.rows} rangée(s) × ${c.perRow} modules · ${v.coffret!.reference}`, unit: 'u', quantity: 1, unitPrice: null });
     issues.push(...coffret.issues);
   } else issues.push('Enveloppe non reprise : le coffret proposé n’est pas préparé.');
-  issues.push('Quantitatif prévisionnel : longueurs = un parcours par départ, sans multiplication par le nombre de récepteurs. Composition des câbles, neutre/PE, métrés, chutes, accessoires, borniers, peignes, terre, commandes et autres matériels à vérifier et compléter.');
+  issues.push('Quantitatif prévisionnel : métré simple = un parcours par départ, sans multiplication par le nombre de récepteurs. Métré documenté = (parcours + surplus d’achat par câble) × nombre de câbles identiques déclaré ; ne modifie pas le dimensionnement électrique. Composition des câbles, neutre/PE, métrés, chutes, accessoires, borniers, peignes, terre, commandes et autres matériels à vérifier et compléter.');
   if (!lines.length) return { values: null, issues: ['Ajoutez au moins un équipement avant de préparer le devis.', ...issues] };
   if (lines.length > 200) return { values: null, issues: ['Le quantitatif dépasse les 200 lignes du devis ; aucun article n’a été supprimé. Scindez l’étude en plusieurs propositions.', ...issues] };
   const values: QuoteValues = { ...EMPTY_QUOTE, lines, observations: `Source : générateur d’installation · ${v.building}.\n${issues.join('\n')}\nPrix fournisseurs, main-d’œuvre, frais et conditions commerciales à renseigner. Aucun budget complet ni validation technique automatique.` };

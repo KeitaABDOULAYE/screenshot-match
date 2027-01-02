@@ -10,6 +10,14 @@ export const generatorCableSchema = z.object({
 export const EMPTY_GENERATOR_CABLE: z.infer<typeof generatorCableSchema> = {
   length: null, material: null, insulation: null, method: null, ambient: null, grouped: null, maxDropPct: null, reference: '',
 };
+export const generatorCablePurchaseSchema = z.object({
+  designation: z.string().trim().max(160), reference: z.string().trim().max(160),
+  count: z.number().int().min(1).max(100).nullable(),
+  extraLength: z.number().min(0).max(1e6).nullable(), price: z.number().min(0).max(1e9).nullable(),
+});
+export const EMPTY_GENERATOR_CABLE_PURCHASE: z.infer<typeof generatorCablePurchaseSchema> = {
+  designation: '', reference: '', count: null, extraLength: null, price: null,
+};
 export const generatorDistributionSchema = z.object({
   general: z.number().positive().max(125).nullable(), reference: z.string().trim().max(200),
   differentials: z.array(z.object({
@@ -45,6 +53,7 @@ export const generatorInputSchema = z.object({
     power: positive.nullable(), cosphi: z.number().positive().max(1).nullable(), ku: z.number().positive().max(1).nullable(),
     supply: z.enum(["mono", "tri"]), price: z.number().min(0).max(1e9).nullable(),
     cable: generatorCableSchema.optional(),
+    cablePurchase: generatorCablePurchaseSchema.optional(),
     distribution: z.object({ phase: z.enum(['L1', 'L2', 'L3']).nullable(), differentialId: text }).optional(),
   })).max(100),
 });

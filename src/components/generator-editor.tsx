@@ -5,6 +5,7 @@ import { Panel } from "@/components/app-shell";
 import type { GeneratorInput } from "@/lib/generator-input";
 import { EMPTY_GENERATOR_CABLE } from '@/lib/generator-input';
 import { MATERIAL_LABELS, INSULATION_LABELS, METHOD_LABELS } from '@/lib/calc/tables';
+import { GeneratorCablePurchase } from '@/components/generator-cable-purchase';
 import { GeneratorDistribution } from '@/components/generator-distribution';
 import { GeneratorCoffretEditor } from '@/components/generator-coffret-editor';
 
@@ -50,7 +51,7 @@ export function GeneratorEditor({ value: v, onChange, disabled }: { value: Gener
         <Label className="block space-y-2"><span>Isolant du câble {i + 1}</span><select aria-label={`Isolant du câble ${i + 1}`} className="field-select" value={e.cable?.insulation ?? ''} onChange={x => edit({ cable: { ...EMPTY_GENERATOR_CABLE, ...e.cable, insulation: x.target.value === '' ? null : x.target.value as 'pvc' | 'pr' } })}><option value="">À préciser</option>{Object.entries(INSULATION_LABELS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></Label>
         <Label className="block space-y-2 sm:col-span-2"><span>Mode de pose du câble {i + 1}</span><select aria-label={`Mode de pose du câble ${i + 1}`} className="field-select" value={e.cable?.method ?? ''} onChange={x => edit({ cable: { ...EMPTY_GENERATOR_CABLE, ...e.cable, method: x.target.value === '' ? null : x.target.value as 'B' | 'C' | 'E' | 'D' } })}><option value="">À préciser</option>{Object.entries(METHOD_LABELS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></Label>
         <Label className="block space-y-2 sm:col-span-2"><span>Source des données de pose {i + 1}</span><Input aria-label={`Source des données de pose ${i + 1}`} maxLength={500} value={e.cable?.reference ?? ''} onChange={x => edit({ cable: { ...EMPTY_GENERATOR_CABLE, ...e.cable, reference: x.target.value } })} /></Label>
-      </div><p className="text-xs text-muted-foreground">Température du sol en pose enterrée. Chute du départ seul : tenir compte de l’amont. Tables du module câbles existant à contrôler avec les notices et les référentiels applicables ; une source saisie n’est pas vérifiée automatiquement.</p></div></details><Button type="button" variant="ghost" className="mt-3" onClick={() => onChange({ ...v, equipment: v.equipment.filter(x => x.id !== e.id) })}>Supprimer le groupe {i + 1}</Button></div>; })}
+      </div><p className="text-xs text-muted-foreground">Température du sol en pose enterrée. Chute du départ seul : tenir compte de l’amont. Tables du module câbles existant à contrôler avec les notices et les référentiels applicables ; une source saisie n’est pas vérifiée automatiquement.</p></div></details><GeneratorCablePurchase equipment={e} index={i + 1} onChange={edit} /><Button type="button" variant="ghost" className="mt-3" onClick={() => onChange({ ...v, equipment: v.equipment.filter(x => x.id !== e.id) })}>Supprimer le groupe {i + 1}</Button></div>; })}
     </Panel>
     <GeneratorDistribution value={v} onChange={onChange} />
     <GeneratorCoffretEditor value={v} onChange={onChange} />
