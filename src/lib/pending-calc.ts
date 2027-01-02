@@ -1,5 +1,6 @@
 /** Calcul enregistré en attente de réouverture dans son module (lu une seule fois, côté navigateur). */
 import type { SchemaValues } from './calc/schema';
+import type { CoffretValues } from './calc/coffret';
 export interface PendingCalc {
   id: string;
   kind: string;
@@ -28,5 +29,13 @@ export function setPendingSchemaDraft(values: SchemaValues) { schemaDraft = stru
 export function takePendingSchemaDraft(): SchemaValues | null {
   const draft = schemaDraft;
   schemaDraft = null;
+  return draft;
+}
+
+let coffretDraft: CoffretValues | null = null;
+export function setPendingCoffretDraft(values: CoffretValues) { coffretDraft = structuredClone(values); }
+export function takePendingCoffretDraft(): CoffretValues | null {
+  const draft = coffretDraft;
+  coffretDraft = null;
   return draft;
 }

@@ -21,6 +21,15 @@ export const generatorDistributionSchema = z.object({
 export const EMPTY_GENERATOR_DISTRIBUTION: z.infer<typeof generatorDistributionSchema> = {
   general: null, reference: '', differentials: [{ id: 'ID0', rating: null, sensitivity: null, type: null, reference: '' }],
 };
+export const generatorCoffretSchema = z.object({
+  enclosure: z.enum(['Apparent plastique', 'Encastré plastique', 'Apparent métallique', 'Encastré métallique']).nullable(),
+  rows: z.number().int().min(1).max(8).nullable(), perRow: z.number().int().min(1).max(36).nullable(),
+  reserve: z.number().min(0).max(100).nullable(), reference: z.string().trim().max(160),
+  devices: z.array(z.object({ key: z.string().min(1).max(160), modules: z.number().int().min(1).max(36).nullable(), reference: z.string().trim().max(160) })).max(100),
+});
+export const EMPTY_GENERATOR_COFFRET: z.infer<typeof generatorCoffretSchema> = {
+  enclosure: null, rows: null, perRow: null, reserve: null, reference: '', devices: [],
+};
 export const generatorInputSchema = z.object({
   building: z.enum(["Logement", "Villa", "Appartement", "Bureau", "Commerce", "Atelier", "Usine", "Autre"]),
   surface: positive.nullable(), levels: z.number().int().min(1).max(100).nullable(),
@@ -28,6 +37,7 @@ export const generatorInputSchema = z.object({
   earthing: z.enum(["À préciser", "TT", "TN-S", "TN-C", "IT"]),
   ks: z.number().positive().max(1).nullable(), conditions: z.string().max(2000),
   distribution: generatorDistributionSchema.optional(),
+  coffret: generatorCoffretSchema.optional(),
   rooms: z.array(z.object({ id: text.min(1), name: text.min(1), usage: text, surface: positive.nullable() })).min(1).max(30),
   equipment: z.array(z.object({
     id: text.min(1), roomId: text.min(1), name: text.min(1),

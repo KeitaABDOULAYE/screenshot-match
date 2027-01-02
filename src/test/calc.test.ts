@@ -7,8 +7,10 @@ import { luminaireCount } from "@/lib/calc/lighting";
 import { motorCurrent } from "@/lib/calc/motor";
 import { generateInstallation, generatorReport } from "@/lib/calc/generator";
 import { generatorSchemaProposal } from '@/lib/calc/generator-schema';
+import { generatorCoffretProposal, generatorCoffretTargets } from '@/lib/calc/generator-coffret';
 import { EMPTY_GENERATOR, type GeneratorInput } from "@/lib/generator-input";
 import { setPendingSchemaDraft, takePendingSchemaDraft } from '@/lib/pending-calc';
+import { setPendingCoffretDraft, takePendingCoffretDraft } from '@/lib/pending-calc';
 import { powerBalance } from "@/lib/calc/power-balance";
 import { fuseK3, selectProtection } from "@/lib/calc/protection";
 import { tempFactor } from "@/lib/calc/tables";
@@ -461,5 +463,55 @@ describe('schéma prévisionnel du générateur', () => {
     setPendingSchemaDraft(p.values); p.values.circuits[0]!.name = 'Modifié après transfert';
     const draft = takePendingSchemaDraft(); expect(draft?.circuits[0]?.name).toBe('Charge 0');
     expect(takePendingSchemaDraft()).toBeNull(); expect(base).toEqual(before);
+  });
+});
+
+describe('coffret proposé par le générateur', () => {
+  const base: GeneratorInput = { ...EMPTY_GENERATOR, voltage: 230, earthing: 'TT', rooms: [{ id: 'r', name: 'Bureau', usage: '', surface: null }],
+    distribution: { general: 40, reference: 'Étude utilisateur', differentials: [{ id: 'ID0', rating: 40, sensitivity: 30, type: 'A', reference: 'Notice déclarée' }, { id: 'ID1', rating: 25, sensitivity: 30, type: 'AC', reference: 'Autre notice' }] },
+    equipment: [0,1].map(i => ({ id: `e${i}`, roomId: 'r', name: `Charge ${i}`, type: 'Équipement', quantity: 1, power: 2.3, cosphi: 1, ku: 1, supply: 'mono', price: null, distribution: { differentialId: `ID${i}`, phase: null }, cable: { length: 20, material: 'cu', insulation: 'pvc', method: 'B', ambient: 30, grouped: 1, maxDropPct: 3, reference: 'Relevé utilisateur' } })),
+    coffret: { enclosure: 'Apparent plastique', rows: 2, perRow: 6, reserve: 25, reference: 'Notice coffret', devices: [{ key: 'general', modules: 2, reference: 'Notice Q0' }, { key: 'diff:ID0', modules: 2, reference: 'Largeur ID0' }, { key: 'diff:ID1', modules: 2, reference: 'Largeur ID1' }, { key: 'equipment:e0', modules: 1, reference: 'Largeur départ 0' }, { key: 'equipment:e1', modules: 1, reference: 'Largeur départ 1' }] } };
+  it('reprend tous les appareils du schéma y compris les différentiels vides et les largeurs saisies', () => {
+    const p = generatorCoffretProposal(base); expect(p.issues).toEqual([]); expect(p.values?.devices.map(d => d.id)).toEqual(['Q0','ID0','ID1','Q1','Q2']);
+    expect(p.values?.devices.map(d => [d.row, d.start, d.modules])).toEqual([[1,1,2],[1,3,2],[1,5,2],[2,1,1],[2,2,1]]);
+    expect(p.values?.devices[3]).toMatchObject({ name: 'Charge 0', reference: 'Largeur départ 0', characteristics: '10 A indicatif · 1.5 mm² · ID0' });
+    expect(generatorCoffretTargets(base).map(t => t.key)).toContain('equipment:e0');
+  });
+  it('ne remplace pas les capacités et largeurs manquantes par des exemples', () => {
+    const { coffret, ...old } = base; expect(generatorCoffretProposal(old).values).toBeNull();
+    for (const key of ['enclosure','rows','perRow','reserve'] as const) expect(generatorCoffretProposal({ ...base, coffret: { ...coffret!, [key]: null } }).values).toBeNull();
+    expect(generatorCoffretProposal({ ...base, coffret: { ...coffret!, reference: '' } }).values).toBeNull();
+    expect(generatorCoffretProposal({ ...base, coffret: { ...coffret!, devices: coffret!.devices.filter(d => d.key !== 'equipment:e0') } }).issues.join(' ')).toContain('Q1');
+    expect(generatorCoffretProposal({ ...base, coffret: { ...coffret!, devices: coffret!.devices.map(d => d.key === 'general' ? { ...d, modules: null, reference: '' } : d) } }).values).toBeNull();
+  });
+  it('refuse une capacité insuffisante ou un appareil plus large qu’une rangée sans omettre de matériel', () => {
+    expect(generatorCoffretProposal({ ...base, coffret: { ...base.coffret!, rows: 1 } }).values).toBeNull();
+    expect(generatorCoffretProposal({ ...base, coffret: { ...base.coffret!, devices: base.coffret!.devices.map(d => d.key === 'general' ? { ...d, modules: 7 } : d) } }).issues.join(' ')).toContain('plus large');
+  });
+  it('calcule la réserve choisie et signale son insuffisance sans déclarer de conformité', () => {
+    const p = generatorCoffretProposal(base); if (!p.values) throw new Error('Coffret attendu');
+    expect(inspectCoffret(p.values)).toMatchObject({ free: 4, capacity: 12, requiredFree: 3, reserveMet: true });
+    const unmet = generatorCoffretProposal({ ...base, coffret: { ...base.coffret!, reserve: 50 } });
+    expect(unmet.values?.devices).toHaveLength(5); expect(unmet.issues.join(' ')).toContain('Réserve demandée non disponible');
+    expect(generatorCoffretProposal({ ...base, coffret: { ...base.coffret!, reserve: 0 } }).issues).toEqual([]);
+  });
+  it('garde les largeurs liées aux équipements après réorganisation et détecte les appareils supprimés', () => {
+    const p = generatorCoffretProposal({ ...base, equipment: [...base.equipment].reverse(), coffret: { ...base.coffret!, devices: base.coffret!.devices.map(d => d.key === 'equipment:e0' ? { ...d, modules: 3 } : d) } });
+    expect(p.values?.devices.find(d => d.name === 'Charge 0')?.modules).toBe(3); expect(p.values?.devices.find(d => d.name === 'Charge 1')?.modules).toBe(1);
+    const changed = { ...base, equipment: [base.equipment[1]!] }; expect(generatorCoffretProposal(changed).issues.join(' ')).toContain('actualisez');
+    expect(generatorCoffretProposal({ ...changed, coffret: { ...base.coffret!, devices: base.coffret!.devices.filter(d => d.key !== 'equipment:e0') } }).values?.devices.map(d => d.id)).toEqual(['Q0','ID0','ID1','Q1']);
+  });
+  it('bloque le coffret si le schéma n’est pas préparé et refuse les largeurs dupliquées', () => {
+    expect(generatorCoffretProposal({ ...base, distribution: { ...base.distribution!, general: null } }).issues.join(' ')).toContain('schéma prévisionnel');
+    expect(generatorCoffretProposal({ ...base, coffret: { ...base.coffret!, devices: [...base.coffret!.devices, base.coffret!.devices[0]!] } }).issues.join(' ')).toContain('dupliquées');
+  });
+  it('refuse les dimensions hors domaine et les fractions de module', () => {
+    for (const patch of [{ rows: 0 }, { rows: 9 }, { perRow: 37 }, { reserve: -1 }, { reserve: 101 }]) expect(() => generatorCoffretProposal({ ...base, coffret: { ...base.coffret!, ...patch } })).toThrow('valeurs');
+    expect(() => generatorCoffretProposal({ ...base, coffret: { ...base.coffret!, devices: [{ ...base.coffret!.devices[0]!, modules: 1.5 }] } })).toThrow('valeurs');
+  });
+  it('transfère un nouveau brouillon indépendant et ne modifie pas les entrées', () => {
+    const before = structuredClone(base); const p = generatorCoffretProposal(base); if (!p.values) throw new Error('Coffret attendu');
+    setPendingCoffretDraft(p.values); p.values.devices[0]!.modules = 10;
+    const draft = takePendingCoffretDraft(); expect(draft?.devices[0]?.modules).toBe(2); expect(takePendingCoffretDraft()).toBeNull(); expect(base).toEqual(before);
   });
 });

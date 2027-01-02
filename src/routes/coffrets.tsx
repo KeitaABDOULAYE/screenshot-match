@@ -9,6 +9,7 @@ import { PageHeader, Panel } from "@/components/app-shell";
 import { SaveDialog } from "@/components/calc/calc-page";
 import { ReportView } from "@/components/calc/report-view";
 import { Button } from "@/components/ui/button";
+import { CoffretDrawing, coffretDimensions } from "@/components/coffret-drawing";
 import { Input } from "@/components/ui/input";
 import { useSubscription } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -16,7 +17,7 @@ import type { Json } from "@/integrations/supabase/types";
 import { autoArrange, coffretDef, EMPTY_COFFRET, inspectCoffret, type CoffretValues, type DinDevice } from "@/lib/calc/coffret";
 import { CalcError, type Report } from "@/lib/calc/types";
 import { exportReportsPdf } from "@/lib/pdf";
-import { takePendingCalc, type PendingCalc } from "@/lib/pending-calc";
+import { takePendingCalc, takePendingCoffretDraft, type PendingCalc } from "@/lib/pending-calc";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/coffrets")({
@@ -30,12 +31,15 @@ function Page() {
   const [dialog, setDialog] = useState(false);
   const [editing, setEditing] = useState<PendingCalc | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  const [generated, setGenerated] = useState(false);
   const svg = useRef<SVGSVGElement>(null);
   const { isPro } = useSubscription();
   const queryClient = useQueryClient();
 
   useEffect(() => {
     setHydrated(true);
+    const generatedDraft = takePendingCoffretDraft();
+    if (generatedDraft) { setValues(generatedDraft); setGenerated(true); return; }
     const pending = takePendingCalc("coffret");
     if (pending) { setValues(pending.inputs as CoffretValues); setEditing(pending); }
   }, []);
@@ -71,8 +75,7 @@ function Page() {
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30_000);
   };
-  const width = 80 + Math.min(36, Math.max(1, values.perRow || 1)) * 28;
-  const height = 90 + Math.min(8, Math.max(1, values.rows || 1)) * 110;
+  const { height } = coffretDimensions(values);
   const geometricIssues = report ? inspectCoffret(values).issues : [];
 
   return (
@@ -86,6 +89,7 @@ function Page() {
         </> : <Button asChild variant="outline"><Link to="/abonnement">Sauvegarde et rapport PDF : PRO</Link></Button>}
       </PageHeader>
       {editing && <Panel><div className="flex flex-wrap items-center gap-3"><p className="text-sm">Modification de <strong>{editing.title}</strong> · {editing.projectName}</p><Button disabled={!isPro || !report || updateSaved.isPending} onClick={() => updateSaved.mutate()}>Mettre à jour</Button><Button asChild variant="outline"><Link to="/projets/$id" params={{ id: editing.projectId }}>Retour au projet</Link></Button></div></Panel>}
+      {generated && <Panel><h2 className="font-semibold">Nouveau brouillon de coffret issu du générateur</h2><p className="mt-2 text-sm text-muted-foreground">Aucun coffret enregistré n’a été remplacé. Vérifiez les largeurs, références, réserve et contraintes fabricant, puis enregistrez cette vue séparément dans un projet. Placement géométrique uniquement ; borniers, accessoires, câblage et dissipation thermique restent à étudier.</p></Panel>}
       <Panel>
         <h2 className="mb-4 font-semibold">Caractéristiques du coffret</h2>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -124,21 +128,7 @@ function Page() {
               <div className="mb-3 flex gap-2"><Button size="sm" variant="outline" onClick={() => zoomIn()}>Agrandir</Button><Button size="sm" variant="outline" onClick={() => zoomOut()}>Réduire</Button><Button size="sm" variant="outline" onClick={() => resetTransform()}>Recentrer</Button></div>
               <div className="overflow-hidden rounded-lg border bg-muted/30">
                 <TransformComponent wrapperStyle={{ width: "100%", height: Math.min(600, height + 20) }}>
-                  <svg ref={svg} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label="Vue de face du coffret électrique" className="text-navy" fontFamily="sans-serif">
-                    <rect x={8} y={8} width={width - 16} height={height - 16} rx={12} fill="white" stroke="currentColor" strokeWidth={2} />
-                    <text x={24} y={32} fill="currentColor" fontSize={14} fontWeight="bold">XYNERGIX CI · {values.enclosure}</text>
-                    {Array.from({ length: Math.min(8, Math.max(1, values.rows || 1)) }, (_, i) => <g key={i}>
-                      <text x={18} y={98 + i * 110} fill="currentColor" fontSize={11}>R{i + 1}</text>
-                      <rect x={40} y={78 + i * 110} width={width - 80} height={44} fill="none" stroke="currentColor" strokeOpacity={0.3} />
-                      {Array.from({ length: Math.min(36, Math.max(1, values.perRow || 1)) }, (_, j) => <g key={j}><line x1={40 + j * 28} y1={65 + i * 110} x2={40 + j * 28} y2={138 + i * 110} stroke="currentColor" strokeOpacity={0.15} /><text x={54 + j * 28} y={151 + i * 110} textAnchor="middle" fontSize={9} fill="currentColor">{j + 1}</text></g>)}
-                    </g>)}
-                    {values.devices.filter((d) => d.row <= values.rows && d.start <= values.perRow && d.modules > 0).map((d) => {
-                      const x = 40 + (d.start - 1) * 28, y = 65 + (d.row - 1) * 110;
-                      const w = Math.min(d.modules, values.perRow - d.start + 1) * 28;
-                      return <g key={d.id}><title>{`${d.id} · ${d.name} · ${d.reference} · ${d.characteristics}`}</title><rect x={x + 1} y={y} width={w - 2} height={73} rx={3} fill="white" stroke="currentColor" strokeWidth={2} /><text x={x + w / 2} y={y + 20} textAnchor="middle" fontSize={10} fill="currentColor">{d.id}</text><rect x={x + w / 2 - 5} y={y + 30} width={10} height={16} rx={2} fill="currentColor" /><text x={x + w / 2} y={y + 62} textAnchor="middle" fontSize={9} fill="currentColor">{d.modules} M</text></g>;
-                    })}
-                    <text x={24} y={height - 18} fontSize={10} fill="currentColor">Implantation géométrique uniquement · à vérifier</text>
-                  </svg>
+                  <CoffretDrawing ref={svg} values={values} />
                 </TransformComponent>
               </div>
             </>}

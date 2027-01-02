@@ -10,6 +10,7 @@ describe('Générateur réservé au PRO', () => {
     expect(result.allowed).toBe(true);
     if (!result.allowed) throw new Error('Proposition attendue');
     expect(result.schema.values).toBeNull();
+    expect(result.coffret.values).toBeNull();
     expect(result.report.checks.find(c => c.label === 'Schéma prévisionnel')?.detail).toContain('Renseignez la distribution');
   });
 });
