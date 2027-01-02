@@ -1,0 +1,22 @@
+import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Link } from '@tanstack/react-router';
+import { useAuth, useSubscription } from '@/hooks/use-auth';
+import { compareMaterials } from '@/lib/materials.functions';
+import { Panel } from '@/components/app-shell';
+import { Button } from '@/components/ui/button';
+
+export function MaterialComparison({selected,onRemove,onClear}:{selected:{slug:string;name:string}[];onRemove:(slug:string)=>void;onClear:()=>void}) {
+  const [open,setOpen]=useState(false);
+  const {user}=useAuth();const {isPro,loading}=useSubscription();const fetchComparison=useServerFn(compareMaterials);
+  const slugs=selected.map(i=>i.slug);
+  const result=useQuery({queryKey:['material-comparison',user?.id,isPro,slugs],queryFn:()=>fetchComparison({data:{slugs}}),enabled:open&&!!user&&isPro&&slugs.length>=2,retry:false});
+  return <Panel className="mb-6 min-w-0 wrap-break-word"><h2 className="font-semibold">Comparer les matériels · PRO</h2><p className="mt-2 text-sm text-muted-foreground">Sélectionnez de deux à quatre fiches, y compris sur plusieurs pages. La sélection reste pendant cette visite, pas après rechargement. Aucune compatibilité ni recommandation d’achat n’est déduite.</p>
+    <ul className="mt-3 space-y-2">{selected.map(i=><li key={i.slug} className="grid min-w-0 gap-2 rounded-lg border p-2 text-sm sm:flex sm:flex-wrap sm:items-center sm:justify-between"><span className="min-w-0 wrap-break-word">{i.name}</span><Button className="h-auto max-w-full whitespace-normal py-2" size="sm" variant="ghost" onClick={()=>onRemove(i.slug)}>Retirer · {i.name}</Button></li>)}</ul>
+    <div className="mt-3 flex flex-wrap gap-2"><Button disabled={!open&&slugs.length<2} onClick={()=>setOpen(!open)}>{open?'Fermer la comparaison':'Comparer les fiches sélectionnées'}</Button>{slugs.length>0&&<Button variant="outline" onClick={()=>{setOpen(false);onClear();}}>Vider la sélection</Button>}</div>
+    {open&&<section aria-label="Comparaison des matériels" className="mt-4">
+      {slugs.length<2?<p role="status">Ajoutez une deuxième fiche pour comparer.</p>:loading?<p role="status">Vérification de l’accès…</p>:!user||!isPro||result.data?.denied?<><h3 className="font-semibold">Réservé à XYNERGIX CI PRO</h3><p className="mt-2 text-sm">Les aperçus restent publics. La comparaison et les textes approfondis vérifient vos droits dans Lovable Cloud.</p><Button asChild variant="outline" className="mt-3"><Link to="/abonnement">Découvrir l’abonnement PRO</Link></Button></>:result.isPending?<p role="status">Chargement de la comparaison…</p>:result.isError?<><p role="alert">La comparaison n’a pas pu être chargée. Votre sélection est conservée.</p><Button variant="outline" onClick={()=>void result.refetch()}>Réessayer la comparaison</Button></>:<div className="grid gap-4 md:grid-cols-2">{result.data?.items.map(({material:m,details})=><article key={m.slug} className="min-w-0 rounded-lg border p-4"><h3 className="font-semibold">{m.name}</h3><p className="mt-2 text-xs font-semibold text-primary">{m.scope==='reference'?'Référence exacte documentée':'Famille générale, pas une référence exacte'} · {m.access}</p><h4 className="mt-3 font-semibold">Fonction et utilisation</h4><p className="mt-2 text-sm">{m.usage}</p><h4 className="mt-3 font-semibold">Caractéristiques documentées</h4>{m.specs.length?<ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{m.specs.map(s=><li key={s}>{s}</li>)}</ul>:<p className="mt-2 text-sm">Valeurs exactes à documenter pour la référence retenue.</p>}{details?.sections.map(s=><div key={s.heading}><h4 className="mt-3 font-semibold">{s.heading}</h4>{s.paragraphs.map(p=><p key={p} className="mt-2 text-sm">{p}</p>)}</div>)}<ul className="mt-3 space-y-2 text-sm">{m.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="text-primary underline">{s.label}</a></li>)}</ul>{details&&<ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-muted-foreground">{details.references.map(r=><li key={r}>{r}</li>)}</ul>}<p className="mt-3 text-xs text-muted-foreground">Comparer les tensions, courants, dimensions, fonctions, conditions et notices réelles avant de décider. Une différence de famille ne prouve pas qu’un appareil peut remplacer l’autre.</p></article>)}</div>}
+    </section>}
+  </Panel>;
+}

@@ -1218,3 +1218,17 @@ describe('implantation multizones et cheminements',()=>{
   it('ne conserve pas de longueur pour points absents, mauvais départ ou coordonnées hors plan',()=>{for(const route of [{...layout.routes[0]!,toPoint:'P9'},{...layout.routes[0]!,circuitId:'Q2'},{...layout.routes[0]!,via:[{x:'11',y:'2'}]}])expect(inspect({...value,layout:{...layout,routes:[route]}}).routes).toEqual([]);expect(inspect({...value,floor:{...floor,points:[floor.points[0]!]}}).routes).toEqual([]);});
   it('refuse doublons, trop de données et points non finis',()=>{expect(()=>inspect({...value,layout:{...layout,zones:[layout.zones[0]!,layout.zones[0]!]}})).toThrow('dupliqués');expect(()=>planPathLength([{x:0,y:0},{x:NaN,y:1}])).toThrow('finies');expect(()=>inspect({...value,layout:{...layout,routes:Array.from({length:61},()=>layout.routes[0]!)}})).toThrow('maximum');});
 });
+
+describe('Référentiel choisi pour le générateur', () => {
+  it('conserve la série 2024 déclarée sans modifier les tables ni valider les prescriptions', async () => {
+    const { generatorReport } = await import('@/lib/calc/generator');
+    const { EMPTY_GENERATOR, generatorInputSchema } = await import('@/lib/generator-input');
+    const input={...EMPTY_GENERATOR,rooms:[{id:'r',name:'Bureau',usage:'Bureau',surface:20}]};
+    const report=generatorReport(input);
+    expect(report.hypotheses[0]).toContain('Série NF C 15-100 révisée 2024');
+    expect(report.hypotheses[0]).toContain('tables existantes inchangées');
+    expect(generatorInputSchema.parse({...input,standardReference:'Contrat particulier'}).standardReference).toBe('Contrat particulier');
+    const {standardReference: _unused,...legacy}=input;
+    expect(generatorReport(legacy).hypotheses[0]).toContain('non renseigné');
+  });
+});

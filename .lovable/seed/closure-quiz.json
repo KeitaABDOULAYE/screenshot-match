@@ -1,0 +1,592 @@
+[
+  {
+    "id": "cloture-pouvoirs-coupure-1",
+    "question": "Pour 8 kA présumés et 10 kA de pouvoir pertinent à la même tension, la comparaison est :",
+    "choices": [
+      "Défavorable",
+      "Favorable pour ce seul critère",
+      "Une preuve de sélectivité",
+      "Un réglage de surcharge"
+    ],
+    "answer": 1,
+    "why": "10 ≥ 8, mais ce seul critère ne valide pas le circuit.",
+    "level": "intermediaire",
+    "kind": "Calcul",
+    "resource": "cours:cloture-pouvoirs-coupure",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-pouvoirs-coupure-2",
+    "question": "Icw = 12 kA sans durée suffit-il à vérifier une temporisation ?",
+    "choices": [
+      "Oui toujours",
+      "Oui sous 63 A",
+      "Non, la durée manque"
+    ],
+    "answer": 2,
+    "why": "La tenue de courte durée est associée à un temps et à des conditions documentées.",
+    "level": "intermediaire",
+    "kind": "Situation pratique",
+    "resource": "cours:cloture-pouvoirs-coupure",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-contrainte-thermique-1",
+    "question": "100 A constants pendant 0,2 s donnent :",
+    "choices": [
+      "20 A²s",
+      "2 000 A²s",
+      "50 A²s",
+      "200 W"
+    ],
+    "answer": 1,
+    "why": "I²t = 100² × 0,2 = 2 000 A²s.",
+    "level": "intermediaire",
+    "kind": "Calcul",
+    "resource": "cours:cloture-contrainte-thermique",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-contrainte-thermique-2",
+    "question": "k²S² valide-t-il les supports mécaniques des barres ?",
+    "choices": [
+      "Oui",
+      "Non",
+      "Seulement si S est paire"
+    ],
+    "answer": 1,
+    "why": "Le modèle thermique ne vérifie pas les efforts électrodynamiques ni les supports.",
+    "level": "intermediaire",
+    "kind": "Situation pratique",
+    "resource": "cours:cloture-contrainte-thermique",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-categories-contacteurs-1",
+    "question": "30 opérations/h, 6 h/j, 200 jours donnent :",
+    "choices": [
+      "36 000 opérations",
+      "6 000 opérations",
+      "180 opérations",
+      "1 200 opérations"
+    ],
+    "answer": 0,
+    "why": "30 × 6 × 200 = 36 000, selon la convention donnée.",
+    "level": "intermediaire",
+    "kind": "Calcul",
+    "resource": "cours:cloture-categories-contacteurs",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-categories-contacteurs-2",
+    "question": "25 A sans catégorie ni tension suffisent-ils pour choisir un contacteur moteur ?",
+    "choices": [
+      "Oui",
+      "Non",
+      "Oui si le coffret est grand"
+    ],
+    "answer": 1,
+    "why": "Le courant assigné dépend des conditions d’emploi, pas seulement d’un nombre en ampères.",
+    "level": "intermediaire",
+    "kind": "Situation pratique",
+    "resource": "cours:cloture-categories-contacteurs",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-mesure-incertitude-1",
+    "question": "Pleine échelle 100 A, classe 1 % de pleine échelle, lecture 20 A :",
+    "choices": [
+      "20 ± 0,2 A",
+      "20 ± 1 A",
+      "20 ± 100 A",
+      "20 ± 10 A"
+    ],
+    "answer": 1,
+    "why": "1 % de 100 A vaut 1 A, et non 1 % de la lecture.",
+    "level": "intermediaire",
+    "kind": "Calcul",
+    "resource": "cours:cloture-mesure-incertitude",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-mesure-incertitude-2",
+    "question": "Une précision numérique « % lecture + points » suit-elle la seule règle pleine échelle ?",
+    "choices": [
+      "Oui",
+      "Non",
+      "Oui si le rapport est entier"
+    ],
+    "answer": 1,
+    "why": "Les conventions diffèrent ; la notice et la résolution doivent être prises en compte.",
+    "level": "intermediaire",
+    "kind": "Situation pratique",
+    "resource": "cours:cloture-mesure-incertitude",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-cpi-it-1",
+    "question": "Logique fictive : alarme sous 50 kΩ, mesure 30 kΩ. État ?",
+    "choices": [
+      "Inactive",
+      "Active",
+      "Preuve de conformité"
+    ],
+    "answer": 1,
+    "why": "30 est inférieur à 50 ; le résultat décrit seulement la logique donnée.",
+    "level": "intermediaire",
+    "kind": "Calcul",
+    "resource": "cours:cloture-cpi-it",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-cpi-it-2",
+    "question": "Maintien au premier défaut signifie-t-il qu’on peut ignorer l’alarme ?",
+    "choices": [
+      "Oui",
+      "Non",
+      "Oui si aucun voyant rouge"
+    ],
+    "answer": 1,
+    "why": "Continuité et traitement du défaut sont deux exigences distinctes.",
+    "level": "intermediaire",
+    "kind": "Situation pratique",
+    "resource": "cours:cloture-cpi-it",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-coordination-documentee-1",
+    "question": "Limite de sélectivité 4 kA, courant présumé 5 kA :",
+    "choices": [
+      "Limite couverte",
+      "Limite non couverte",
+      "Filiation prouvée"
+    ],
+    "answer": 1,
+    "why": "5 kA dépasse 4 kA ; la donnée ne permet pas la revendication.",
+    "level": "intermediaire",
+    "kind": "Calcul",
+    "resource": "cours:cloture-coordination-documentee",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-coordination-documentee-2",
+    "question": "Un grand écart de calibres prouve-t-il la filiation ?",
+    "choices": [
+      "Oui",
+      "Non",
+      "Oui en triphasé"
+    ],
+    "answer": 1,
+    "why": "Les calibres seuls ne documentent pas une association de protection d’accompagnement.",
+    "level": "intermediaire",
+    "kind": "Situation pratique",
+    "resource": "cours:cloture-coordination-documentee",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-echauffement-coffret-1",
+    "question": "Pertes simultanées de 4, 6 et 10 W :",
+    "choices": [
+      "20 W",
+      "20 °C",
+      "240 W",
+      "10 W"
+    ],
+    "answer": 0,
+    "why": "Les pertes s’additionnent en watts ; une température demande un modèle de dissipation.",
+    "level": "intermediaire",
+    "kind": "Calcul",
+    "resource": "cours:cloture-echauffement-coffret",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-echauffement-coffret-2",
+    "question": "20 % de modules libres prouvent-ils la tenue thermique ?",
+    "choices": [
+      "Oui",
+      "Non",
+      "Oui sans moteur"
+    ],
+    "answer": 1,
+    "why": "La réserve de place ne suffit pas à vérifier les températures et pertes.",
+    "level": "intermediaire",
+    "kind": "Situation pratique",
+    "resource": "cours:cloture-echauffement-coffret",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-enveloppe-separation-1",
+    "question": "8 unités fonctionnelles plus 3 nouvelles donnent :",
+    "choices": [
+      "11 unités",
+      "11 modules DIN nécessairement",
+      "24 unités",
+      "3 unités"
+    ],
+    "answer": 0,
+    "why": "La somme vaut 11 unités ; une unité n’équivaut pas automatiquement à un module DIN.",
+    "level": "intermediaire",
+    "kind": "Calcul",
+    "resource": "cours:cloture-enveloppe-separation",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-enveloppe-separation-2",
+    "question": "Une forme de séparation autorise-t-elle toute intervention sous tension ?",
+    "choices": [
+      "Oui",
+      "Non",
+      "Oui si IP est élevé"
+    ],
+    "answer": 1,
+    "why": "Une caractéristique constructive n’est pas une autorisation d’intervention.",
+    "level": "intermediaire",
+    "kind": "Situation pratique",
+    "resource": "cours:cloture-enveloppe-separation",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-maintenance-tracabilite-1",
+    "question": "Une indication passe de 40 à 46 °C : écart ?",
+    "choices": [
+      "6 °C",
+      "86 °C",
+      "46 %",
+      "Preuve de desserrage"
+    ],
+    "answer": 0,
+    "why": "L’écart vaut 6 °C ; la cause doit être étudiée séparément.",
+    "level": "intermediaire",
+    "kind": "Calcul",
+    "resource": "cours:cloture-maintenance-tracabilite",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-maintenance-tracabilite-2",
+    "question": "Un point chaud impose-t-il un resserrage immédiat sous tension ?",
+    "choices": [
+      "Oui",
+      "Non",
+      "Oui si la borne est visible"
+    ],
+    "answer": 1,
+    "why": "Une observation n’autorise pas une intervention dangereuse et ne démontre pas une cause unique.",
+    "level": "intermediaire",
+    "kind": "Situation pratique",
+    "resource": "cours:cloture-maintenance-tracabilite",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-commande-securite-1",
+    "question": "Autorisation à 5 s, marche volontaire à 8 s : intervalle ?",
+    "choices": [
+      "13 s",
+      "3 s",
+      "40 s",
+      "0 s"
+    ],
+    "answer": 1,
+    "why": "8 − 5 = 3 s ; aucun réglage de sécurité ne s’en déduit.",
+    "level": "intermediaire",
+    "kind": "Calcul",
+    "resource": "cours:cloture-commande-securite",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-commande-securite-2",
+    "question": "Réarmement et ordre de marche sont-ils identiques ?",
+    "choices": [
+      "Oui",
+      "Non",
+      "Oui avec un relais thermique"
+    ],
+    "answer": 1,
+    "why": "Les deux fonctions doivent être distinguées dans la description de la commande.",
+    "level": "intermediaire",
+    "kind": "Situation pratique",
+    "resource": "cours:cloture-commande-securite",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-planification-reseaux-1",
+    "question": "100 kW, croissance supposée 10 %/an, 2 ans :",
+    "choices": [
+      "120 kW",
+      "121 kW",
+      "102 kW",
+      "200 kW"
+    ],
+    "answer": 1,
+    "why": "La croissance composée donne 100 × 1,1² = 121 kW.",
+    "level": "intermediaire",
+    "kind": "Calcul",
+    "resource": "cours:cloture-planification-reseaux",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-planification-reseaux-2",
+    "question": "Une production locale nouvelle laisse-t-elle forcément valables les études de défaut ?",
+    "choices": [
+      "Oui",
+      "Non",
+      "Oui si la demande baisse"
+    ],
+    "answer": 1,
+    "why": "Une source nouvelle peut modifier les flux et contributions au court-circuit.",
+    "level": "intermediaire",
+    "kind": "Situation pratique",
+    "resource": "cours:cloture-planification-reseaux",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-production-raccordement-1",
+    "question": "Consommation 60 kW, production 80 kW, import positif :",
+    "choices": [
+      "+20 kW",
+      "−20 kW",
+      "140 kW",
+      "0 kW"
+    ],
+    "answer": 1,
+    "why": "60 − 80 = −20 kW ; cela représente un export dans la convention donnée.",
+    "level": "intermediaire",
+    "kind": "Calcul",
+    "resource": "cours:cloture-production-raccordement",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-production-raccordement-2",
+    "question": "Des seuils de découplage de 2010 sont-ils applicables automatiquement partout ?",
+    "choices": [
+      "Oui",
+      "Non",
+      "Oui en basse tension"
+    ],
+    "answer": 1,
+    "why": "Les réglages dépendent des exigences actuelles et du site, pas seulement d’un ancien article.",
+    "level": "intermediaire",
+    "kind": "Situation pratique",
+    "resource": "cours:cloture-production-raccordement",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-postes-hta-1",
+    "question": "75 % de 400 kVA vaut :",
+    "choices": [
+      "300 kVA",
+      "300 kW nécessairement",
+      "475 kVA",
+      "100 kVA"
+    ],
+    "answer": 0,
+    "why": "400 × 0,75 = 300 kVA ; le facteur de puissance est nécessaire pour les kW.",
+    "level": "intermediaire",
+    "kind": "Calcul",
+    "resource": "cours:cloture-postes-hta",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-postes-hta-2",
+    "question": "Un sectionneur peut-il couper automatiquement tout courant de charge et de défaut ?",
+    "choices": [
+      "Oui",
+      "Non",
+      "Oui s’il est visible"
+    ],
+    "answer": 1,
+    "why": "Les fonctions et aptitudes de coupure doivent être documentées ; elles ne se confondent pas.",
+    "level": "intermediaire",
+    "kind": "Situation pratique",
+    "resource": "cours:cloture-postes-hta",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-coupure-mt-1",
+    "question": "La période d’une grandeur à 50 Hz vaut :",
+    "choices": [
+      "50 ms",
+      "20 ms",
+      "2 s",
+      "5 ms"
+    ],
+    "answer": 1,
+    "why": "T = 1/f = 0,02 s = 20 ms.",
+    "level": "intermediaire",
+    "kind": "Calcul",
+    "resource": "cours:cloture-coupure-mt",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-coupure-mt-2",
+    "question": "La tension nominale seule valide-t-elle toutes les conditions transitoires de coupure ?",
+    "choices": [
+      "Oui",
+      "Non",
+      "Oui si le courant est faible"
+    ],
+    "answer": 1,
+    "why": "Les conditions de rétablissement et de défaut doivent être vérifiées séparément.",
+    "level": "intermediaire",
+    "kind": "Situation pratique",
+    "resource": "cours:cloture-coupure-mt",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-raccords-foudre-1",
+    "question": "8 liaisons avec 2 interfaces chacune donnent :",
+    "choices": [
+      "10 interfaces",
+      "16 interfaces",
+      "4 interfaces",
+      "16 raccords obligatoires"
+    ],
+    "answer": 1,
+    "why": "Le résultat est 16 interfaces à étudier, pas un nombre automatique de pièces.",
+    "level": "intermediaire",
+    "kind": "Calcul",
+    "resource": "cours:cloture-raccords-foudre",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-raccords-foudre-2",
+    "question": "Un raccord quelconque convient-il au cuivre et à l’aluminium sans notice ?",
+    "choices": [
+      "Oui",
+      "Non",
+      "Oui si les sections sont égales"
+    ],
+    "answer": 1,
+    "why": "La combinaison de métaux demande une compatibilité documentée ; l’égalité des sections ne suffit pas.",
+    "level": "intermediaire",
+    "kind": "Situation pratique",
+    "resource": "cours:cloture-raccords-foudre",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-surveillance-foudre-1",
+    "question": "Sans remise à zéro, compteur 12 puis 15 :",
+    "choices": [
+      "27 événements",
+      "3 nouveaux événements",
+      "15 joules",
+      "Preuve de protection"
+    ],
+    "answer": 1,
+    "why": "La différence vaut 3 événements indiqués ; les limites du compteur subsistent.",
+    "level": "intermediaire",
+    "kind": "Calcul",
+    "resource": "cours:cloture-surveillance-foudre",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  },
+  {
+    "id": "cloture-surveillance-foudre-2",
+    "question": "Un compteur inchangé certifie-t-il la continuité de toutes les liaisons ?",
+    "choices": [
+      "Oui",
+      "Non",
+      "Oui pendant un an"
+    ],
+    "answer": 1,
+    "why": "Le comptage d’événements n’est pas une vérification de continuité.",
+    "level": "intermediaire",
+    "kind": "Situation pratique",
+    "resource": "cours:cloture-surveillance-foudre",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null,
+    "published": true
+  }
+]

@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
-import { MATERIAL_PAGE_SIZE, materialDetailsSchema, materialSchema, type Material } from '@/lib/materials';
+import { MATERIAL_PAGE_SIZE, materialComparisonSchema, materialDetailsSchema, materialSchema, type Material } from '@/lib/materials';
 export const listMaterials = createServerFn({method:'GET'})
   .inputValidator(z.object({q:z.string().max(120),cat:z.string().max(40),type:z.enum(['','reference','famille']),page:z.number().int().min(1).max(10000)}))
   .handler(async ({data})=>{
@@ -37,4 +37,24 @@ export const getProMaterial = createServerFn({method:'GET'}).middleware([require
  const {data:row,error}=await context.supabase.from('material_content_pro').select('content').eq('slug',data.slug).maybeSingle();
  if(error)throw new Error('La fiche approfondie n’a pas pu être chargée.');
  return {details:row?materialDetailsSchema.parse(row.content):null,denied:false};
+});
+export const compareMaterials = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).inputValidator(materialComparisonSchema).handler(async({data,context})=>{
+  const {data:active,error:accessError}=await context.supabase.rpc('is_pro',{_user_id:context.userId});
+  if(accessError)throw new Error('Impossible de vérifier l’accès PRO.');
+  const items:{material:Material;details:z.infer<typeof materialDetailsSchema>|null}[]=[];
+  if(active!==true)return {denied:true,items};
+  // At most four references, one row at a time; use the caller's RLS for PRO texts.
+  for(const slug of data.slugs){
+    const {data:row,error}=await context.supabase.from('material_library').select('slug,category,name,specs,usage,scope,sources,access').eq('slug',slug).eq('published',true).maybeSingle();
+    if(error||!row)throw new Error('Une fiche sélectionnée est indisponible. Modifiez votre sélection.');
+    const material=materialSchema.parse(row);
+    let details:z.infer<typeof materialDetailsSchema>|null=null;
+    if(material.access==='PRO'){
+      const {data:full,error:fullError}=await context.supabase.from('material_content_pro').select('content').eq('slug',slug).maybeSingle();
+      if(fullError)throw new Error('La comparaison détaillée n’a pas pu être chargée.');
+      details=full?materialDetailsSchema.parse(full.content):null;
+    }
+    items.push({material,details});
+  }
+  return {denied:false,items};
 });

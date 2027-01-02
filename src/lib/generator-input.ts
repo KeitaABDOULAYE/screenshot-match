@@ -55,6 +55,7 @@ export const generatorBudgetSchema = z.object({
 });
 export const EMPTY_GENERATOR_BUDGET: z.infer<typeof generatorBudgetSchema> = { prices: [], extras: [], labor: null, fees: null, observations: '' };
 export const generatorInputSchema = z.object({
+  standardReference: z.string().trim().max(500).optional(),
   building: z.enum(["Logement", "Villa", "Appartement", "Bureau", "Commerce", "Atelier", "Usine", "Autre"]),
   surface: positive.nullable(), levels: z.number().int().min(1).max(100).nullable(),
   system: z.enum(["mono", "tri"]), voltage: z.number().positive().max(1000).nullable(),
@@ -76,5 +77,6 @@ export const generatorInputSchema = z.object({
 });
 export type GeneratorInput = z.infer<typeof generatorInputSchema>;
 export const EMPTY_GENERATOR: GeneratorInput = {
+  standardReference: 'Série NF C 15-100 révisée 2024',
   building: "Logement", surface: null, levels: null, system: "mono", voltage: null, earthing: "À préciser", ks: null, conditions: "", rooms: [], equipment: [],
 };

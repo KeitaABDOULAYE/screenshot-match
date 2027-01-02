@@ -26,6 +26,8 @@ export function quizExclusions(rounds: string[][]): string[] {
   return [...new Set(rounds.flat())].slice(0, 200);
 }
 export function quizResource(resource: string): { course?: string; tool?: '/schemas-industriels' | '/schemas-inversion' | '/schemas-etoile-triangle' | '/schemas-variateur' | '/coffrets' | '/dimensionnement/eclairage'; q?: string } {
+  // Explicit course references from the public bank, never arbitrary URLs.
+  if (/^cours:[a-z0-9][a-z0-9-]{0,119}$/.test(resource)) return { course: resource.slice(6) };
   if (['grandeurs-loi-ohm','puissances-alternatif','chute-de-tension','section-cable','protection-circuits','mise-a-la-terre','lois-kirchhoff','energie-electrique','bilan-puissance','eclairage-methodologie','commande-demarrage-direct','commande-etoile-triangle','variateur-principes'].includes(resource)) return { course: resource };
   const tools = { demarrage: '/schemas-industriels', inversion: '/schemas-inversion', etoile: '/schemas-etoile-triangle', variateur: '/schemas-variateur', coffret: '/coffrets', eclairage: '/dimensionnement/eclairage' } as const;
   if (resource in tools) {

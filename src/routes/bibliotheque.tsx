@@ -9,6 +9,9 @@ import { MATERIAL_CATEGORIES, MATERIAL_PAGE_SIZE, normalizeMaterialFilters } fro
 import { materialsQuery } from '@/lib/materials.queries';
 import { ProMaterialDetails } from '@/components/pro-material-details';
 import { seo } from "@/lib/seo";
+import { materialQuizTheme } from '@/lib/quiz-themes';
+import { useState } from 'react';
+import { MaterialComparison } from '@/components/material-comparison';
 
 export const Route = createFileRoute("/bibliotheque")({
   validateSearch: z.object({ cat: z.string().optional(), q: z.string().optional(), type:z.string().optional(),page:z.number().optional() }),
@@ -23,6 +26,7 @@ export const Route = createFileRoute("/bibliotheque")({
 function CatalogError({reset}: ErrorComponentProps) {const router=useRouter();return <Panel><p role="alert">Le catalogue n’a pas pu être chargé.</p><Button className="mt-3" onClick={()=>void router.invalidate().then(reset)}>Réessayer</Button></Panel>;}
 
 function Page() {
+  const [selected,setSelected]=useState<{slug:string;name:string}[]>([]);
   const search = Route.useSearch();
   const filters = normalizeMaterialFilters(search);
   const {cat,q}=search;
@@ -59,6 +63,7 @@ function Page() {
       <label className="mb-4 block max-w-md text-sm">Type de fiche<select className="field-select mt-1" value={filters.type} onChange={e=>void navigate({to:'.',search:prev=>({...prev,type:e.target.value||undefined,page:undefined})})}><option value="">Toutes les fiches</option><option value="famille">Caractéristiques générales</option><option value="reference">Références constructeur</option></select></label>
       <p role="status" className="mb-4 text-sm">{data.total} fiche(s) trouvée(s) · page {filters.page} sur {pages}</p>
       <p className="mb-5 text-xs text-muted-foreground">Fiches générales et références exactes distinctes. Les références constructeur sont documentaires, sans recommandation d’achat ni sélection automatique. Aucune photographie n’est reproduite sans autorisation ; les photos et notices se consultent chez le fabricant. Les anciens documents datés ne remplacent pas la révision en vigueur.</p>
+      <MaterialComparison selected={selected} onRemove={slug=>setSelected(prev=>prev.filter(i=>i.slug!==slug))} onClear={()=>setSelected([])}/>
       {categories.length === 0 && <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">Aucun matériel ne correspond à cette recherche.</p>}
       <div className="space-y-8">
         {categories.map((c) => (
@@ -68,11 +73,13 @@ function Page() {
               {c.items.map((i) => (
                 <Panel key={i.slug}>
                   <h3 className="text-base font-semibold">{i.name}</h3>
+                  <Button className="mt-3 h-auto max-w-full whitespace-normal py-2" size="sm" variant="outline" disabled={!selected.some(s=>s.slug===i.slug)&&selected.length>=4} aria-pressed={selected.some(s=>s.slug===i.slug)} onClick={()=>setSelected(prev=>prev.some(s=>s.slug===i.slug)?prev.filter(s=>s.slug!==i.slug):prev.length<4?[...prev,{slug:i.slug,name:i.name}]:prev)}>{selected.some(s=>s.slug===i.slug)?'Retirer de la comparaison':'Ajouter à la comparaison'} · {i.name}</Button>
                   <p className="mt-2 text-xs font-semibold text-primary">{i.scope==='reference'?'Référence constructeur documentée':'Caractéristiques générales par famille'} · {i.access}</p>
                   <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Caractéristiques</p>
                   <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">{i.specs.map((s) => <li key={s}>{s}</li>)}</ul>
                   <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Domaine d'utilisation</p>
                   <p className="mt-1 text-sm">{i.usage}</p>
+                  <Link to="/formation/quiz" search={{theme:materialQuizTheme(i.category) || undefined}} className="mt-3 inline-block text-sm font-semibold text-primary underline">Quiz du thème · {i.name}</Link>
                   {i.access==='PRO'&&<ProMaterialDetails slug={i.slug} name={i.name}/>}
                   {i.sources.length>0&&<div className="mt-4"><h4 className="text-sm font-semibold">Documentation officielle</h4><ul className="mt-2 space-y-2 text-sm">{i.sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline">{source.label}</a></li>)}</ul><p className="mt-2 text-xs text-muted-foreground">Dimensions, disponibilité locale, version et conditions d’emploi à confirmer auprès du fabricant.</p></div>}
                 </Panel>

@@ -1,0 +1,1250 @@
+[
+  {
+    "access": "FREE",
+    "slug": "cloture-pouvoirs-coupure",
+    "title": "Disjoncteurs : distinguer Icu, Ics et Icw",
+    "level": "Intermédiaire",
+    "category": "installations",
+    "minutes": 18,
+    "summary": "Comprendre les grandeurs de coupure et leurs conditions, sans assimiler calibre et tenue au court-circuit.",
+    "sections": [
+      {
+        "heading": "Courant d’emploi et courant de défaut",
+        "paragraphs": [
+          "Le calibre ou réglage de surcharge traite le fonctionnement normal du circuit. Le courant de court-circuit présumé décrit une sollicitation très différente au point où l’appareil est installé.",
+          "La capacité de couper dépend notamment de la tension assignée, du nombre de pôles et des conditions d’essai. Une valeur en kA isolée du reste de la fiche est insuffisante."
+        ],
+        "diagram": {
+          "title": "Démarche de lecture · Disjoncteurs : distinguer Icu, Ics et Icw",
+          "labels": [
+            "Identifier la grandeur ou fonction",
+            "Lire les conditions et la source",
+            "Comparer les données",
+            "Documenter les limites"
+          ]
+        }
+      },
+      {
+        "heading": "Trois grandeurs distinctes",
+        "paragraphs": [
+          "Icu désigne le pouvoir de coupure ultime selon les conditions d’essai du matériel industriel. Ics caractérise le pouvoir de coupure de service ; il ne faut pas remplacer l’un par l’autre sans comprendre l’exigence de continuité retenue.",
+          "Icw est un courant admissible de courte durée associé à un temps. Ce n’est ni un calibre d’utilisation permanente, ni une preuve autonome de sélectivité. Les définitions et séquences exactes se vérifient dans l’édition et la notice applicables."
+        ]
+      },
+      {
+        "heading": "Comparer au point d’installation",
+        "paragraphs": [
+          "Dans une comparaison pédagogique, le pouvoir de coupure pertinent doit couvrir le courant présumé maximal. Cette comparaison ne vérifie pas le déclenchement en bout de ligne, la contrainte thermique ou la coordination amont/aval.",
+          "Une éventuelle association bénéficiant d’une protection d’accompagnement demande un tableau constructeur pour les références exactes. Le simple fait que l’appareil amont ait une valeur plus élevée ne suffit pas."
+        ],
+        "formula": "Comparaison limitée : pouvoir de coupure pertinent ≥ courant de court-circuit présumé maximal"
+      },
+      {
+        "heading": "Constituer la preuve",
+        "paragraphs": [
+          "Relever référence, tension, pôles, grandeur Icu/Ics/Icn pertinente, courant présumé et source du calcul. Identifier ce que demande le cahier des charges après coupure.",
+          "Signaler séparément toute donnée absente ; conserver la révision des documents et ne jamais qualifier l’ensemble conforme sur cette seule comparaison."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Comparaison fictive",
+        "statement": "À la même tension, le courant présumé maximal est 8 kA et le pouvoir de coupure pertinent déclaré 10 kA. Que vérifie la comparaison ?",
+        "solution": [
+          "10 ≥ 8 : la comparaison de ces deux valeurs est favorable.",
+          "Elle ne prouve ni sélectivité ni tenue thermique ni conformité globale."
+        ]
+      },
+      {
+        "title": "Grandeur manquante",
+        "statement": "Une fiche indique Icw = 12 kA sans durée. Peut-on utiliser cette donnée pour une temporisation ?",
+        "solution": [
+          "Non : Icw est indissociable de la durée annoncée.",
+          "Il faut aussi les conditions d’application et l’étude de coordination."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une procédure de manipulation sous tension.",
+      "Les références anciennes, françaises ou étrangères ne constituent pas des obligations applicables automatiquement en Côte d’Ivoire. Vérifier les textes locaux, l’édition et les exigences contractuelles.",
+      "Aucune dimension, valeur assignée, prix ou validation de conformité d’un matériel réel n’est déduit de ces exemples.",
+      "Les séquences d’essai et associations de filiation ne sont pas calculées dans ce cours."
+    ],
+    "references": [
+      "Jacques Marie Broust, Appareillages et installations électriques industriels, Dunod, © 2008, nouvelle présentation 2013/2019 ; document fourni.",
+      "Passages utilisés : pages PDF 84–89. La pagination imprimée peut différer.",
+      "Les tableaux, photographies et figures du document ne sont pas redistribués ; les exemples numériques ci-dessous sont fictifs."
+    ]
+  },
+  {
+    "access": "FREE",
+    "slug": "cloture-contrainte-thermique",
+    "title": "Court-circuit : lire la contrainte thermique I²t",
+    "level": "Intermédiaire",
+    "category": "dimensionnement",
+    "minutes": 18,
+    "summary": "Comparer l’énergie passante et la tenue d’un conducteur sans remplacer une étude de protection.",
+    "sections": [
+      {
+        "heading": "Une grandeur intégrée",
+        "paragraphs": [
+          "La contrainte thermique du défaut est l’intégrale du carré du courant pendant son passage. Son unité est A²s ; ce n’est pas une énergie en joules à elle seule.",
+          "Quand le courant est limité ou non sinusoïdal, une simple intensité présumée multipliée par un temps supposé peut donner une mauvaise représentation. On lit la courbe d’énergie passante de l’appareil."
+        ],
+        "formula": "J = ∫ i(t)² dt ; approximation à courant constant : J = I² × t",
+        "diagram": {
+          "title": "Démarche de lecture · Court-circuit : lire la contrainte thermique I²t",
+          "labels": [
+            "Identifier la grandeur ou fonction",
+            "Lire les conditions et la source",
+            "Comparer les données",
+            "Documenter les limites"
+          ]
+        }
+      },
+      {
+        "heading": "Tenue du conducteur",
+        "paragraphs": [
+          "Le modèle adiabatique compare la contrainte à k²S². S est la section et k dépend du matériau, de l’isolant et des températures initiale/finale admises.",
+          "Le coefficient k doit être documenté dans le domaine applicable ; il n’est pas proposé automatiquement ici. Le modèle ne décrit pas les efforts électrodynamiques des barres."
+        ],
+        "formula": "Jadmissible = k²S² ; S ≥ √J / k"
+      },
+      {
+        "heading": "Lecture des courbes",
+        "paragraphs": [
+          "Relever la tension et les conditions de la courbe constructeur, ainsi que la plage des courants présumés. Vérifier le maximum pertinent sur la plage étudiée.",
+          "Un relais thermique associé à un disjoncteur peut avoir une limite propre. Le pouvoir de coupure du disjoncteur ne garantit pas à lui seul la survie de tous les éléments du départ."
+        ]
+      },
+      {
+        "heading": "Limite de conclusion",
+        "paragraphs": [
+          "Une comparaison favorable concerne uniquement le modèle thermique et les données fournies. Continuité du PE, durée de coupure, déclenchement, bornes et coordination restent à vérifier.",
+          "Les exemples utilisent des valeurs fictives explicites et ne fournissent aucun réglage pour une installation réelle."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Contrainte fictive",
+        "statement": "Un courant supposé constant de 100 A passe pendant 0,2 s. Calculer I²t.",
+        "solution": [
+          "100² × 0,2 = 2 000 A²s.",
+          "Cette approximation n’est valable que pour le courant supposé constant."
+        ]
+      },
+      {
+        "title": "Modèle insuffisant",
+        "statement": "Une comparaison k²S² est favorable. Les efforts sur les supports de barres sont-ils validés ?",
+        "solution": [
+          "Non : la comparaison est thermique.",
+          "Les efforts électrodynamiques et supports demandent une autre vérification."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une procédure de manipulation sous tension.",
+      "Les références anciennes, françaises ou étrangères ne constituent pas des obligations applicables automatiquement en Côte d’Ivoire. Vérifier les textes locaux, l’édition et les exigences contractuelles.",
+      "Aucune dimension, valeur assignée, prix ou validation de conformité d’un matériel réel n’est déduit de ces exemples.",
+      "Aucun coefficient k constructeur ou normatif n’est inventé ; le modèle doit être utilisé dans son domaine."
+    ],
+    "references": [
+      "Jacques Marie Broust, Appareillages et installations électriques industriels, Dunod, © 2008, nouvelle présentation 2013/2019 ; document fourni.",
+      "Passages utilisés : pages PDF 73–78, 166–170. La pagination imprimée peut différer.",
+      "Les tableaux, photographies et figures du document ne sont pas redistribués ; les exemples numériques ci-dessous sont fictifs."
+    ]
+  },
+  {
+    "access": "FREE",
+    "slug": "cloture-categories-contacteurs",
+    "title": "Contacteurs : catégorie d’emploi et durabilité",
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 18,
+    "summary": "Relier la charge, les manœuvres et les données de longévité à une catégorie d’emploi documentée.",
+    "sections": [
+      {
+        "heading": "Le courant ne suffit pas",
+        "paragraphs": [
+          "Deux récepteurs de même courant peuvent demander des pouvoirs de fermeture et de coupure différents. Un moteur à l’arrêt, un moteur lancé et un condensateur ne sollicitent pas les contacts de la même façon.",
+          "La catégorie d’emploi situe les conditions prévues. Le courant assigné d’emploi se lit à la tension et dans la catégorie annoncées, pas comme une valeur universelle."
+        ],
+        "diagram": {
+          "title": "Démarche de lecture · Contacteurs : catégorie d’emploi et durabilité",
+          "labels": [
+            "Identifier la grandeur ou fonction",
+            "Lire les conditions et la source",
+            "Comparer les données",
+            "Documenter les limites"
+          ]
+        }
+      },
+      {
+        "heading": "Comparer les usages",
+        "paragraphs": [
+          "AC-1 concerne notamment les charges résistives ou faiblement inductives. AC-3 décrit la commande courante de moteurs à cage, avec coupure du moteur lancé ; AC-4 couvre des manœuvres plus sévères comme la marche par à-coups.",
+          "Ces repères de lecture ne remplacent pas la définition dans l’édition applicable. Une commutation de condensateurs a des appels particuliers et demande le matériel et la documentation adaptés."
+        ]
+      },
+      {
+        "heading": "Compter les manœuvres",
+        "paragraphs": [
+          "Le nombre d’opérations estimé sur une période met en relation cadence et durée d’usage. Il faut préciser si l’on compte un cycle complet ou une opération selon la convention du constructeur.",
+          "Le résultat se compare à la courbe de durabilité électrique à la charge réelle. Une durée calendaire sans cadence ne permet pas d’estimer l’usure électrique."
+        ],
+        "formula": "N = cadence × heures par jour × jours d’utilisation"
+      },
+      {
+        "heading": "Lire sans transformer en choix automatique",
+        "paragraphs": [
+          "Relever catégorie, tension, courant, fréquence de manœuvre et durabilité attendue. Séparer tenue mécanique et tenue électrique.",
+          "Les valeurs d’exemple du livre et leurs courbes illustratives ne sont pas des caractéristiques de références commerciales. Aucune périodicité d’échange n’est imposée par ce cours."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Cadence fictive",
+        "statement": "Une convention fictive compte 30 opérations/h pendant 6 h/j et 200 jours. Calculer le nombre annuel.",
+        "solution": [
+          "30 × 6 × 200 = 36 000 opérations.",
+          "Comparer seulement à une courbe utilisant la même convention de comptage."
+        ]
+      },
+      {
+        "title": "Fiche incomplète",
+        "statement": "Un contacteur est annoncé 25 A sans catégorie ni tension. Peut-on le retenir pour un moteur ?",
+        "solution": [
+          "Non : la catégorie et la tension sont nécessaires.",
+          "Il faut également la cadence, la charge et la coordination du départ."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une procédure de manipulation sous tension.",
+      "Les références anciennes, françaises ou étrangères ne constituent pas des obligations applicables automatiquement en Côte d’Ivoire. Vérifier les textes locaux, l’édition et les exigences contractuelles.",
+      "Aucune dimension, valeur assignée, prix ou validation de conformité d’un matériel réel n’est déduit de ces exemples.",
+      "Aucune courbe fictive n’est assimilée à une référence constructeur."
+    ],
+    "references": [
+      "Jacques Marie Broust, Appareillages et installations électriques industriels, Dunod, © 2008, nouvelle présentation 2013/2019 ; document fourni.",
+      "Passages utilisés : pages PDF 140–144, 328–330. La pagination imprimée peut différer.",
+      "Les tableaux, photographies et figures du document ne sont pas redistribués ; les exemples numériques ci-dessous sont fictifs."
+    ]
+  },
+  {
+    "access": "FREE",
+    "slug": "cloture-mesure-incertitude",
+    "title": "Mesures : pleine échelle, rapport et polarité",
+    "level": "Intermédiaire",
+    "category": "generale",
+    "minutes": 18,
+    "summary": "Interpréter la précision annoncée et les rapports de mesure sans confondre erreur relative et pleine échelle.",
+    "sections": [
+      {
+        "heading": "Identifier la convention",
+        "paragraphs": [
+          "La classe d’un appareil analogique peut exprimer une fraction de la pleine échelle. La précision d’un appareil numérique peut combiner pourcentage de lecture et nombre de points.",
+          "Lire la notice avant de calculer : ces conventions ne sont pas interchangeables. Une erreur maximale n’est pas une correction à ajouter systématiquement à toutes les lectures."
+        ],
+        "diagram": {
+          "title": "Démarche de lecture · Mesures : pleine échelle, rapport et polarité",
+          "labels": [
+            "Identifier la grandeur ou fonction",
+            "Lire les conditions et la source",
+            "Comparer les données",
+            "Documenter les limites"
+          ]
+        }
+      },
+      {
+        "heading": "Calculer un intervalle pédagogique",
+        "paragraphs": [
+          "Avec une classe exprimée en pourcentage de pleine échelle, la borne absolue est la pleine échelle multipliée par ce pourcentage. La même borne absolue représente une part relative plus importante pour les faibles lectures.",
+          "L’intervalle ne couvre ici ni étalonnage, ni environnement, ni transformateur de mesure associé."
+        ],
+        "formula": "Borne absolue = pleine échelle × classe / 100 ; intervalle = lecture ± borne"
+      },
+      {
+        "heading": "Transformateurs de mesure",
+        "paragraphs": [
+          "Un rapport de courant ou de tension traduit deux grandeurs nominales. Le rapport idéal ne garantit pas la précision à toutes les charges et fréquences.",
+          "La polarité et le sens des mesures interviennent dans le signe de la puissance. Un signe inattendu demande de vérifier les conventions et documents, pas d’inverser des conducteurs sous tension."
+        ]
+      },
+      {
+        "heading": "Sécurité et traçabilité",
+        "paragraphs": [
+          "Consigner gamme, rapport, classe, charge secondaire, sens conventionnel, conditions et date de la mesure. Les transformateurs de courant ont des précautions particulières ; ne jamais ouvrir leur secondaire lorsqu’ils sont en service.",
+          "Les exercices sont faits sur documents et valeurs fictives, sans demande de mesure sur une installation alimentée."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Pleine échelle fictive",
+        "statement": "Un appareil analogique de pleine échelle 100 A, classe fictive 1 % de pleine échelle, lit 20 A. Donner l’intervalle.",
+        "solution": [
+          "La borne vaut 100 × 1/100 = 1 A.",
+          "L’intervalle associé est [19 ; 21] A, hors autres contributions."
+        ]
+      },
+      {
+        "title": "Convention distincte",
+        "statement": "Une notice numérique exprime un pourcentage de lecture et des points. Peut-on reprendre uniquement la règle analogique ?",
+        "solution": [
+          "Non : suivre la formule de la notice numérique.",
+          "Ajouter les contributions prévues, avec la gamme et la résolution pertinentes."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une procédure de manipulation sous tension.",
+      "Les références anciennes, françaises ou étrangères ne constituent pas des obligations applicables automatiquement en Côte d’Ivoire. Vérifier les textes locaux, l’édition et les exigences contractuelles.",
+      "Aucune dimension, valeur assignée, prix ou validation de conformité d’un matériel réel n’est déduit de ces exemples.",
+      "Les classes exactes et limites d’exploitation ne sont pas prescrites ici."
+    ],
+    "references": [
+      "Jacques Marie Broust, Appareillages et installations électriques industriels, Dunod, © 2008, nouvelle présentation 2013/2019 ; document fourni.",
+      "Passages utilisés : pages PDF 157–160. La pagination imprimée peut différer.",
+      "Les tableaux, photographies et figures du document ne sont pas redistribués ; les exemples numériques ci-dessous sont fictifs."
+    ]
+  },
+  {
+    "access": "FREE",
+    "slug": "cloture-cpi-it",
+    "title": "Réseau IT : rôle du contrôleur permanent d’isolement",
+    "level": "Intermédiaire",
+    "category": "installations",
+    "minutes": 18,
+    "summary": "Comprendre alarme et recherche du premier défaut sans présenter l’IT comme une protection sans contraintes.",
+    "sections": [
+      {
+        "heading": "Surveiller l’isolement",
+        "paragraphs": [
+          "Le schéma IT comporte une source isolée de la terre ou reliée par une impédance selon son architecture. Les masses restent reliées au dispositif de protection prévu.",
+          "Le contrôleur permanent d’isolement surveille l’état d’isolement et signale une dégradation selon ses principes et conditions de mesure. Une alarme n’est pas un effacement du défaut."
+        ],
+        "diagram": {
+          "title": "Démarche de lecture · Réseau IT : rôle du contrôleur permanent d’isolement",
+          "labels": [
+            "Identifier la grandeur ou fonction",
+            "Lire les conditions et la source",
+            "Comparer les données",
+            "Documenter les limites"
+          ]
+        }
+      },
+      {
+        "heading": "Premier défaut et continuité",
+        "paragraphs": [
+          "La continuité recherchée au premier défaut exige une conception et une exploitation adaptées. Ne pas conclure que ce défaut est inoffensif dans toute situation.",
+          "Il faut identifier le défaut, organiser sa recherche et son traitement ; le second défaut peut conduire à des conditions très différentes et nécessiter une coupure."
+        ]
+      },
+      {
+        "heading": "Lire les informations",
+        "paragraphs": [
+          "Distinguer résistance d’isolement indiquée, seuil configuré et état de l’alarme. Les réseaux avec électronique ou capacité élevée peuvent demander un dispositif compatible.",
+          "La localisation du défaut et la surveillance peuvent être des fonctions distinctes. Conserver la notice du contrôleur et la description de l’architecture."
+        ],
+        "formula": "Exemple d’alarme déclarée : alarme si Rmesurée < seuil configuré"
+      },
+      {
+        "heading": "Ce que le cours ne valide pas",
+        "paragraphs": [
+          "L’absence d’alarme ne prouve pas la continuité des conducteurs de protection ni la bonne élimination du second défaut. Le réglage doit venir de l’étude applicable.",
+          "Aucune valeur seuil universelle n’est donnée ; les anciennes affirmations générales du livre sur le premier défaut ne sont pas reprises comme assurance de sécurité."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Seuil fictif",
+        "statement": "Une logique fictive alarme sous 50 kΩ. L’indication est 30 kΩ. Quel est l’état logique ?",
+        "solution": [
+          "30 < 50 : l’alarme est active dans cette logique fictive.",
+          "Ces valeurs ne prescrivent aucun réglage réel."
+        ]
+      },
+      {
+        "title": "Après alarme",
+        "statement": "La continuité est maintenue au premier défaut dans un réseau étudié. Faut-il ignorer l’alarme ?",
+        "solution": [
+          "Non : organiser la recherche et la correction selon les procédures applicables.",
+          "Le maintien temporaire ne supprime pas le risque d’un second défaut."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une procédure de manipulation sous tension.",
+      "Les références anciennes, françaises ou étrangères ne constituent pas des obligations applicables automatiquement en Côte d’Ivoire. Vérifier les textes locaux, l’édition et les exigences contractuelles.",
+      "Aucune dimension, valeur assignée, prix ou validation de conformité d’un matériel réel n’est déduit de ces exemples.",
+      "Pas d’étude complète IT, de réglage réel ni de garantie de sécurité au premier défaut."
+    ],
+    "references": [
+      "Jacques Marie Broust, Appareillages et installations électriques industriels, Dunod, © 2008, nouvelle présentation 2013/2019 ; document fourni.",
+      "Passages utilisés : pages PDF 160–164, 203–208. La pagination imprimée peut différer.",
+      "Les tableaux, photographies et figures du document ne sont pas redistribués ; les exemples numériques ci-dessous sont fictifs."
+    ]
+  },
+  {
+    "access": "FREE",
+    "slug": "cloture-coordination-documentee",
+    "title": "Sélectivité et filiation : demander la bonne preuve",
+    "level": "Intermédiaire",
+    "category": "dimensionnement",
+    "minutes": 18,
+    "summary": "Distinguer continuité de service et protection d’accompagnement, avec références exactes et conditions documentées.",
+    "sections": [
+      {
+        "heading": "Deux objectifs différents",
+        "paragraphs": [
+          "La sélectivité recherche une coupure limitée à la partie concernée par un défaut. La filiation ou protection d’accompagnement concerne une association de dispositifs permettant une tenue documentée au court-circuit.",
+          "Une association peut offrir une fonction sans offrir l’autre. Ne pas utiliser les termes comme synonymes, ni les déduire du seul rapport des calibres."
+        ],
+        "diagram": {
+          "title": "Démarche de lecture · Sélectivité et filiation : demander la bonne preuve",
+          "labels": [
+            "Identifier la grandeur ou fonction",
+            "Lire les conditions et la source",
+            "Comparer les données",
+            "Documenter les limites"
+          ]
+        }
+      },
+      {
+        "heading": "Domaine et limite",
+        "paragraphs": [
+          "Une sélectivité peut être limitée à un courant ; il faut préciser la plage, la tension, les réglages et les références. Une valeur limite ne doit pas être présentée comme une garantie totale.",
+          "Pour les appareils limiteurs, les interactions sont rapides. Les courbes isolées et un décalage temporel générique ne remplacent pas les tableaux d’association nécessaires."
+        ]
+      },
+      {
+        "heading": "Comparaison fictive",
+        "paragraphs": [
+          "Si une limite documentée est fournie dans les mêmes conditions, on compare le courant présumé à cette limite. Cela ne crée pas une preuve lorsque le tableau n’existe pas.",
+          "Le résultat dépend aussi des états et réglages retenus. Une modification d’appareil ou de source invalide la comparaison précédente."
+        ],
+        "formula": "Critère limité : courant présumé ≤ limite de sélectivité documentée"
+      },
+      {
+        "heading": "Dossier de coordination",
+        "paragraphs": [
+          "Conserver la source et la révision du tableau, les références amont/aval, la tension et les réglages. Noter séparément les limites de sélectivité et de protection d’accompagnement.",
+          "Le délai générique proposé dans le livre n’est pas repris comme règle universelle. Une personne compétente examine l’ensemble des contraintes et conditions."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Limite fictive",
+        "statement": "Un tableau fictif à la bonne tension donne une limite de sélectivité de 4 kA. Le courant présumé est 5 kA. Conclusion ?",
+        "solution": [
+          "5 > 4 : la limite donnée ne couvre pas le courant présumé.",
+          "Aucune sélectivité totale ne peut être revendiquée avec cette donnée."
+        ]
+      },
+      {
+        "title": "Calibres seuls",
+        "statement": "Les calibres amont et aval sont très différents. Est-ce une preuve de filiation ?",
+        "solution": [
+          "Non : l’association doit être documentée pour les références exactes.",
+          "La tension, le courant présumé et les conditions doivent être vérifiés."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une procédure de manipulation sous tension.",
+      "Les références anciennes, françaises ou étrangères ne constituent pas des obligations applicables automatiquement en Côte d’Ivoire. Vérifier les textes locaux, l’édition et les exigences contractuelles.",
+      "Aucune dimension, valeur assignée, prix ou validation de conformité d’un matériel réel n’est déduit de ces exemples.",
+      "Aucun tableau constructeur ni délai universel de sélectivité n’est créé."
+    ],
+    "references": [
+      "Jacques Marie Broust, Appareillages et installations électriques industriels, Dunod, © 2008, nouvelle présentation 2013/2019 ; document fourni.",
+      "Passages utilisés : pages PDF 166–178. La pagination imprimée peut différer.",
+      "Les tableaux, photographies et figures du document ne sont pas redistribués ; les exemples numériques ci-dessous sont fictifs."
+    ]
+  },
+  {
+    "access": "FREE",
+    "slug": "cloture-echauffement-coffret",
+    "title": "Coffret : occupation DIN et bilan des pertes",
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 18,
+    "summary": "Comprendre pourquoi la place disponible n’est pas une validation thermique du tableau.",
+    "sections": [
+      {
+        "heading": "Deux contrôles séparés",
+        "paragraphs": [
+          "L’occupation des modules concerne la géométrie. Les pertes des conducteurs, contacts et bobines chauffent l’air et les appareils du coffret.",
+          "Un coffret peu rempli peut néanmoins concentrer des pertes ; un coffret bien réparti n’est pas automatiquement apte aux conditions thermiques prévues."
+        ],
+        "diagram": {
+          "title": "Démarche de lecture · Coffret : occupation DIN et bilan des pertes",
+          "labels": [
+            "Identifier la grandeur ou fonction",
+            "Lire les conditions et la source",
+            "Comparer les données",
+            "Documenter les limites"
+          ]
+        }
+      },
+      {
+        "heading": "Recenser les pertes",
+        "paragraphs": [
+          "Relever les puissances dissipées dans les notices aux courants et conditions pertinentes. Identifier les bobines alimentées en permanence et les charges simultanées.",
+          "Lorsque le modèle est applicable, les pertes résistives varient avec I²R. Les valeurs nominales ne doivent pas être copiées à toutes les charges sans justification."
+        ],
+        "formula": "Pertes résistives = I²R ; bilan de pertes = somme des contributions documentées"
+      },
+      {
+        "heading": "Dissipation et température",
+        "paragraphs": [
+          "La température dépend de l’enveloppe, des faces exposées, de la ventilation, des cloisonnements et de la température ambiante. Les surfaces réellement disponibles comptent.",
+          "Le livre présente une méthode et des abaques historiques ; ils ne sont pas transposés en calcul universel. Vérifier la méthode actuelle, ses hypothèses et les règles du constructeur."
+        ]
+      },
+      {
+        "heading": "Conserver les conditions",
+        "paragraphs": [
+          "Documenter pertes, simultanéité, température extérieure, montage de l’enveloppe et état des ouvertures. Les limites des appareils et du tableau doivent être examinées séparément.",
+          "Toute modification importante des charges ou de la ventilation appelle une nouvelle vérification, même si les modules tiennent toujours physiquement."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Pertes fictives",
+        "statement": "Trois éléments dissipent respectivement 4 W, 6 W et 10 W simultanément. Donner leur sous-total.",
+        "solution": [
+          "4 + 6 + 10 = 20 W.",
+          "Il ne s’agit pas d’une température ; autres pertes et dissipation restent à étudier."
+        ]
+      },
+      {
+        "title": "Module libre",
+        "statement": "Une réserve géométrique de 20 % est disponible. Le tableau est-il thermiquement validé ?",
+        "solution": [
+          "Non : géométrie et thermique sont des contrôles distincts.",
+          "Examiner pertes, ambiance, ventilation et limites du fabricant."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une procédure de manipulation sous tension.",
+      "Les références anciennes, françaises ou étrangères ne constituent pas des obligations applicables automatiquement en Côte d’Ivoire. Vérifier les textes locaux, l’édition et les exigences contractuelles.",
+      "Aucune dimension, valeur assignée, prix ou validation de conformité d’un matériel réel n’est déduit de ces exemples.",
+      "Pas de calcul d’échauffement réel par abaques historiques ni d’attestation thermique."
+    ],
+    "references": [
+      "Jacques Marie Broust, Appareillages et installations électriques industriels, Dunod, © 2008, nouvelle présentation 2013/2019 ; document fourni.",
+      "Passages utilisés : pages PDF 236–247. La pagination imprimée peut différer.",
+      "Les tableaux, photographies et figures du document ne sont pas redistribués ; les exemples numériques ci-dessous sont fictifs."
+    ]
+  },
+  {
+    "access": "FREE",
+    "slug": "cloture-enveloppe-separation",
+    "title": "Enveloppes : IP, accès et séparation interne",
+    "level": "Intermédiaire",
+    "category": "installations",
+    "minutes": 18,
+    "summary": "Distinguer protection externe, organisation interne et conditions d’exploitation des tableaux.",
+    "sections": [
+      {
+        "heading": "Décrire l’environnement",
+        "paragraphs": [
+          "L’enveloppe protège selon des caractéristiques déclarées contre l’accès et des influences extérieures. L’indice IP décrit des essais et conditions précises, pas toutes les contraintes du site.",
+          "Humidité, poussière, corrosion, choc, température et montage doivent être spécifiés. Un indice élevé peut aussi affecter la dissipation thermique."
+        ],
+        "diagram": {
+          "title": "Démarche de lecture · Enveloppes : IP, accès et séparation interne",
+          "labels": [
+            "Identifier la grandeur ou fonction",
+            "Lire les conditions et la source",
+            "Comparer les données",
+            "Documenter les limites"
+          ]
+        }
+      },
+      {
+        "heading": "Séparation interne",
+        "paragraphs": [
+          "Les formes de séparation décrivent l’organisation des jeux de barres, unités fonctionnelles et bornes. Elles ne sont pas une échelle universelle de qualité.",
+          "Une séparation annoncée ne donne aucune permission automatique d’intervenir sous tension. Les accès et procédures doivent correspondre à la conception réelle."
+        ]
+      },
+      {
+        "heading": "Unités et maintenance",
+        "paragraphs": [
+          "Identifier unité fixe, amovible ou débrochable et conditions de position. Les possibilités d’extension doivent être documentées par le fabricant du système.",
+          "L’ancien référentiel EN 60439 rencontré dans le livre doit être replacé dans son époque ; consulter les éditions applicables de la série 61439 et les documents du système retenu."
+        ]
+      },
+      {
+        "heading": "Faire une liste vérifiable",
+        "paragraphs": [
+          "Un besoin de trois circuits supplémentaires représente trois unités à étudier, pas nécessairement trois modules DIN. Les dimensions et contraintes viennent des notices.",
+          "Conserver plans d’accès, repérage et restrictions ; séparer les critères mécaniques, thermiques, électriques et de maintenance."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Unités fictives",
+        "statement": "Un tableau comporte 8 unités fonctionnelles et le projet en ajoute 3. Combien d’unités seront étudiées ?",
+        "solution": [
+          "8 + 3 = 11 unités fonctionnelles.",
+          "Le nombre de modules et la conformité ne sont pas déduits de cette somme."
+        ]
+      },
+      {
+        "title": "Forme annoncée",
+        "statement": "Une forme de séparation élevée autorise-t-elle toute maintenance sous tension ?",
+        "solution": [
+          "Non : elle ne constitue pas une autorisation.",
+          "Conception réelle, risques et procédures applicables restent déterminants."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une procédure de manipulation sous tension.",
+      "Les références anciennes, françaises ou étrangères ne constituent pas des obligations applicables automatiquement en Côte d’Ivoire. Vérifier les textes locaux, l’édition et les exigences contractuelles.",
+      "Aucune dimension, valeur assignée, prix ou validation de conformité d’un matériel réel n’est déduit de ces exemples.",
+      "Les degrés IP et formes exactes ne sont pas attribués à des appareils non documentés."
+    ],
+    "references": [
+      "Jacques Marie Broust, Appareillages et installations électriques industriels, Dunod, © 2008, nouvelle présentation 2013/2019 ; document fourni.",
+      "Passages utilisés : pages PDF 249–285. La pagination imprimée peut différer.",
+      "Les tableaux, photographies et figures du document ne sont pas redistribués ; les exemples numériques ci-dessous sont fictifs."
+    ]
+  },
+  {
+    "access": "FREE",
+    "slug": "cloture-maintenance-tracabilite",
+    "title": "Maintenance : historique et diagnostic prudent",
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 18,
+    "summary": "Organiser observations et modifications sans conclure à une panne à partir d’un symptôme isolé.",
+    "sections": [
+      {
+        "heading": "Créer une référence",
+        "paragraphs": [
+          "Le dossier d’origine décrit charges, sources, réglages, plans, notices et conditions. Sans cet état de référence, une dérive peut être difficile à expliquer.",
+          "Conserver les événements : ajout de récepteurs, changement de source, ventilation, incident, intervention et contrôle. Noter les motifs et les données réellement observées."
+        ],
+        "diagram": {
+          "title": "Démarche de lecture · Maintenance : historique et diagnostic prudent",
+          "labels": [
+            "Identifier la grandeur ou fonction",
+            "Lire les conditions et la source",
+            "Comparer les données",
+            "Documenter les limites"
+          ]
+        }
+      },
+      {
+        "heading": "Comparer des conditions comparables",
+        "paragraphs": [
+          "Une température doit être mise en relation avec la charge, l’ambiance, le point observé et les conditions de mesure. Deux valeurs prises dans des situations différentes ne prouvent pas une dégradation.",
+          "Un point chaud peut avoir plusieurs causes : courant, contact, oxydation, ventilation ou autre. Le signal oriente l’enquête ; il ne nomme pas automatiquement la cause."
+        ],
+        "formula": "Écart observé = valeur récente − valeur de référence, sous conditions décrites"
+      },
+      {
+        "heading": "Ne pas transformer une observation en action dangereuse",
+        "paragraphs": [
+          "Les contrôles et interventions réels suivent les procédures de sécurité, notices et habilitations applicables. Aucun retrait de barrière ou resserrage sous tension n’est proposé ici.",
+          "Les affirmations anciennes présentant un échauffement comme preuve certaine d’un défaut sont remplacées par des hypothèses à vérifier. Le serrage se traite selon la notice, pas par une action systématique."
+        ]
+      },
+      {
+        "heading": "Rédiger une conclusion",
+        "paragraphs": [
+          "Séparer fait, hypothèse, vérification manquante et décision autorisée. Une correction effectuée doit être suivie d’un contrôle adapté et d’une mise à jour documentaire.",
+          "La traçabilité facilite les comparaisons ; elle ne constitue pas une certification de sécurité ni une garantie de durée de vie."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Écart fictif",
+        "statement": "Dans des conditions comparables, une indication passe de 40 °C à 46 °C. Calculer l’écart.",
+        "solution": [
+          "46 − 40 = 6 °C d’écart.",
+          "La cause et le caractère acceptable ne sont pas déterminés par cette différence seule."
+        ]
+      },
+      {
+        "title": "Point chaud",
+        "statement": "Un point chaud isolé prouve-t-il qu’il faut resserrer immédiatement une connexion ?",
+        "solution": [
+          "Non : c’est une observation à contextualiser.",
+          "Étudier les causes et appliquer les procédures et notices avant une intervention autorisée."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une procédure de manipulation sous tension.",
+      "Les références anciennes, françaises ou étrangères ne constituent pas des obligations applicables automatiquement en Côte d’Ivoire. Vérifier les textes locaux, l’édition et les exigences contractuelles.",
+      "Aucune dimension, valeur assignée, prix ou validation de conformité d’un matériel réel n’est déduit de ces exemples.",
+      "Ce cours ne fournit aucune procédure de travail sous tension."
+    ],
+    "references": [
+      "Jacques Marie Broust, Appareillages et installations électriques industriels, Dunod, © 2008, nouvelle présentation 2013/2019 ; document fourni.",
+      "Passages utilisés : pages PDF 308–320. La pagination imprimée peut différer.",
+      "Les tableaux, photographies et figures du document ne sont pas redistribués ; les exemples numériques ci-dessous sont fictifs."
+    ]
+  },
+  {
+    "access": "FREE",
+    "slug": "cloture-commande-securite",
+    "title": "Commande machine : arrêt, réarmement et redémarrage",
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 18,
+    "summary": "Décrire les états d’une commande sans confondre arrêt fonctionnel et mise en sécurité.",
+    "sections": [
+      {
+        "heading": "Ordre et effet",
+        "paragraphs": [
+          "Un ordre d’arrêt est une information de commande ; la disparition du mouvement est un effet physique. Un contacteur ouvert ne renseigne pas toutes les énergies mécaniques ou électriques stockées.",
+          "Décrire explicitement les états attendus et les conditions de retour. Un voyant peut représenter un ordre, une alimentation de bobine ou un retour de position selon le câblage."
+        ],
+        "diagram": {
+          "title": "Démarche de lecture · Commande machine : arrêt, réarmement et redémarrage",
+          "labels": [
+            "Identifier la grandeur ou fonction",
+            "Lire les conditions et la source",
+            "Comparer les données",
+            "Documenter les limites"
+          ]
+        }
+      },
+      {
+        "heading": "Réarmement distinct",
+        "paragraphs": [
+          "Le réarmement rétablit une condition d’autorisation ; il ne doit pas être confondu avec une demande de marche. Les séquences retenues viennent de l’analyse de risque.",
+          "Une reprise après coupure d’énergie exige d’examiner la commande et la machine, pas seulement la présence d’un auto-maintien. Le cours ne calcule aucun niveau de performance de sécurité."
+        ]
+      },
+      {
+        "heading": "Chronologie pédagogique",
+        "paragraphs": [
+          "Dans une séquence fictive, une autorisation revient à t = 5 s et l’ordre volontaire est donné à t = 8 s. Trois secondes séparent les événements ; ce délai n’est pas un réglage de sécurité.",
+          "Le livre distingue plusieurs catégories d’arrêt. Leur utilisation concrète se vérifie dans l’édition actuelle et dans l’étude de la machine."
+        ],
+        "formula": "Durée entre événements déclarés = tordre − tautorisation"
+      },
+      {
+        "heading": "Dossier de décision",
+        "paragraphs": [
+          "Documenter fonction attendue, énergies, défaillances possibles, action de réarmement, commande volontaire et vérifications. Les verrouillages fonctionnels ne prouvent pas une architecture de sécurité.",
+          "Ne pas déduire une solution de sécurité d’une simple représentation développée ou d’un test logiciel."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Chronologie fictive",
+        "statement": "Autorisation à 5 s et demande de marche à 8 s : quel intervalle ?",
+        "solution": [
+          "8 − 5 = 3 s.",
+          "Cette durée est descriptive, sans prescription de temporisation réelle."
+        ]
+      },
+      {
+        "title": "Réarmement",
+        "statement": "Réarmer une protection et commander la marche sont-ils le même événement ?",
+        "solution": [
+          "Non : distinguer restauration d’autorisation et demande de marche.",
+          "La séquence réelle doit être établie par l’étude de la machine."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une procédure de manipulation sous tension.",
+      "Les références anciennes, françaises ou étrangères ne constituent pas des obligations applicables automatiquement en Côte d’Ivoire. Vérifier les textes locaux, l’édition et les exigences contractuelles.",
+      "Aucune dimension, valeur assignée, prix ou validation de conformité d’un matériel réel n’est déduit de ces exemples.",
+      "Aucune fonction de sécurité ni catégorie d’arrêt réelle n’est validée par ce cours."
+    ],
+    "references": [
+      "Jacques Marie Broust, Appareillages et installations électriques industriels, Dunod, © 2008, nouvelle présentation 2013/2019 ; document fourni.",
+      "Passages utilisés : pages PDF 145–153. La pagination imprimée peut différer.",
+      "Les tableaux, photographies et figures du document ne sont pas redistribués ; les exemples numériques ci-dessous sont fictifs."
+    ]
+  },
+  {
+    "access": "FREE",
+    "slug": "cloture-planification-reseaux",
+    "title": "Réseaux : état des lieux et scénarios de développement",
+    "level": "Intermédiaire",
+    "category": "installations",
+    "minutes": 18,
+    "summary": "Construire des scénarios traçables de développement plutôt qu’une extrapolation unique sans hypothèses.",
+    "sections": [
+      {
+        "heading": "Inventorier avant de proposer",
+        "paragraphs": [
+          "Identifier sources, départs, tensions, conducteurs, postes, capacités et points de secours. Compléter l’inventaire avec charges de pointe, incidents et données géographiques datées.",
+          "Les données doivent distinguer puissance et énergie, normal et secours, mesure et estimation. Une description géométrique ne résout pas à elle seule la répartition des flux."
+        ],
+        "diagram": {
+          "title": "Démarche de lecture · Réseaux : état des lieux et scénarios de développement",
+          "labels": [
+            "Identifier la grandeur ou fonction",
+            "Lire les conditions et la source",
+            "Comparer les données",
+            "Documenter les limites"
+          ]
+        }
+      },
+      {
+        "heading": "Prévoir avec des scénarios",
+        "paragraphs": [
+          "Une croissance composée est une hypothèse de calcul, pas une prévision certaine. Les nouvelles charges significatives et la production locale peuvent demander un traitement distinct.",
+          "Comparer plusieurs trajectoires et horizons. Documenter les ruptures envisagées et les incertitudes ; ne pas reprendre les horizons et seuils historiques de l’article comme obligations locales."
+        ],
+        "formula": "Pfuture = Pinitiale × (1 + g)^n, pour un taux g supposé constant"
+      },
+      {
+        "heading": "Comparer des stratégies",
+        "paragraphs": [
+          "Renforcement, nouvelle source, nouvelle liaison et amélioration de conduite ont des effets différents sur transit, secours, pertes et qualité. La solution doit être examinée dans plusieurs états.",
+          "Le scénario cible ne dispense pas des études détaillées avant travaux ; il aide à garder les décisions cohérentes et à identifier les besoins de données."
+        ]
+      },
+      {
+        "heading": "Traçabilité des révisions",
+        "paragraphs": [
+          "Conserver hypothèses, date, alternatives étudiées et motifs de choix. Une charge ou source nouvelle peut invalider une ancienne conclusion.",
+          "Les règles d’investissement, raccordement et exploitation relèvent du gestionnaire et des textes applicables ; le cours ne chiffre pas automatiquement un réseau."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Croissance fictive",
+        "statement": "Une pointe de 100 kW est supposée croître de 10 %/an pendant 2 ans. Calculer la projection.",
+        "solution": [
+          "100 × 1,1² = 121 kW.",
+          "Le taux est fictif et constant ; le résultat n’est pas une prévision certifiée."
+        ]
+      },
+      {
+        "title": "Source nouvelle",
+        "statement": "Ajouter une production locale laisse-t-il automatiquement valables les anciennes études de défaut ?",
+        "solution": [
+          "Non : contributions au défaut et flux peuvent changer.",
+          "Réexaminer les scénarios et le plan de protection."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une procédure de manipulation sous tension.",
+      "Les références anciennes, françaises ou étrangères ne constituent pas des obligations applicables automatiquement en Côte d’Ivoire. Vérifier les textes locaux, l’édition et les exigences contractuelles.",
+      "Aucune dimension, valeur assignée, prix ou validation de conformité d’un matériel réel n’est déduit de ces exemples.",
+      "Pas d’étude numérique complète HTA ni de règle d’investissement locale déduite."
+    ],
+    "references": [
+      "Techniques de l’Ingénieur, compilation Réseau de distribution fournie ; articles de plusieurs éditions, références précisées ci-dessous.",
+      "Passages utilisés : pages PDF 51–64. La pagination imprimée peut différer.",
+      "Les tableaux, photographies et figures du document ne sont pas redistribués ; les exemples numériques ci-dessous sont fictifs."
+    ]
+  },
+  {
+    "access": "FREE",
+    "slug": "cloture-production-raccordement",
+    "title": "Production locale : flux, défauts et découplage",
+    "level": "Intermédiaire",
+    "category": "installations",
+    "minutes": 18,
+    "summary": "Comprendre les études de raccordement et le changement de sens des flux, sans reproduire des réglages anciens.",
+    "sections": [
+      {
+        "heading": "Le réseau n’est plus seulement récepteur",
+        "paragraphs": [
+          "Une production locale peut couvrir une partie de la consommation ou injecter au point de raccordement. Le bilan dépend du même instant et d’une convention de signe.",
+          "La puissance installée ne décrit pas forcément la puissance injectée. Disponibilité de la production, consommation et limitation éventuelle doivent être distinguées."
+        ],
+        "formula": "Avec import positif : Pimport = Pconsommation − Pproduction",
+        "diagram": {
+          "title": "Démarche de lecture · Production locale : flux, défauts et découplage",
+          "labels": [
+            "Identifier la grandeur ou fonction",
+            "Lire les conditions et la source",
+            "Comparer les données",
+            "Documenter les limites"
+          ]
+        }
+      },
+      {
+        "heading": "Courts-circuits et transits",
+        "paragraphs": [
+          "Les sources peuvent contribuer aux défauts selon leur technologie et leurs dispositifs. Un convertisseur ne se modélise pas automatiquement comme une machine tournante.",
+          "Les états production présente/absente et normal/secours peuvent changer les courants et la tension. L’étude examine aussi les capacités des appareils et les protections."
+        ]
+      },
+      {
+        "heading": "Découplage et îlotage",
+        "paragraphs": [
+          "Le découplage intervient dans la maîtrise des conditions de raccordement. Un îlot non prévu peut présenter des risques d’exploitation et de retour de tension.",
+          "Les seuils et temps historiques de la compilation ne sont pas repris comme réglages. Les paramètres doivent provenir du gestionnaire, des exigences actuelles et des notices compatibles."
+        ]
+      },
+      {
+        "heading": "Dossier de raccordement",
+        "paragraphs": [
+          "Documenter puissance, technologies, modèles de défaut, états, comptage, communication et modalités validées par le gestionnaire. Distinguer autorisation de raccordement et exercice pédagogique.",
+          "Le calcul du bilan ne permet pas de décider la protection de découplage ni l’autorisation de fonctionnement en îlot."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Flux fictif",
+        "statement": "À un même instant, consommation 60 kW et production 80 kW, import positif. Calculer le flux.",
+        "solution": [
+          "60 − 80 = −20 kW d’import.",
+          "Le signe négatif correspond ici à 20 kW d’export selon la convention donnée."
+        ]
+      },
+      {
+        "title": "Réglages anciens",
+        "statement": "Peut-on appliquer les seuils de découplage d’un article de 2010 à tout site actuel ?",
+        "solution": [
+          "Non : consulter les exigences actuelles du gestionnaire et les notices.",
+          "L’édition historique est une source de compréhension, pas une prescription universelle."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une procédure de manipulation sous tension.",
+      "Les références anciennes, françaises ou étrangères ne constituent pas des obligations applicables automatiquement en Côte d’Ivoire. Vérifier les textes locaux, l’édition et les exigences contractuelles.",
+      "Aucune dimension, valeur assignée, prix ou validation de conformité d’un matériel réel n’est déduit de ces exemples.",
+      "Pas de protection de découplage dimensionnée ni d’autorisation d’îlotage."
+    ],
+    "references": [
+      "Techniques de l’Ingénieur, compilation Réseau de distribution fournie ; articles de plusieurs éditions, références précisées ci-dessous.",
+      "Passages utilisés : pages PDF 65–84. La pagination imprimée peut différer.",
+      "Les tableaux, photographies et figures du document ne sont pas redistribués ; les exemples numériques ci-dessous sont fictifs."
+    ]
+  },
+  {
+    "access": "FREE",
+    "slug": "cloture-postes-hta",
+    "title": "Postes HTA : fonctions et cahier des charges",
+    "level": "Intermédiaire",
+    "category": "installations",
+    "minutes": 18,
+    "summary": "Identifier les fonctions des cellules et les informations nécessaires avant une étude de poste.",
+    "sections": [
+      {
+        "heading": "Rôle du poste",
+        "paragraphs": [
+          "Un poste peut transformer la tension, répartir l’énergie, fractionner le réseau, mesurer ou protéger. Le nom du poste ne décrit pas toutes les fonctions présentes.",
+          "Identifier réseau public/privé, point de raccordement, responsabilités et configurations normales ou de secours. Les exemples français de la compilation ne décrivent pas automatiquement un réseau ivoirien."
+        ],
+        "diagram": {
+          "title": "Démarche de lecture · Postes HTA : fonctions et cahier des charges",
+          "labels": [
+            "Identifier la grandeur ou fonction",
+            "Lire les conditions et la source",
+            "Comparer les données",
+            "Documenter les limites"
+          ]
+        }
+      },
+      {
+        "heading": "Appareils et fonctions",
+        "paragraphs": [
+          "Un sectionneur n’est pas un appareil général de coupure en charge. Un interrupteur et un disjoncteur ont des performances et rôles distincts.",
+          "La mise à la terre d’une partie du circuit est une fonction technique particulière, soumise aux conditions d’exploitation et dispositifs réels. Le cours ne donne aucune séquence de manœuvre."
+        ]
+      },
+      {
+        "heading": "Capacités et charges",
+        "paragraphs": [
+          "Une puissance de 400 kVA utilisée à 75 % représente 300 kVA apparents dans un exemple, pas 300 kW sans facteur de puissance. La température et les régimes de service peuvent limiter l’usage.",
+          "Le cahier des charges doit préciser tension, courant, défaut, qualité, extension, accès, maintenance et environnement."
+        ],
+        "formula": "Sutilisée = taux d’utilisation × capacité apparente déclarée"
+      },
+      {
+        "heading": "Périmètre de décision",
+        "paragraphs": [
+          "Conserver références et édition, schémas, responsabilités, interfaces et besoins. Les choix HTA requièrent les études et validations compétentes du réseau et du site.",
+          "Aucune cellule, puissance de transformateur, tension nominale locale ou manœuvre n’est prescrite à partir de ce cours."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Capacité fictive",
+        "statement": "Une capacité déclarée 400 kVA est utilisée à 75 %. Calculer la puissance apparente correspondante.",
+        "solution": [
+          "400 × 0,75 = 300 kVA.",
+          "Elle n’est pas automatiquement égale à 300 kW."
+        ]
+      },
+      {
+        "title": "Fonctions",
+        "statement": "Un sectionneur est-il automatiquement apte à couper tout courant de charge ou défaut ?",
+        "solution": [
+          "Non : vérifier les performances et la fonction exacte.",
+          "Ne pas confondre sectionnement, coupure en charge et protection."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une procédure de manipulation sous tension.",
+      "Les références anciennes, françaises ou étrangères ne constituent pas des obligations applicables automatiquement en Côte d’Ivoire. Vérifier les textes locaux, l’édition et les exigences contractuelles.",
+      "Aucune dimension, valeur assignée, prix ou validation de conformité d’un matériel réel n’est déduit de ces exemples.",
+      "Pas de conception HTA complète ni de consigne de manœuvre."
+    ],
+    "references": [
+      "Techniques de l’Ingénieur, compilation Réseau de distribution fournie ; articles de plusieurs éditions, références précisées ci-dessous.",
+      "Passages utilisés : pages PDF 109–114. La pagination imprimée peut différer.",
+      "Les tableaux, photographies et figures du document ne sont pas redistribués ; les exemples numériques ci-dessous sont fictifs."
+    ]
+  },
+  {
+    "access": "FREE",
+    "slug": "cloture-coupure-mt",
+    "title": "Coupure MT : arc et tension de rétablissement",
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 18,
+    "summary": "Comprendre les phénomènes de coupure sans transférer une technologie ou une performance d’un appareil à l’autre.",
+    "sections": [
+      {
+        "heading": "Interrompre un courant",
+        "paragraphs": [
+          "L’ouverture mécanique des contacts n’éteint pas instantanément tout courant : un arc peut maintenir la conduction. La technologie organise son extinction et la reprise de tenue diélectrique.",
+          "En alternatif, le passage du courant par zéro et les conditions qui suivent sont importants. La coupure de charge et celle de défaut ne sont pas identiques."
+        ],
+        "diagram": {
+          "title": "Démarche de lecture · Coupure MT : arc et tension de rétablissement",
+          "labels": [
+            "Identifier la grandeur ou fonction",
+            "Lire les conditions et la source",
+            "Comparer les données",
+            "Documenter les limites"
+          ]
+        }
+      },
+      {
+        "heading": "Rétablissement de la tension",
+        "paragraphs": [
+          "Après interruption, une tension se rétablit entre les contacts. La tenue du milieu doit évoluer suffisamment vite pour éviter une reprise de conduction.",
+          "La tension transitoire de rétablissement dépend du réseau et du défaut. On ne l’assimile pas au seul nombre de volts écrit sur la plaque."
+        ]
+      },
+      {
+        "heading": "Temps et technologie",
+        "paragraphs": [
+          "Pour une fréquence fictive de 50 Hz, la période vaut 20 ms. Cet ordre de grandeur aide à lire une chronologie, mais ne choisit pas un disjoncteur.",
+          "Air, vide et autres milieux ont des propriétés et contraintes différentes. L’article historique n’est pas utilisé pour recommander une technologie actuelle ni les anciens usages de gaz ou d’huile."
+        ],
+        "formula": "T = 1 / f"
+      },
+      {
+        "heading": "Documents nécessaires",
+        "paragraphs": [
+          "Relever tension, courant, défaut, conditions de rétablissement, endurance et restrictions constructeur. Conserver le domaine d’application des performances.",
+          "Les manipulations, entretien et essais réels des appareils MT sont hors du cours et demandent des procédures spécialisées."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Période fictive",
+        "statement": "Une grandeur sinusoïdale a une fréquence de 50 Hz. Calculer la période en millisecondes.",
+        "solution": [
+          "1/50 = 0,02 s = 20 ms.",
+          "Cette période ne détermine pas le temps total de coupure d’un appareil."
+        ]
+      },
+      {
+        "title": "Plaque seule",
+        "statement": "La tension nominale suffit-elle à vérifier toutes les conditions transitoires de coupure ?",
+        "solution": [
+          "Non : la tension transitoire et les conditions d’essai comptent.",
+          "Consulter les performances documentées et l’étude du réseau."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une procédure de manipulation sous tension.",
+      "Les références anciennes, françaises ou étrangères ne constituent pas des obligations applicables automatiquement en Côte d’Ivoire. Vérifier les textes locaux, l’édition et les exigences contractuelles.",
+      "Aucune dimension, valeur assignée, prix ou validation de conformité d’un matériel réel n’est déduit de ces exemples.",
+      "Pas de choix de technologie ni de performance MT inventée."
+    ],
+    "references": [
+      "Techniques de l’Ingénieur, compilation Réseau de distribution fournie ; articles de plusieurs éditions, références précisées ci-dessous.",
+      "Passages utilisés : pages PDF 87–92. La pagination imprimée peut différer.",
+      "Les tableaux, photographies et figures du document ne sont pas redistribués ; les exemples numériques ci-dessous sont fictifs."
+    ]
+  },
+  {
+    "access": "FREE",
+    "slug": "cloture-raccords-foudre",
+    "title": "Protection foudre : raccords et compatibilité des métaux",
+    "level": "Intermédiaire",
+    "category": "installations",
+    "minutes": 18,
+    "summary": "Lire les interfaces de conducteurs sans transformer une famille de raccords en compatibilité universelle.",
+    "sections": [
+      {
+        "heading": "Une liaison avec plusieurs contraintes",
+        "paragraphs": [
+          "Un raccord doit correspondre aux conducteurs, matières, dimensions, environnement et sollicitations. Le catalogue présente des applications distinctes pour conducteurs ronds, plats ou combinaisons.",
+          "Le nom commercial ne garantit pas que toutes les variantes de la famille admettent la même combinaison. Identifier la référence exacte et la révision."
+        ],
+        "diagram": {
+          "title": "Démarche de lecture · Protection foudre : raccords et compatibilité des métaux",
+          "labels": [
+            "Identifier la grandeur ou fonction",
+            "Lire les conditions et la source",
+            "Comparer les données",
+            "Documenter les limites"
+          ]
+        }
+      },
+      {
+        "heading": "Compatibilité et corrosion",
+        "paragraphs": [
+          "Le contact de matériaux différents et l’humidité peuvent créer des conditions de corrosion. Une solution compatible doit être documentée ; ne pas supposer que toute pièce métallique convient.",
+          "Les éléments bimétalliques, revêtements et protections ont un domaine d’emploi. Le cours n’attribue aucune compatibilité à une référence sans sa notice."
+        ]
+      },
+      {
+        "heading": "Recenser les interfaces",
+        "paragraphs": [
+          "Dans un inventaire fictif, huit liaisons nécessitent chacune deux interfaces documentées : seize interfaces doivent être étudiées. Ce n’est pas automatiquement seize pièces à acheter.",
+          "Un même raccord peut couvrir plusieurs fonctions, ou nécessiter des accessoires ; le quantitatif final vient de la configuration et des notices."
+        ],
+        "formula": "Interfaces à étudier = nombre de liaisons × interfaces déclarées par liaison"
+      },
+      {
+        "heading": "Documenter sans reproduire",
+        "paragraphs": [
+          "Relever matériaux, forme et section des deux conducteurs, exposition, source et couple si la notice le demande. Ne pas inventer dimensions ou couple de serrage.",
+          "Les figures et tableaux du catalogue ne sont pas copiés ; les références historiques demandent confirmation de version et disponibilité."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Interfaces fictives",
+        "statement": "Huit liaisons ont chacune deux interfaces à vérifier. Combien d’interfaces ?",
+        "solution": [
+          "8 × 2 = 16 interfaces.",
+          "Le nombre de pièces physiques dépend des raccords et de la configuration."
+        ]
+      },
+      {
+        "title": "Métaux différents",
+        "statement": "Un raccord cuivre-aluminium convient-il sans vérifier sa référence et sa notice ?",
+        "solution": [
+          "Non : la compatibilité doit être documentée pour le raccord exact.",
+          "Examiner environnement, dimensions et restrictions."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une procédure de manipulation sous tension.",
+      "Les références anciennes, françaises ou étrangères ne constituent pas des obligations applicables automatiquement en Côte d’Ivoire. Vérifier les textes locaux, l’édition et les exigences contractuelles.",
+      "Aucune dimension, valeur assignée, prix ou validation de conformité d’un matériel réel n’est déduit de ces exemples.",
+      "Pas de dimensionnement complet foudre ni de couple de serrage déduit."
+    ],
+    "references": [
+      "Aplicaciones Tecnológicas, Paratonnerres et accessoires, catalogue fourni de 78 pages ; édition non identifiée.",
+      "Passages utilisés : pages PDF 51–65, 73–78. La pagination imprimée peut différer.",
+      "Les tableaux, photographies et figures du document ne sont pas redistribués ; les exemples numériques ci-dessous sont fictifs."
+    ]
+  },
+  {
+    "access": "FREE",
+    "slug": "cloture-surveillance-foudre",
+    "title": "Protection foudre : compteurs, inspection et traçabilité",
+    "level": "Intermédiaire",
+    "category": "installations",
+    "minutes": 18,
+    "summary": "Distinguer comptage d’événements, inspection des liaisons et efficacité du système de protection.",
+    "sections": [
+      {
+        "heading": "Ce qu’un compteur observe",
+        "paragraphs": [
+          "Un compteur enregistre des événements selon son seuil et principe. Un nombre ne décrit pas à lui seul l’intensité, l’énergie ou le chemin complet du phénomène.",
+          "Un dispositif avec enregistrement peut fournir des informations supplémentaires, mais celles-ci restent limitées à sa notice, son montage et son domaine de mesure."
+        ],
+        "diagram": {
+          "title": "Démarche de lecture · Protection foudre : compteurs, inspection et traçabilité",
+          "labels": [
+            "Identifier la grandeur ou fonction",
+            "Lire les conditions et la source",
+            "Comparer les données",
+            "Documenter les limites"
+          ]
+        }
+      },
+      {
+        "heading": "Comparer les relevés",
+        "paragraphs": [
+          "La différence de compteurs sur une période peut indiquer les nouveaux événements si le dispositif n’a pas été réinitialisé, remplacé ou saturé.",
+          "Conserver date, état, référence, localisation et conditions. Une absence d’incrément ne prouve pas l’absence de foudre ni la continuité de toutes les liaisons."
+        ],
+        "formula": "Nouveaux événements indiqués = compteur récent − compteur initial, hors remise à zéro"
+      },
+      {
+        "heading": "Inspection et maintenance",
+        "paragraphs": [
+          "La surveillance doit être reliée à un dossier du système : capteurs, descentes, raccords, terre et éventuels parafoudres. Les prescriptions d’inspection viennent des textes et notices applicables.",
+          "La lecture d’un compteur n’autorise aucune ouverture, déconnexion ni mesure improvisée sur les installations. Les actions réelles suivent les procédures compétentes."
+        ]
+      },
+      {
+        "heading": "Limite de preuve",
+        "paragraphs": [
+          "Un compteur actif ne certifie pas le rayon de protection, la résistance de terre ou l’état de chaque raccord. Chaque conclusion exige sa propre preuve.",
+          "L’édition du catalogue n’étant pas identifiée, vérifier les notices actuelles. Aucune périodicité universelle ni seuil réel n’est prescrit ici."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Relevés fictifs",
+        "statement": "Sans remise à zéro, un compteur passe de 12 à 15. Combien de nouveaux événements indique-t-il ?",
+        "solution": [
+          "15 − 12 = 3 événements indiqués.",
+          "Le nombre ne décrit ni énergie ni efficacité de protection."
+        ]
+      },
+      {
+        "title": "Compteur inchangé",
+        "statement": "Un compteur inchangé certifie-t-il toutes les liaisons de terre ?",
+        "solution": [
+          "Non : le comptage ne vérifie pas leur continuité.",
+          "Inspection et mesures adaptées restent distinctes."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une procédure de manipulation sous tension.",
+      "Les références anciennes, françaises ou étrangères ne constituent pas des obligations applicables automatiquement en Côte d’Ivoire. Vérifier les textes locaux, l’édition et les exigences contractuelles.",
+      "Aucune dimension, valeur assignée, prix ou validation de conformité d’un matériel réel n’est déduit de ces exemples.",
+      "Pas de seuil de comptage ni de périodicité d’inspection constructeur inventé."
+    ],
+    "references": [
+      "Aplicaciones Tecnológicas, Paratonnerres et accessoires, catalogue fourni de 78 pages ; édition non identifiée.",
+      "Passages utilisés : pages PDF 64–72. La pagination imprimée peut différer.",
+      "Les tableaux, photographies et figures du document ne sont pas redistribués ; les exemples numériques ci-dessous sont fictifs."
+    ]
+  }
+]

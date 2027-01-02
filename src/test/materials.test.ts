@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { MATERIAL_PAGE_SIZE, normalizeMaterialFilters, materialSchema } from '@/lib/materials';
+import { MATERIAL_PAGE_SIZE, normalizeMaterialFilters, materialSchema, materialComparisonSchema } from '@/lib/materials';
 describe('Catalogue des matériels',()=>{
+  it('compare seulement deux à quatre références distinctes',()=>{
+    expect(materialComparisonSchema.parse({slugs:['a','b']}).slugs).toEqual(['a','b']);
+    for(const slugs of [[],['a'],['a','a'],['a','b','c','d','e']])expect(materialComparisonSchema.safeParse({slugs}).success).toBe(false);
+  });
   it('combine recherche, famille, type et page',()=>expect(normalizeMaterialFilters({q:'  GV2ME14  ',cat:'disjoncteurs',type:'reference',page:2})).toEqual({q:'GV2ME14',cat:'disjoncteurs',type:'reference',page:2}));
   it('borne les filtres inconnus, recherches et pages',()=>{
     expect(normalizeMaterialFilters({cat:'inconnu',type:'inconnu',page:NaN})).toEqual({q:'',cat:'',type:'',page:1});

@@ -9,3 +9,4 @@ export function normalizeMaterialFilters(raw: {q?:string|undefined;cat?:string|u
 export const materialSchema = z.object({access:z.enum(['FREE','PRO']).default('FREE'),slug:z.string(),category:z.string(),name:z.string(),specs:z.array(z.string()),usage:z.string(),scope:z.enum(['famille','reference']),sources:z.array(z.object({label:z.string(),url:z.string().url().refine(url=>url.startsWith('https://'),'HTTPS requis')}))});
 export type Material = z.infer<typeof materialSchema>;
 export const materialDetailsSchema=z.object({sections:z.array(z.object({heading:z.string(),paragraphs:z.array(z.string())})),references:z.array(z.string())});
+export const materialComparisonSchema = z.object({ slugs:z.array(z.string().min(1).max(120)).min(2).max(4) }).refine(v=>new Set(v.slugs).size===v.slugs.length,'Choisissez des fiches distinctes.');

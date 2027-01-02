@@ -1,7 +1,24 @@
 import { describe,expect,it } from 'vitest';
-import { courseQuizTheme, normalizeQuizFilters, quizPickSchema, quizSelectionCount } from '@/lib/quiz-themes';
+import { courseQuizTheme, materialQuizTheme, normalizeQuizFilters, quizPickSchema, quizSelectionCount } from '@/lib/quiz-themes';
 import { quizResource } from '@/lib/quiz';
 describe('Quiz par thème',()=>{
+  it('associe chaque nouveau cours à sa catégorie sans remplacer les associations historiques',()=>{
+    expect(courseQuizTheme('nouveau-cours','generale')).toBe('bases');
+    expect(courseQuizTheme('nouveau-cours','industrie')).toBe('industrie');
+    for (const category of ['installations','dimensionnement']) expect(courseQuizTheme('nouveau-cours',category)).toBe('dimensionnement');
+    expect(courseQuizTheme('foudre-systeme-protection','installations')).toBe('dimensionnement');
+    expect(courseQuizTheme('inconnu','inconnu')).toBe('');
+  });
+  it('associe les familles de matériels aux quiz gratuits pertinents',()=>{
+    expect(materialQuizTheme('mesures')).toBe('bases');
+    expect(materialQuizTheme('contacteurs')).toBe('industrie');
+    for (const family of ['cables','differentiels','terre-foudre','accessoires']) expect(materialQuizTheme(family)).toBe('dimensionnement');
+    expect(materialQuizTheme('inconnu')).toBe('');
+  });
+  it('renvoie les références explicites vers un cours sans accepter une URL ou un chemin injecté',()=>{
+    expect(quizResource('cours:cloture-pouvoirs-coupure')).toEqual({course:'cloture-pouvoirs-coupure'});
+    for(const invalid of ['cours:https://exemple.fr','cours:../auth','cours:a?x=1']) expect(quizResource(invalid).course).toBeUndefined();
+  });
   it('combine niveau et thème sans élargir la sélection',()=>{
     const counts=[{theme:'bases',level:'debutant',count:15},{theme:'bases',level:'intermediaire',count:5},{theme:'industrie',level:'intermediaire',count:13}];
     expect(quizSelectionCount(counts,{theme:'bases',level:'intermediaire'})).toBe(5);
