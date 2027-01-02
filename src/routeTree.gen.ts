@@ -22,6 +22,7 @@ import { Route as SchemasRouteImport } from './routes/schemas'
 import { Route as SchemasEtoileTriangleRouteImport } from './routes/schemas-etoile-triangle'
 import { Route as SchemasIndustrielsRouteImport } from './routes/schemas-industriels'
 import { Route as SchemasInversionRouteImport } from './routes/schemas-inversion'
+import { Route as SchemasVariateurRouteImport } from './routes/schemas-variateur'
 import { Route as AuthenticatedCompteRouteImport } from './routes/_authenticated/compte'
 import { Route as AuthenticatedDevisGenerateurRouteImport } from './routes/_authenticated/devis-generateur'
 import { Route as DimensionnementIndexRouteImport } from './routes/dimensionnement.index'
@@ -105,6 +106,11 @@ const SchemasIndustrielsRoute = SchemasIndustrielsRouteImport.update({
 const SchemasInversionRoute = SchemasInversionRouteImport.update({
   id: '/schemas-inversion',
   path: '/schemas-inversion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchemasVariateurRoute = SchemasVariateurRouteImport.update({
+  id: '/schemas-variateur',
+  path: '/schemas-variateur',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedCompteRoute = AuthenticatedCompteRouteImport.update({
@@ -228,6 +234,7 @@ export interface FileRoutesByFullPath {
   '/schemas-etoile-triangle': typeof SchemasEtoileTriangleRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
   '/schemas-inversion': typeof SchemasInversionRoute
+  '/schemas-variateur': typeof SchemasVariateurRoute
   '/compte': typeof AuthenticatedCompteRoute
   '/devis-generateur': typeof AuthenticatedDevisGenerateurRoute
   '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
@@ -262,6 +269,7 @@ export interface FileRoutesByTo {
   '/schemas-etoile-triangle': typeof SchemasEtoileTriangleRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
   '/schemas-inversion': typeof SchemasInversionRoute
+  '/schemas-variateur': typeof SchemasVariateurRoute
   '/compte': typeof AuthenticatedCompteRoute
   '/devis-generateur': typeof AuthenticatedDevisGenerateurRoute
   '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
@@ -298,6 +306,7 @@ export interface FileRoutesById {
   '/schemas-etoile-triangle': typeof SchemasEtoileTriangleRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
   '/schemas-inversion': typeof SchemasInversionRoute
+  '/schemas-variateur': typeof SchemasVariateurRoute
   '/_authenticated/compte': typeof AuthenticatedCompteRoute
   '/_authenticated/devis-generateur': typeof AuthenticatedDevisGenerateurRoute
   '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
@@ -334,6 +343,7 @@ export interface FileRouteTypes {
     | '/schemas-etoile-triangle'
     | '/schemas-industriels'
     | '/schemas-inversion'
+    | '/schemas-variateur'
     | '/compte'
     | '/devis-generateur'
     | '/dimensionnement/bilan-puissance'
@@ -368,6 +378,7 @@ export interface FileRouteTypes {
     | '/schemas-etoile-triangle'
     | '/schemas-industriels'
     | '/schemas-inversion'
+    | '/schemas-variateur'
     | '/compte'
     | '/devis-generateur'
     | '/dimensionnement/bilan-puissance'
@@ -403,6 +414,7 @@ export interface FileRouteTypes {
     | '/schemas-etoile-triangle'
     | '/schemas-industriels'
     | '/schemas-inversion'
+    | '/schemas-variateur'
     | '/_authenticated/compte'
     | '/_authenticated/devis-generateur'
     | '/dimensionnement/bilan-puissance'
@@ -439,6 +451,7 @@ export interface RootRouteChildren {
   SchemasEtoileTriangleRoute: typeof SchemasEtoileTriangleRoute
   SchemasIndustrielsRoute: typeof SchemasIndustrielsRoute
   SchemasInversionRoute: typeof SchemasInversionRoute
+  SchemasVariateurRoute: typeof SchemasVariateurRoute
   DimensionnementBilanPuissanceRoute: typeof DimensionnementBilanPuissanceRoute
   DimensionnementCablesRoute: typeof DimensionnementCablesRoute
   DimensionnementChuteTensionRoute: typeof DimensionnementChuteTensionRoute
@@ -547,6 +560,13 @@ declare module '@tanstack/react-router' {
       path: '/schemas-inversion'
       fullPath: '/schemas-inversion'
       preLoaderRoute: typeof SchemasInversionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schemas-variateur': {
+      id: '/schemas-variateur'
+      path: '/schemas-variateur'
+      fullPath: '/schemas-variateur'
+      preLoaderRoute: typeof SchemasVariateurRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/compte': {
@@ -725,6 +745,7 @@ const rootRouteChildren: RootRouteChildren = {
   SchemasEtoileTriangleRoute: SchemasEtoileTriangleRoute,
   SchemasIndustrielsRoute: SchemasIndustrielsRoute,
   SchemasInversionRoute: SchemasInversionRoute,
+  SchemasVariateurRoute: SchemasVariateurRoute,
   DimensionnementBilanPuissanceRoute: DimensionnementBilanPuissanceRoute,
   DimensionnementCablesRoute: DimensionnementCablesRoute,
   DimensionnementChuteTensionRoute: DimensionnementChuteTensionRoute,

@@ -26,6 +26,7 @@ import { EMPTY_QUOTE, quoteTotals } from "@/lib/calc/devis";
 import { DEFAULT_INDUSTRIAL, INDUSTRIAL_CONNECTIONS, industrialTopology, industrialReport, industrialWiringSchedule } from "@/lib/calc/industrial";
 import { DEFAULT_REVERSING, REVERSING_CONNECTIONS, reversingTopology, reversingReport, reversingWiringSchedule } from '@/lib/calc/reversing';
 import { DEFAULT_STAR_DELTA, STAR_DELTA_CONNECTIONS, starDeltaTopology, starDeltaReport, starDeltaWiringSchedule } from '@/lib/calc/star-delta';
+import { DEFAULT_DRIVE, DRIVE_CONNECTIONS, driveTopology, driveReport, driveWiringSchedule } from '@/lib/calc/drive';
 import { calcMeta } from "@/lib/calc";
 import { stepEvidence } from "@/lib/project-workflow";
 import { voltageDrop } from "@/lib/calc/voltage-drop";
@@ -1023,5 +1024,66 @@ describe('démarrage étoile-triangle', () => {
     expect(calcMeta('schema-inversion')?.path).toBe('/schemas-inversion');
     expect(stepEvidence(5, [{ id: 'yd1', kind: 'schema-etoile-triangle', updated_at: '2027-01-02' }])).toBe('yd1:2027-01-02');
     expect(starDeltaReport(DEFAULT_STAR_DELTA).steps.find(s => s.title === 'Puissance et six bornes')?.detail).toContain('F1 est en ligne');
+  });
+});
+
+describe('variateur triphasé pédagogique', () => {
+  it('sépare entrée et sortie sans liaison interne artificielle', () => {
+    const t = driveTopology(DEFAULT_DRIVE);
+    expect(t.wires).toHaveLength(11);
+    for (const [phase, output] of [['L1', 'U'], ['L2', 'V'], ['L3', 'W']]) {
+      expect(t.wires.find(w => w.to === `VFD1:in:${phase}`)?.from).toBe(`Q1:out:${phase}`);
+      expect(t.wires.find(w => w.from === `VFD1:out:${output}`)?.to).toBe(`M1:${output}`);
+    }
+    expect(t.wires.some(w => w.from.startsWith('VFD1:in:') || w.to.startsWith('VFD1:out:'))).toBe(false);
+    expect(t.wires.some(w => w.to.endsWith(':N') || w.from.endsWith(':N'))).toBe(false);
+  });
+  it('raccorde les deux PE indépendamment sans appareil de coupure', () => {
+    expect(driveTopology(DEFAULT_DRIVE).wires.filter(w => w.conductor === 'PE').map(w => [w.from, w.to])).toEqual([['terre:PE', 'VFD1:PE'], ['terre:PE', 'M1:PE']]);
+    const t = driveTopology({ ...DEFAULT_DRIVE, connections: { ...DEFAULT_DRIVE.connections, drivePE: false } });
+    expect(t.wires.filter(w => w.conductor === 'PE').map(w => w.to)).toEqual(['M1:PE']);
+    expect(t.missing.map(c => c.key)).toEqual(['drivePE']);
+  });
+  it('retire chaque groupe sans renuméroter ni modifier les anciens modèles', () => {
+    const original = structuredClone(DEFAULT_INDUSTRIAL), all = driveTopology(DEFAULT_DRIVE).wires;
+    for (const c of DRIVE_CONNECTIONS) expect(driveTopology({ ...DEFAULT_DRIVE, connections: { ...DEFAULT_DRIVE.connections, [c.key]: false } }).wires).toEqual(all.filter(w => w.connection !== c.key));
+    expect(DEFAULT_INDUSTRIAL).toEqual(original);
+    expect(driveWiringSchedule({ ...DEFAULT_DRIVE, connections: { input: false, output: false, drivePE: false, motorPE: false } })).toEqual([]);
+    expect(driveTopology({ ...DEFAULT_DRIVE, connections: { input: false, output: false, drivePE: false, motorPE: false } }).terminals).toContain('VFD1:out:U');
+  });
+  it('ne suppose aucun courant assigné ni compatibilité et signale les incompatibilités', () => {
+    expect(DEFAULT_DRIVE.outputCurrent).toBe(null); expect(DEFAULT_DRIVE.inputVoltage).toBe(null);
+    expect(driveReport(DEFAULT_DRIVE).checks.find(c => c.label === 'Compatibilité déclarée')?.detail).toContain('Renseigner');
+    for (const v of [{ ...DEFAULT_DRIVE, compatibility: 'no' as const }, { ...DEFAULT_DRIVE, inputVoltage: 230 }, { ...DEFAULT_DRIVE, outputCurrent: 10, plateCurrent: 15 }]) expect(driveReport(v).checks.find(c => c.label === 'Compatibilité déclarée')?.status).toBe('fail');
+    const declared = { ...DEFAULT_DRIVE, compatibility: 'yes' as const, inputVoltage: 400, outputVoltage: 400, outputCurrent: 16, plateCurrent: 15, driveReference: 'Notice variateur', motorReference: 'Plaque moteur' };
+    expect(driveReport(declared).checks.find(c => c.label === 'Compatibilité déclarée')?.status).toBe('warn');
+    expect(driveReport(declared).checks.find(c => c.label === 'Compatibilité déclarée')?.detail).toContain('Aucune compatibilité fabricant validée');
+    expect(driveReport({ ...declared, outputCurrent: 15 }).checks.find(c => c.label === 'Compatibilité déclarée')?.status).toBe('warn');
+  });
+  it('refuse les valeurs assignées invalides et distingue courant moteur et entrée variateur', () => {
+    for (const key of ['inputVoltage', 'outputVoltage', 'outputCurrent', 'plateCurrent'] as const) for (const value of [0, -1, NaN]) expect(() => driveReport({ ...DEFAULT_DRIVE, [key]: value })).toThrow();
+    expect(driveReport(DEFAULT_DRIVE).summary.find(s => s.label === 'Courant théorique à pleine charge')?.value).toBe('14,47 A');
+    expect(driveReport(DEFAULT_DRIVE).steps[0]?.detail).toContain('ni le courant d’entrée du variateur');
+    expect(() => driveReport({ ...DEFAULT_DRIVE, voltage: 0 })).toThrow('Tension');
+  });
+  it('ne dessine pas de bornes de commande externe et n’accorde aucune sécurité STO', () => {
+    const v = { ...DEFAULT_DRIVE, commandMode: 'remote' as const };
+    expect(driveReport(v).checks.find(c => c.label === 'Commande et sécurité')?.detail).toContain('non dessinée');
+    expect(driveTopology(v).wires).toEqual(driveTopology(DEFAULT_DRIVE).wires);
+    expect(driveReport({ ...DEFAULT_DRIVE, commandMode: 'local', commandReference: 'Notice clavier' }).checks.find(c => c.label === 'Commande et sécurité')?.detail).toContain('Aucun circuit de sécurité validé');
+    expect(driveReport(DEFAULT_DRIVE).limits.join(' ')).toContain('sécurité STO');
+    expect(driveReport(DEFAULT_DRIVE).checks.find(c => c.label === 'Protection et CEM')?.detail).toContain('Le blindage ne remplace pas le PE');
+  });
+  it('conserve les noms de bornes sans effet sur les connexions et limite les repères', () => {
+    const v = { ...DEFAULT_DRIVE, terminalLabels: { 'VFD1:out:U': 'Variateur sortie U', 'M1:U': 'Moteur borne U' } };
+    expect(driveWiringSchedule(v).find(w => w.from === 'VFD1:out:U')?.documented).toBe(true);
+    expect(driveTopology(v).wires).toEqual(driveTopology(DEFAULT_DRIVE).wires);
+    expect(() => driveReport({ ...v, terminalLabels: { 'VFD1:out:U': 'x'.repeat(61) } })).toThrow('60 caractères');
+    expect(() => driveReport({ ...v, compatibility: 'bad' as 'yes' })).toThrow('Déclaration');
+  });
+  it('associe le rapport aux projets sans remplacer les autres schémas', () => {
+    expect(calcMeta('schema-variateur')?.path).toBe('/schemas-variateur');
+    expect(calcMeta('schema-etoile-triangle')?.path).toBe('/schemas-etoile-triangle');
+    expect(stepEvidence(5, [{ id: 'drive1', kind: 'schema-variateur', updated_at: '2027-01-02' }])).toBe('drive1:2027-01-02');
   });
 });
