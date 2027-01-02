@@ -36,3 +36,4 @@ use the editor.
 - PRO access is decided by `public.is_pro()` in database policies; `isProActive` in `src/lib/plan.ts` only mirrors it for the UI. Why: the client must not be able to grant itself PRO.
 - No payment code or simulated payment until Wave / Orange Money is integrated.
 - Projects/account pages live under `src/routes/_authenticated/`; calculators stay public.
+- Fundamental normative references live in `public.standards_library`, are read one page or item at a time through anonymous server functions, and are editable only through trusted Cloud operations; this keeps the growing catalog out of bundles and prevents visitor edits.

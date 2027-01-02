@@ -32,6 +32,8 @@ import { Route as FormationIndexRouteImport } from './routes/formation.index'
 import { Route as FormationExercicesRouteImport } from './routes/formation.exercices'
 import { Route as FormationFormulesRouteImport } from './routes/formation.formules'
 import { Route as FormationQuizRouteImport } from './routes/formation.quiz'
+import { Route as NormesIndexRouteImport } from './routes/normes.index'
+import { Route as NormesSlugRouteImport } from './routes/normes.$slug'
 import { Route as AuthenticatedProjetsIndexRouteImport } from './routes/_authenticated/projets.index'
 import { Route as AuthenticatedProjetsIdRouteImport } from './routes/_authenticated/projets.$id'
 import { Route as FormationCoursSlugRouteImport } from './routes/formation.cours.$slug'
@@ -155,6 +157,16 @@ const FormationQuizRoute = FormationQuizRouteImport.update({
   path: '/formation/quiz',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NormesIndexRoute = NormesIndexRouteImport.update({
+  id: '/normes/',
+  path: '/normes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NormesSlugRoute = NormesSlugRouteImport.update({
+  id: '/normes/$slug',
+  path: '/normes/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedProjetsIndexRoute =
   AuthenticatedProjetsIndexRouteImport.update({
     id: '/projets/',
@@ -199,8 +211,10 @@ export interface FileRoutesByFullPath {
   '/formation/exercices': typeof FormationExercicesRoute
   '/formation/formules': typeof FormationFormulesRoute
   '/formation/quiz': typeof FormationQuizRoute
+  '/normes/$slug': typeof NormesSlugRoute
   '/dimensionnement/': typeof DimensionnementIndexRoute
   '/formation/': typeof FormationIndexRoute
+  '/normes/': typeof NormesIndexRoute
   '/projets/$id': typeof AuthenticatedProjetsIdRoute
   '/formation/cours/$slug': typeof FormationCoursSlugRoute
   '/projets/': typeof AuthenticatedProjetsIndexRoute
@@ -227,8 +241,10 @@ export interface FileRoutesByTo {
   '/formation/exercices': typeof FormationExercicesRoute
   '/formation/formules': typeof FormationFormulesRoute
   '/formation/quiz': typeof FormationQuizRoute
+  '/normes/$slug': typeof NormesSlugRoute
   '/dimensionnement': typeof DimensionnementIndexRoute
   '/formation': typeof FormationIndexRoute
+  '/normes': typeof NormesIndexRoute
   '/projets/$id': typeof AuthenticatedProjetsIdRoute
   '/formation/cours/$slug': typeof FormationCoursSlugRoute
   '/projets': typeof AuthenticatedProjetsIndexRoute
@@ -257,8 +273,10 @@ export interface FileRoutesById {
   '/formation/exercices': typeof FormationExercicesRoute
   '/formation/formules': typeof FormationFormulesRoute
   '/formation/quiz': typeof FormationQuizRoute
+  '/normes/$slug': typeof NormesSlugRoute
   '/dimensionnement/': typeof DimensionnementIndexRoute
   '/formation/': typeof FormationIndexRoute
+  '/normes/': typeof NormesIndexRoute
   '/_authenticated/projets/$id': typeof AuthenticatedProjetsIdRoute
   '/formation/cours/$slug': typeof FormationCoursSlugRoute
   '/_authenticated/projets/': typeof AuthenticatedProjetsIndexRoute
@@ -287,8 +305,10 @@ export interface FileRouteTypes {
     | '/formation/exercices'
     | '/formation/formules'
     | '/formation/quiz'
+    | '/normes/$slug'
     | '/dimensionnement/'
     | '/formation/'
+    | '/normes/'
     | '/projets/$id'
     | '/formation/cours/$slug'
     | '/projets/'
@@ -315,8 +335,10 @@ export interface FileRouteTypes {
     | '/formation/exercices'
     | '/formation/formules'
     | '/formation/quiz'
+    | '/normes/$slug'
     | '/dimensionnement'
     | '/formation'
+    | '/normes'
     | '/projets/$id'
     | '/formation/cours/$slug'
     | '/projets'
@@ -344,8 +366,10 @@ export interface FileRouteTypes {
     | '/formation/exercices'
     | '/formation/formules'
     | '/formation/quiz'
+    | '/normes/$slug'
     | '/dimensionnement/'
     | '/formation/'
+    | '/normes/'
     | '/_authenticated/projets/$id'
     | '/formation/cours/$slug'
     | '/_authenticated/projets/'
@@ -373,8 +397,10 @@ export interface RootRouteChildren {
   FormationExercicesRoute: typeof FormationExercicesRoute
   FormationFormulesRoute: typeof FormationFormulesRoute
   FormationQuizRoute: typeof FormationQuizRoute
+  NormesSlugRoute: typeof NormesSlugRoute
   DimensionnementIndexRoute: typeof DimensionnementIndexRoute
   FormationIndexRoute: typeof FormationIndexRoute
+  NormesIndexRoute: typeof NormesIndexRoute
   FormationCoursSlugRoute: typeof FormationCoursSlugRoute
 }
 
@@ -541,6 +567,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FormationQuizRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/normes/': {
+      id: '/normes/'
+      path: '/normes'
+      fullPath: '/normes/'
+      preLoaderRoute: typeof NormesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/normes/$slug': {
+      id: '/normes/$slug'
+      path: '/normes/$slug'
+      fullPath: '/normes/$slug'
+      preLoaderRoute: typeof NormesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/projets/': {
       id: '/_authenticated/projets/'
       path: '/projets'
@@ -610,8 +650,10 @@ const rootRouteChildren: RootRouteChildren = {
   FormationExercicesRoute: FormationExercicesRoute,
   FormationFormulesRoute: FormationFormulesRoute,
   FormationQuizRoute: FormationQuizRoute,
+  NormesSlugRoute: NormesSlugRoute,
   DimensionnementIndexRoute: DimensionnementIndexRoute,
   FormationIndexRoute: FormationIndexRoute,
+  NormesIndexRoute: NormesIndexRoute,
   FormationCoursSlugRoute: FormationCoursSlugRoute,
 }
 export const routeTree = rootRouteImport

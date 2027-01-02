@@ -23,6 +23,11 @@ function Page() {
   return (
     <div>
       <PageHeader eyebrow="Bibliothèque technique" title="Bibliothèque de matériels" description="Caractéristiques générales et domaines d'utilisation par famille. Les valeurs exactes sont toujours celles de la fiche du fabricant." />
+      <Panel className="mb-6">
+        <h2 className="text-lg font-semibold">Normes et référentiels électriques</h2>
+        <p className="mt-2 text-sm text-muted-foreground">Six fiches fondamentales gratuites : domaines d’application, éditions documentées et sources officielles. Des résumés pédagogiques, sans validation réglementaire.</p>
+        <Link to="/normes" className="mt-3 inline-block font-semibold text-primary underline">Consulter la bibliothèque des normes</Link>
+      </Panel>
       <Input
         type="search"
         aria-label="Rechercher un matériel"

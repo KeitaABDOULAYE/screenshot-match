@@ -118,6 +118,61 @@ export type Database = {
         }
         Relationships: []
       }
+      standards_library: {
+        Row: {
+          access: string
+          category: string
+          checked_on: string
+          designation: string
+          edition: string
+          limits: string
+          notions: string[]
+          objective: string
+          published: boolean
+          scope: string
+          search_document: unknown
+          slug: string
+          source_name: string
+          source_url: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          access?: string
+          category: string
+          checked_on?: string
+          designation: string
+          edition: string
+          limits: string
+          notions: string[]
+          objective: string
+          published?: boolean
+          scope: string
+          search_document?: never
+          slug: string
+          source_name: string
+          source_url: string
+          title: string
+        }
+        Update: {
+          access?: string
+          category?: string
+          checked_on?: string
+          designation?: string
+          edition?: string
+          limits?: string
+          notions?: string[]
+          objective?: string
+          published?: boolean
+          scope?: string
+          search_document?: never
+          slug?: string
+          source_name?: string
+          source_url?: string
+          title?: string
+        }
+        Relationships: []
+      }
       subscriptions: {
         Row: {
           created_at: string
