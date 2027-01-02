@@ -43,6 +43,13 @@
       "when": 1798855982199,
       "tag": "0005_quiz_avoid_previous_round",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798856262351,
+      "tag": "0006_course_library_with_structured_lessons",
+      "breakpoints": true
     }
   ]
 }

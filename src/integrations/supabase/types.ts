@@ -59,6 +59,43 @@ export type Database = {
           },
         ]
       }
+      course_library: {
+        Row: {
+          category: string
+          content: NonNullable<Json>
+          level: string
+          minutes: number
+          published: boolean
+          search_document: unknown
+          slug: string
+          summary: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          content: NonNullable<Json>
+          level: string
+          minutes: number
+          published?: boolean
+          search_document?: never
+          slug: string
+          summary: string
+          title: string
+        }
+        Update: {
+          category?: string
+          content?: NonNullable<Json>
+          level?: string
+          minutes?: number
+          published?: boolean
+          search_document?: never
+          slug?: string
+          summary?: string
+          title?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string

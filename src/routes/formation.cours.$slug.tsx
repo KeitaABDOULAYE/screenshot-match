@@ -1,53 +1,39 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-
-import { Panel } from "@/components/app-shell";
-import { FormulaBox } from "@/components/formation-nav";
-import { RouteError, RouteNotFound } from "@/components/route-states";
-import { Button } from "@/components/ui/button";
-import { COURSES } from "@/lib/data/courses";
-import { seo } from "@/lib/seo";
-
-export const Route = createFileRoute("/formation/cours/$slug")({
-  loader: ({ params }) => {
-    const course = COURSES.find((c) => c.slug === params.slug);
-    if (!course) throw notFound();
-    return course;
-  },
-  head: ({ loaderData }) =>
-    loaderData ? seo(loaderData.title, loaderData.summary) : { meta: [{ title: "Cours — XYNERGIX CI" }, { name: "robots", content: "noindex" }] },
-  component: Page,
-  errorComponent: RouteError,
-  notFoundComponent: RouteNotFound,
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { Panel } from '@/components/app-shell';
+import { FormulaBox } from '@/components/formation-nav';
+import { RouteError, RouteNotFound } from '@/components/route-states';
+import { Button } from '@/components/ui/button';
+import { COURSE_CATEGORIES } from '@/lib/courses';
+import { courseQuery } from '@/lib/courses.queries';
+import { seo } from '@/lib/seo';
+export const Route = createFileRoute('/formation/cours/$slug')({
+  loader: ({ context, params }) => context.queryClient.ensureQueryData(courseQuery(params.slug)),
+  head: ({ loaderData }) => loaderData ? seo(loaderData.title, loaderData.summary) : { meta: [{ title:'Cours — XYNERGIX CI' }, { name:'robots', content:'noindex' }] },
+  component: Page, errorComponent: RouteError, notFoundComponent: RouteNotFound,
 });
-
 function Page() {
-  const course = Route.useLoaderData();
-  return (
-    <article className="mx-auto max-w-3xl">
-      <Link to="/formation" className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
-        <ArrowLeft className="size-4" /> Tous les cours
-      </Link>
-      <p className="text-xs font-semibold uppercase tracking-widest text-cyan-deep">{course.level} · {course.minutes} min</p>
-      <h1 className="mt-1 text-3xl font-bold">{course.title}</h1>
-      <p className="mt-2 text-muted-foreground">{course.summary}</p>
-      <div className="mt-6 space-y-4">
-        {course.sections.map((s) => (
-          <Panel key={s.heading}>
-            <h2 className="text-lg font-semibold">{s.heading}</h2>
-            <div className="mt-2 space-y-2 text-sm leading-relaxed">
-              {s.paragraphs.map((p) => <p key={p}>{p}</p>)}
-              {s.formula && <FormulaBox>{s.formula}</FormulaBox>}
-            </div>
-          </Panel>
-        ))}
-      </div>
-      {course.tool && (
-        <Button className="mt-6" asChild>
-          <Link to={course.tool.path}>{course.tool.label} <ArrowRight /></Link>
-        </Button>
-      )}
-      <Button variant="outline" className="ml-0 mt-4 sm:ml-3" asChild><Link to="/formation/quiz" search={{ niveau: course.level === 'Bases' ? 'debutant' : 'intermediaire' }}>Tester mes connaissances · 10 questions</Link></Button>
-    </article>
-  );
+  const { slug } = Route.useParams();
+  const { data:course } = useSuspenseQuery(courseQuery(slug));
+  return <article className="mx-auto max-w-3xl">
+    <Link to="/formation" className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"><ArrowLeft className="size-4" /> Tous les cours</Link>
+    <p className="text-xs font-semibold uppercase tracking-widest text-cyan-deep">{COURSE_CATEGORIES.find(c => c.id === course.category)?.label} · {course.level} · {course.minutes} min · Gratuit</p>
+    <h1 className="mt-1 text-3xl font-bold">{course.title}</h1><p className="mt-2 text-muted-foreground">{course.summary}</p>
+    <nav aria-label="Plan du cours" className="mt-5 rounded-xl border bg-card p-4">
+      <h2 className="font-semibold">Dans ce cours</h2>
+      <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">{course.sections.map((s,i) => <li key={s.heading}><a href={`#section-${i+1}`} className="text-primary hover:underline">{s.heading}</a></li>)}<li><a href="#exercices" className="text-primary hover:underline">Exercices corrigés</a></li><li><a href="#limites" className="text-primary hover:underline">Limites et références</a></li></ol>
+    </nav>
+    <div className="mt-6 space-y-4">{course.sections.map((s,i) => <div key={s.heading} id={`section-${i+1}`} className="scroll-mt-6"><Panel>
+      <h2 className="text-lg font-semibold">{s.heading}</h2><div className="mt-2 space-y-2 text-sm leading-relaxed">{s.paragraphs.map(p => <p key={p}>{p}</p>)}{s.formula && <FormulaBox>{s.formula}</FormulaBox>}</div>
+    </Panel></div>)}</div>
+    <section id="exercices" className="mt-6 scroll-mt-6">
+      <h2 className="mb-3 text-xl font-bold">Exercices corrigés</h2>
+      <p className="mb-4 text-sm text-muted-foreground">Essayez de répondre avant d’ouvrir la correction. Les valeurs sont des exemples fictifs, pas les données de votre installation.</p>
+      <div className="space-y-3">{course.exercises.map(e => <Panel key={e.title}><h3 className="font-semibold">{e.title}</h3><p className="mt-2 text-sm leading-relaxed">{e.statement}</p><details className="mt-3 rounded-lg border p-3"><summary className="cursor-pointer text-sm font-semibold text-primary">Voir la correction · {e.title}</summary><ol className="mt-3 list-decimal space-y-2 pl-5 text-sm">{e.solution.map(line => <li key={line}>{line}</li>)}</ol></details></Panel>)}</div>
+    </section>
+    <div id="limites" className="mt-6 scroll-mt-6"><Panel><h2 className="text-lg font-semibold">Limites et références</h2><ul className="mt-3 list-disc space-y-2 pl-5 text-sm">{course.limits.map(l => <li key={l}>{l}</li>)}</ul><h3 className="mt-4 font-semibold">Repères de lecture</h3><ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-muted-foreground">{course.references.map(r => <li key={r}>{r}</li>)}</ul><p className="mt-3 text-sm">Aucune certification ni autorisation de travaux n’est délivrée par ce cours.</p><Link to="/normes" className="mt-3 inline-flex text-sm font-semibold text-primary hover:underline">Consulter les normes et leurs sources</Link></Panel></div>
+    <div className="mt-6 flex flex-wrap gap-3">{course.tool && <Button asChild><Link to={course.tool.path}>{course.tool.label} <ArrowRight /></Link></Button>}<Button variant="outline" asChild><Link to="/formation/quiz" search={{ niveau:course.level === 'Bases' ? 'debutant' : 'intermediaire' }}>Tester mes connaissances · 10 questions</Link></Button></div>
+    <p className="mt-3 text-xs text-muted-foreground">Le quiz est associé au niveau du cours : il ne porte pas exclusivement sur cette leçon.</p>
+  </article>;
 }

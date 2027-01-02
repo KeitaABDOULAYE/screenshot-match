@@ -39,3 +39,5 @@ use the editor.
 - Fundamental normative references live in `public.standards_library`, are read one page or item at a time through anonymous server functions, and are editable only through trusted Cloud operations; this keeps the growing catalog out of bundles and prevents visitor edits.
 - Generator proposals use a pure calculation module behind a server function verifying the caller and `is_pro()`, with structured validated inputs; this prevents UI-only PRO gating and keeps missing technical data explicit.
 - Quiz questions live in Cloud with read-only public access; private quiz attempts are owner-scoped and scored by an insert trigger from ten distinct question IDs and choices, never a client score. Why: the growing bank stays outside bundles and personal results remain isolated and authoritative.
+
+- Course texts live in public.course_library with read-only published access, loaded one page or lesson at a time; existing lesson slugs stay stable. Why: the growing teaching catalog stays out of bundles without breaking saved links.
