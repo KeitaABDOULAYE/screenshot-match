@@ -22,6 +22,27 @@
       "when": 1798850947366,
       "tag": "0002_standards_read_only_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798855704051,
+      "tag": "0003_quiz_questions_and_personal_results",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798855961509,
+      "tag": "0004_restrict_quiz_table_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798855982199,
+      "tag": "0005_quiz_avoid_previous_round",
+      "breakpoints": true
     }
   ]
 }

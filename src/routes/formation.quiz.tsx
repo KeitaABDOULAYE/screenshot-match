@@ -1,65 +1,102 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-
-import { PageHeader, Panel } from "@/components/app-shell";
-import { FormationNav } from "@/components/formation-nav";
-import { Button } from "@/components/ui/button";
-import { QUIZ } from "@/lib/data/courses";
-import { seo } from "@/lib/seo";
-
-export const Route = createFileRoute("/formation/quiz")({
-  head: () => seo("Quiz d'électricité", "Testez vos connaissances en dimensionnement électrique : protections, câbles, chute de tension, mise à la terre."),
-  component: Page,
+import { createFileRoute, Link, useHydrated } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { queryOptions, useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { z } from 'zod';
+import { PageHeader, Panel } from '@/components/app-shell';
+import { FormationNav } from '@/components/formation-nav';
+import { Button } from '@/components/ui/button';
+import { RouteError, RouteNotFound } from '@/components/route-states';
+import { useAuth } from '@/hooks/use-auth';
+import { getQuizCounts, pickQuizRound, correctQuizRound, saveQuizRound, getQuizHistory, getQuizAttempt } from '@/lib/quiz.functions';
+import { quizCorrectionSchema, quizExclusions, quizResource, type QuizCorrection, type QuizQuestion, type QuizSubmission } from '@/lib/quiz';
+import { seo } from '@/lib/seo';
+const countsQuery = queryOptions({ queryKey: ['quiz-counts'], queryFn: () => getQuizCounts(), staleTime: 60000 });
+export const Route = createFileRoute('/formation/quiz')({
+  validateSearch: z.object({ niveau: z.string().optional(), page: z.number().optional() }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(countsQuery),
+  head: () => seo('Quiz d’électricité · séries de dix', 'Questions mélangées, corrections expliquées et historique personnel connecté. Quiz pédagogique gratuit sans certification.'),
+  component: Page, errorComponent: RouteError, notFoundComponent: RouteNotFound,
 });
-
+function Resources({ resource }: { resource: string }) {
+  const target = quizResource(resource);
+  return <div className="mt-3 flex flex-wrap gap-3 text-sm font-semibold text-primary">
+    {target.course && <Link to="/formation/cours/$slug" params={{ slug: target.course }}>Revoir le cours associé</Link>}
+    {target.tool && <Link to={target.tool}>Revoir le modèle associé</Link>}
+    {resource === 'normes' ? <Link to="/normes">Consulter les normes et sources</Link> : <Link to="/bibliotheque" search={{ q: target.q }}>Consulter la bibliothèque</Link>}
+  </div>;
+}
+function Corrections({ rows }: { rows: QuizCorrection[] }) {
+  return <ol className="space-y-4">{rows.map((q,i) => <li key={q.id}><Panel>
+    <p className={`mb-2 text-sm font-semibold ${q.correct ? 'text-success' : 'text-destructive'}`}>{q.correct ? 'Bonne réponse' : 'Réponse incorrecte'}</p>
+    <h3 className="font-semibold">{i+1}. {q.question}</h3>
+    <p className="mt-2 text-sm">Votre réponse : {q.choices[q.selected]}</p>
+    <p className="mt-1 text-sm font-semibold">Bonne réponse : {q.choices[q.answer]}</p>
+    <p className="mt-3 text-sm text-muted-foreground">{q.why}</p><Resources resource={q.resource} />
+  </Panel></li>)}</ol>;
+}
 function Page() {
-  const [answers, setAnswers] = useState<Record<number, number>>({});
-  const [done, setDone] = useState(false);
-  const score = QUIZ.filter((q, i) => answers[i] === q.answer).length;
-  const complete = Object.keys(answers).length === QUIZ.length;
-  return (
-    <div>
-      <PageHeader eyebrow="Formation" title="Quiz" description="Huit questions pour vérifier vos acquis. La correction s'affiche à la fin." />
-      <FormationNav />
-      {done && (
-        <p role="status" className="mb-4 rounded-xl bg-navy p-5 text-lg font-semibold text-navy-foreground">
-          Votre score : <span className="font-mono text-cyan">{score} / {QUIZ.length}</span>
-        </p>
-      )}
-      <ol className="space-y-4">
-        {QUIZ.map((q, i) => (
-          <li key={q.question}>
-            <Panel>
-              <fieldset disabled={done}>
-                <legend className="font-semibold">{i + 1}. {q.question}</legend>
-                <div className="mt-3 space-y-2">
-                  {q.choices.map((c, j) => {
-                    const picked = answers[i] === j;
-                    const state = !done ? (picked ? "border-primary bg-primary/5" : "") : j === q.answer ? "border-success bg-success-soft" : picked ? "border-destructive bg-danger-soft" : "";
-                    return (
-                      <label key={c} className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 text-sm ${state}`}>
-                        <input type="radio" name={`q${i}`} checked={picked} onChange={() => setAnswers({ ...answers, [i]: j })} className="accent-primary" />
-                        {c}
-                      </label>
-                    );
-                  })}
-                </div>
-              </fieldset>
-              {done && <p className="mt-3 text-sm text-muted-foreground">{q.why}</p>}
-            </Panel>
-          </li>
-        ))}
-      </ol>
-      <div className="mt-5 flex flex-wrap items-center gap-3">
-        {done ? (
-          <Button onClick={() => { setAnswers({}); setDone(false); }}>Recommencer</Button>
-        ) : (
-          <>
-            <Button disabled={!complete} onClick={() => setDone(true)}>Valider mes réponses</Button>
-            {!complete && <span className="text-sm text-muted-foreground">Répondez à toutes les questions pour valider.</span>}
-          </>
-        )}
-      </div>
-    </div>
-  );
+  const counts = useSuspenseQuery(countsQuery).data;
+  const { user, ready: authReady } = useAuth();
+  const { niveau, page: rawPage } = Route.useSearch();
+  const page = Math.min(10000,Math.max(1,Math.floor(rawPage ?? 1) || 1));
+  const level = niveau === 'debutant' || niveau === 'intermediaire' ? niveau : '';
+  const navigate = Route.useNavigate();
+  const ready = useHydrated();
+  return <div>
+    <PageHeader eyebrow="Formation · Quiz gratuits" title="Quiz" description="Chaque partie comporte exactement dix questions mélangées. Les réponses et explications apparaissent après validation, sans valeur de certification." />
+    <FormationNav />
+    <Panel className="mb-5"><h2 className="font-semibold">Choisissez votre série</h2><p className="mt-2 text-sm text-muted-foreground">{counts.reduce((n,c)=>n+c.count,0)} questions gratuites. Les questions non encore vues sont prioritaires ; après épuisement, certaines reviennent. Les niveaux avancé et professionnel restent à enrichir.</p>
+      <nav aria-label="Niveau du quiz" className="mt-4 flex flex-wrap gap-2">{[{ id:'', label:'Tous les niveaux' },{id:'debutant',label:'Débutant'},{id:'intermediaire',label:'Intermédiaire'}].map(l => <Button key={l.id} variant={level===l.id?'default':'outline'} asChild><Link to="/formation/quiz" search={{ niveau:l.id || undefined }} aria-current={level===l.id?'page':undefined}>{l.label}</Link></Button>)}</nav>
+      <p className="mt-3 text-xs text-muted-foreground">Changer de niveau ou recharger abandonne une partie non validée. Sans connexion, la limitation des répétitions dure uniquement pendant cette visite.</p>
+    </Panel>
+    {!authReady ? <p role="status">Vérification de la session…</p> : <Workspace key={`${user?.id ?? 'public'}-${level}`} level={level} page={page} ready={ready} userId={user?.id} onPage={n=>void navigate({to:'.',search:{niveau:level || undefined,page:n}})} />}
+  </div>;
+}
+function Workspace({ level, page, ready, userId, onPage }: { level: ''|'debutant'|'intermediaire'; page:number; ready:boolean; userId:string|undefined; onPage:(page:number)=>void }) {
+  const [questions,setQuestions] = useState<QuizQuestion[]>([]);
+  const [answers,setAnswers] = useState<Record<string,number>>({});
+  const [roundId,setRoundId] = useState('');
+  const [seen,setSeen] = useState<string[][]>([]);
+  const [result,setResult] = useState<{ score:number; corrections:QuizCorrection[] }|null>(null);
+  const [repeated,setRepeated] = useState(0);
+  const [detail,setDetail] = useState<QuizCorrection[]|null>(null);
+  const queryClient = useQueryClient();
+  const historyFn = useServerFn(getQuizHistory);
+  const pickFn = useServerFn(pickQuizRound);
+  const saveFn = useServerFn(saveQuizRound);
+  const correctFn = useServerFn(correctQuizRound);
+  const attemptFn = useServerFn(getQuizAttempt);
+  const history = useQuery({queryKey:['quiz-history',userId,page],queryFn:()=>historyFn({data:{page}}),enabled:!!userId});
+  const recent = useQuery({queryKey:['quiz-recent',userId],queryFn:()=>historyFn({data:{page:1}}),enabled:!!userId});
+  const pick = useMutation({mutationFn:(args:{data:{excluded:string[];level:''|'debutant'|'intermediaire'}})=>pickFn(args),onSuccess:r=>{setQuestions(r.questions);setAnswers({});setResult(null);setRoundId(crypto.randomUUID());setRepeated(r.repeated);setSeen(prev=>[r.questions.map(q=>q.id),...prev].slice(0,20));save.reset();}});
+  const save = useMutation({mutationFn:(args:{data:QuizSubmission})=>saveFn(args),onSuccess:async()=>{await queryClient.invalidateQueries({queryKey:['quiz-history']});await queryClient.invalidateQueries({queryKey:['quiz-recent']});}});
+  const correct = useMutation({mutationFn:(args:{data:QuizSubmission})=>correctFn(args),onSuccess:r=>{setResult(r);if(userId)save.mutate({data:submission()});}});
+  const readDetail = useMutation({mutationFn:(args:{data:{id:string}})=>attemptFn(args),onSuccess:r=>setDetail(r?z.array(quizCorrectionSchema).length(10).parse(r.corrections):null)});
+  function submission(): QuizSubmission {return {id:roundId,questionIds:questions.map(q=>q.id),answers:questions.map(q=>answers[q.id] ?? -1)};}
+  const complete = questions.length===10 && questions.every(q=>answers[q.id]!==undefined);
+  const next = () => {correct.reset();pick.mutate({data:{level,excluded:quizExclusions([...seen,...(recent.data?.items.map(r=>r.question_ids) ?? [])])}});};
+  return <>
+    {pick.isError && <p role="alert" className="mb-4 text-destructive">La série n’a pas pu être chargée. Réessayez.</p>}
+    {!questions.length ? <Button disabled={!ready || pick.isPending || (!!userId && recent.isPending)} onClick={next}>{pick.isPending?'Chargement…':'Commencer une partie de 10 questions'}</Button> : <>
+      <p className="mb-4 text-sm text-muted-foreground">{repeated ? `${repeated} question(s) déjà rencontrée(s) : la banque disponible ne permet plus dix nouvelles questions avec votre sélection.` : 'Cette série privilégie dix questions non encore rencontrées.'}</p>
+      {!result ? <form data-testid="quiz-round" data-round-id={roundId} onSubmit={e=>{e.preventDefault();if(complete)correct.mutate({data:submission()});}}><ol className="space-y-4">{questions.map((q,i)=><li key={q.id}><Panel><p className="mb-2 text-xs font-semibold text-cyan-deep">{q.level==='debutant'?'Débutant':'Intermédiaire'} · {q.kind}</p><fieldset disabled={correct.isPending}><legend className="font-semibold">{i+1}. {q.question}</legend><div className="mt-3 space-y-2">{q.choices.map((choice,j)=><label key={choice} className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-sm ${answers[q.id]===j?'border-primary bg-primary/5':''}`}><input type="radio" className="mt-0.5 accent-primary" name={q.id} checked={answers[q.id]===j} onChange={()=>setAnswers(prev=>({...prev,[q.id]:j}))} />{choice}</label>)}</div></fieldset></Panel></li>)}</ol>
+      <div className="my-5 flex flex-wrap items-center gap-3"><Button type="submit" disabled={!complete||correct.isPending}>{correct.isPending?'Correction…':'Valider mes réponses'}</Button><span className="text-sm text-muted-foreground">{Object.keys(answers).length} / 10 réponses</span></div>{correct.isError&&<p role="alert" className="text-destructive">La correction a échoué. Vos réponses restent affichées ; réessayez.</p>}</form> : <>
+        <p role="status" className="mb-4 rounded-xl bg-navy p-5 text-lg font-semibold text-navy-foreground">Votre score : {result.score} / 10</p>
+        {userId ? <div className="mb-5 text-sm">{save.isPending?<p role="status">Enregistrement du résultat…</p>:save.isSuccess?<p role="status" className="text-success">Résultat enregistré dans votre historique personnel.</p>:save.isError?<><p role="alert" className="text-destructive">Le résultat n’a pas été enregistré. Vérifiez la connexion et réessayez avant de continuer.</p><Button variant="outline" className="mt-2" onClick={()=>save.mutate({data:submission()})}>Réessayer l’enregistrement</Button></>:null}</div>:<p className="mb-5 text-sm text-muted-foreground">Résultat non enregistré : connectez-vous avant une prochaine partie pour conserver votre historique.</p>}
+        <Corrections rows={result.corrections} />
+        <Button className="my-5" disabled={pick.isPending||save.isPending|| (!!userId&&!save.isSuccess)} onClick={next}>{pick.isPending?'Chargement…':'Nouvelle partie de 10 questions'}</Button>
+      </>}
+    </>}
+    <Panel className="mt-6"><h2 className="text-lg font-semibold">Mon historique de quiz</h2>{!userId?<><p className="mt-2 text-sm text-muted-foreground">L’historique personnel des quiz gratuits est conservé après connexion, indépendamment des projets PRO.</p><Button variant="outline" className="mt-3" asChild><Link to="/auth">Se connecter</Link></Button></>:<>
+      {history.isPending?<p role="status" className="mt-3">Chargement de l’historique…</p>:history.isError?<><p role="alert" className="mt-3 text-destructive">L’historique n’a pas pu être chargé.</p><Button variant="outline" onClick={()=>void history.refetch()}>Réessayer</Button></>:<>
+        <p className="mt-3 text-sm text-muted-foreground">{history.data?.total ?? 0} partie(s) enregistrée(s)</p>
+        <ul className="mt-3 space-y-2">{history.data?.items.map(r=><li key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3 text-sm"><span>{r.created_at.slice(0,10)} · Score : {r.score} / 10</span><Button size="sm" variant="outline" disabled={readDetail.isPending} onClick={()=>{setDetail(null);readDetail.mutate({data:{id:r.id}});}}>Voir la correction</Button></li>)}</ul>
+        <div className="mt-4 flex flex-wrap gap-3">{page>1&&<Button variant="outline" onClick={()=>onPage(page-1)}>Page précédente</Button>}<span className="self-center text-sm">Page {page}</span>{page*10<(history.data?.total??0)&&<Button variant="outline" onClick={()=>onPage(page+1)}>Page suivante</Button>}</div>
+        {recent.isError&&<p role="alert" className="mt-3 text-sm">Les parties récentes sont indisponibles : seules les questions vues pendant cette visite sont évitées.</p>}
+      </>}
+      {readDetail.isError&&<p role="alert" className="mt-3 text-destructive">Cette correction n’a pas pu être chargée.</p>}
+      {detail&&<section className="mt-5" aria-label="Correction enregistrée"><h3 className="mb-3 font-semibold">Correction enregistrée</h3><Button variant="outline" className="mb-4" onClick={()=>setDetail(null)}>Fermer la correction</Button><Corrections rows={detail}/></section>}
+    </>}</Panel>
+  </>;
 }

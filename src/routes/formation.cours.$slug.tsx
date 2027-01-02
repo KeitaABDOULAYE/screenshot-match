@@ -47,6 +47,7 @@ function Page() {
           <Link to={course.tool.path}>{course.tool.label} <ArrowRight /></Link>
         </Button>
       )}
+      <Button variant="outline" className="ml-0 mt-4 sm:ml-3" asChild><Link to="/formation/quiz" search={{ niveau: course.level === 'Bases' ? 'debutant' : 'intermediaire' }}>Tester mes connaissances · 10 questions</Link></Button>
     </article>
   );
 }

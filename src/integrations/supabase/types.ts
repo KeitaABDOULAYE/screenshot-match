@@ -118,6 +118,74 @@ export type Database = {
         }
         Relationships: []
       }
+      quiz_attempts: {
+        Row: {
+          answers: number[]
+          corrections: NonNullable<Json>
+          created_at: string
+          id: string
+          question_ids: string[]
+          score: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers: number[]
+          corrections?: NonNullable<Json>
+          created_at?: string
+          id: string
+          question_ids: string[]
+          score?: number
+          user_id?: string
+        }
+        Update: {
+          answers?: number[]
+          corrections?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          question_ids?: string[]
+          score?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      quiz_questions: {
+        Row: {
+          answer: number
+          choices: NonNullable<Json>
+          id: string
+          kind: string
+          level: string
+          published: boolean
+          question: string
+          resource: string
+          why: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer: number
+          choices: NonNullable<Json>
+          id: string
+          kind: string
+          level: string
+          published?: boolean
+          question: string
+          resource: string
+          why: string
+        }
+        Update: {
+          answer?: number
+          choices?: NonNullable<Json>
+          id?: string
+          kind?: string
+          level?: string
+          published?: boolean
+          question?: string
+          resource?: string
+          why?: string
+        }
+        Relationships: []
+      }
       standards_library: {
         Row: {
           access: string
@@ -212,6 +280,26 @@ export type Database = {
     }
     Functions: {
       is_pro: { Args: { _user_id: string }; Returns: boolean }
+      quiz_pick: {
+        Args: { _excluded?: string[]; _level?: string }
+        Returns: {
+          answer: number
+          choices: NonNullable<Json>
+          id: string
+          kind: string
+          level: string
+          published: boolean
+          question: string
+          resource: string
+          why: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "quiz_questions"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       start_trial: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
