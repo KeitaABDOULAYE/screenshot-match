@@ -1,0 +1,1582 @@
+[
+  {
+    "slug": "tecsup-manoeuvre-sectionnement",
+    "title": "Manœuvre et sectionnement : des fonctions distinctes",
+    "summary": "Distinguer ouverture à vide, coupure en charge et protection contre les défauts.",
+    "sections": [
+      {
+        "heading": "Identifier la fonction",
+        "paragraphs": [
+          "Sectionner vise à isoler une partie du circuit ; commander une charge et interrompre un défaut sont d’autres fonctions. Un appareil n’assure pas nécessairement les trois.",
+          "Le chapitre traduit « connexion sous vide » concerne ici la manœuvre à vide, pas une technologie de chambre de coupure sous vide."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Lire les caractéristiques",
+        "paragraphs": [
+          "Vérifier tension, courant d’emploi, nature de la charge et capacités déclarées. Le seul calibre ne permet pas d’affirmer la capacité à ouvrir un courant moteur ou un court-circuit.",
+          "Un interrupteur-sectionneur et un disjoncteur ne sont pas automatiquement interchangeables."
+        ]
+      },
+      {
+        "heading": "Charges particulières",
+        "paragraphs": [
+          "Moteurs, transformateurs et condensateurs peuvent présenter des transitoires importants. La fréquence des manœuvres et les catégories d’emploi documentées influencent le choix.",
+          "Les généralisations du support sur la sécurité d’une fermeture en court-circuit ne sont pas reprises : vérifier l’appareil et son association réelle."
+        ]
+      },
+      {
+        "heading": "Préparation de l’intervention",
+        "paragraphs": [
+          "Un dessin d’interrupteur ouvert ne prouve pas l’absence de tension. L’intervention nécessite identification des sources, procédure de consignation et intervenants autorisés.",
+          "Aucune manipulation sous tension n’est proposée dans ce cours."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Appareil sans notice",
+        "statement": "Un appareil porte 40 A. Peut-on en déduire qu’il coupe tout court-circuit de l’installation ?",
+        "solution": [
+          "Non : le courant d’emploi et la capacité d’interruption de défaut sont des caractéristiques distinctes.",
+          "Demander la notice et les données de court-circuit."
+        ]
+      },
+      {
+        "title": "Fonction du sectionnement",
+        "statement": "Une charge est arrêtée par sa commande. Est-elle nécessairement isolée pour maintenance ?",
+        "solution": [
+          "Non : arrêt de fonctionnement et isolation électrique ne sont pas équivalents.",
+          "Suivre la procédure de sécurité applicable."
+        ]
+      }
+    ],
+    "references": [
+      "TECSUP-PFR, Installations électriques industrielles, fichier fourni livre-pdf-tecsup-sur-les-installations-electriques-et-industrielles_compress-1-.pdf, 329 pages PDF ; édition non identifiée, contexte CNE péruvien et exemples à 60 Hz.",
+      "Repères de lecture : pages PDF 57 à 60 et 66 à 72."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/dimensionnement/protections"
+    }
+  },
+  {
+    "slug": "tecsup-schemas-reperage",
+    "title": "Schémas : fonction, réalisation et repérage",
+    "summary": "Lire ensemble schéma, légende, connexions et implantation sans les confondre.",
+    "sections": [
+      {
+        "heading": "Choisir la représentation",
+        "paragraphs": [
+          "Le schéma fonctionnel explique une dépendance ; le schéma de principe détaille les relations électriques. Le plan d’implantation renseigne les positions.",
+          "Une position proche sur le dessin ne signifie pas une liaison électrique."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Unifilaire et multifilaire",
+        "paragraphs": [
+          "L’unifilaire simplifie un ensemble de conducteurs, alors que le multifilaire montre des conducteurs distincts. La légende doit expliciter la représentation choisie.",
+          "Un croisement sans indication de connexion ne doit pas être interprété arbitrairement comme un nœud."
+        ]
+      },
+      {
+        "heading": "Repères et bornes",
+        "paragraphs": [
+          "Distinguer repère d’appareil, repère de conducteur et désignation de borne. Associer les deux extrémités d’une liaison à des appareils et bornes identifiés.",
+          "Les bornes réelles proviennent des notices et du matériel ; les anciens exemples d’un ouvrage ne garantissent pas le bornage actuel."
+        ]
+      },
+      {
+        "heading": "Dossier cohérent",
+        "paragraphs": [
+          "Conserver légende, sources, version et état de référence des contacts. Après modification, vérifier que plan, schéma et liste des liaisons décrivent le même circuit.",
+          "Le livre de Hubert Largeaud, Le schéma électrique, troisième édition, pages PDF 12 à 28 et 34 à 50, complète cette lecture ; ses références historiques ne sont pas adoptées comme textes actuels."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Deux extrémités",
+        "statement": "Une liaison est notée « contacteur vers moteur », sans bornes. Est-ce suffisant pour un raccordement réel ?",
+        "solution": [
+          "Non : il manque les appareils exacts, les conducteurs et leurs bornes de départ et d’arrivée.",
+          "Compléter depuis les notices et faire vérifier le dossier."
+        ]
+      },
+      {
+        "title": "Implantation et connexion",
+        "statement": "Deux symboles se touchent sur un plan de local. Peut-on en déduire une connexion ?",
+        "solution": [
+          "Non : le plan renseigne leur position, pas nécessairement leur liaison électrique.",
+          "Consulter le schéma et la légende."
+        ]
+      }
+    ],
+    "references": [
+      "TECSUP-PFR, Installations électriques industrielles, fichier fourni livre-pdf-tecsup-sur-les-installations-electriques-et-industrielles_compress-1-.pdf, 329 pages PDF ; édition non identifiée, contexte CNE péruvien et exemples à 60 Hz.",
+      "Repères de lecture : pages PDF 73 à 96."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/schemas-industriels"
+    }
+  },
+  {
+    "slug": "tecsup-demande-et-reserve",
+    "title": "Demande électrique : hypothèses, réserve et traçabilité",
+    "summary": "Séparer puissance installée, demande estimée et réserve sans copier des coefficients étrangers.",
+    "sections": [
+      {
+        "heading": "Inventorier les charges",
+        "paragraphs": [
+          "La puissance installée résulte d’un recensement. Une demande estimée dépend des usages simultanés et des hypothèses retenues.",
+          "Les charges unitaires et tableaux CNE du support ne constituent pas des minima locaux."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Éviter les doubles marges",
+        "paragraphs": [
+          "Une réserve doit être explicitée : objectif, base de calcul et endroit où elle est appliquée. Multiplier plusieurs marges sans justification masque le besoin initial.",
+          "Ne pas traiter 1,25 comme un coefficient universel de sécurité pour toutes les étapes."
+        ]
+      },
+      {
+        "heading": "Du bilan au courant",
+        "paragraphs": [
+          "Distinguer monophasé, triphasé équilibré, tension entre phases et facteur de puissance. La puissance mécanique d’un moteur nécessite aussi le rendement.",
+          "Le bilan ne valide pas la section : mode de pose, température, chute de tension et court-circuit restent à examiner."
+        ]
+      },
+      {
+        "heading": "Conserver les sources",
+        "paragraphs": [
+          "Une table doit être reliée à une édition et à ses conditions. Les tableaux anciens du livre restent des objets de lecture, pas des valeurs injectées dans les calculatrices.",
+          "Documenter les données manquantes au lieu d’inventer une ampacité."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Réserve fictive",
+        "statement": "Un besoin pédagogique de 10 kW reçoit une réserve déclarée de 20 %. Quelle puissance de préparation obtient-on ?",
+        "solution": [
+          "10 × 1,20 = 12 kW.",
+          "Ce choix fictif ne fixe pas la protection ou la section."
+        ]
+      },
+      {
+        "title": "Double marge",
+        "statement": "Une réserve a déjà été incluse. Faut-il la rajouter sans explication à chaque ligne ?",
+        "solution": [
+          "Non : la base et le but de chaque marge doivent être distincts et documentés.",
+          "Éviter de compter deux fois la même réserve."
+        ]
+      }
+    ],
+    "references": [
+      "TECSUP-PFR, Installations électriques industrielles, fichier fourni livre-pdf-tecsup-sur-les-installations-electriques-et-industrielles_compress-1-.pdf, 329 pages PDF ; édition non identifiée, contexte CNE péruvien et exemples à 60 Hz.",
+      "Repères de lecture : pages PDF 97 à 126."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "dimensionnement",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/dimensionnement/bilan-puissance"
+    }
+  },
+  {
+    "slug": "tecsup-differentiels-fuites",
+    "title": "Différentiels : courant résiduel, fuites et diagnostic",
+    "summary": "Comprendre le tore, la chaîne de déclenchement et les limites du bouton test.",
+    "sections": [
+      {
+        "heading": "Somme des courants",
+        "paragraphs": [
+          "Le dispositif détecte un déséquilibre des courants des conducteurs actifs traversant le capteur. Un trajet extérieur à cet ensemble peut produire un courant résiduel.",
+          "Le PE ne se confond pas avec le neutre et ne devient pas un conducteur actif de retour."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Chaîne de protection",
+        "paragraphs": [
+          "Capteur, traitement du signal et organe de coupure forment une chaîne. Une association industrielle doit être documentée et adaptée aux conditions d’emploi.",
+          "Le différentiel ne remplace ni la mise à la terre ni toutes les protections contre les surintensités."
+        ]
+      },
+      {
+        "heading": "Fuites permanentes et transitoires",
+        "paragraphs": [
+          "Filtres et capacités parasites peuvent provoquer des courants de fuite en service. Un déclenchement doit être diagnostiqué, pas supprimé par un changement arbitraire de seuil.",
+          "Les seules catégories AC et A décrites dans le livre ne couvrent pas tous les matériels actuels ; suivre les notices, notamment pour les convertisseurs."
+        ]
+      },
+      {
+        "heading": "Essais et limites",
+        "paragraphs": [
+          "Le bouton test exerce une fonction définie par l’appareil ; il ne mesure pas la résistance de terre et ne prouve pas toute la protection de l’installation.",
+          "Ne jamais provoquer un défaut réel par contact humain ou déconnexion du PE pour tester une protection."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Bouton test",
+        "statement": "Le bouton test déclenche correctement. La valeur de la résistance de terre est-elle connue ?",
+        "solution": [
+          "Non : ce test ne mesure pas la prise de terre.",
+          "Les vérifications d’installation relèvent d’un contrôle adapté."
+        ]
+      },
+      {
+        "title": "Déclenchements répétés",
+        "statement": "Des déclenchements apparaissent après ajout de variateurs. Peut-on supprimer le PE ?",
+        "solution": [
+          "Non : maintenir le conducteur de protection.",
+          "Faire examiner les courants de fuite, les notices et la compatibilité des protections."
+        ]
+      }
+    ],
+    "references": [
+      "TECSUP-PFR, Installations électriques industrielles, fichier fourni livre-pdf-tecsup-sur-les-installations-electriques-et-industrielles_compress-1-.pdf, 329 pages PDF ; édition non identifiée, contexte CNE péruvien et exemples à 60 Hz.",
+      "Repères de lecture : pages PDF 127 à 142."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/dimensionnement/protections"
+    }
+  },
+  {
+    "slug": "tecsup-moteurs-courbes-protection",
+    "title": "Moteurs : départ commun et courbes de protection",
+    "summary": "Distinguer courant nominal, démarrage et contraintes des départs moteurs.",
+    "sections": [
+      {
+        "heading": "Données du moteur",
+        "paragraphs": [
+          "Recueillir puissance mécanique utile, rendement, facteur de puissance, tension, courant de plaque et mode de démarrage. Une puissance utile n’est pas directement une puissance électrique absorbée.",
+          "Le courant de plaque documenté prime sur une approximation pour l’étude réelle."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Alimentation de plusieurs moteurs",
+        "paragraphs": [
+          "Un départ commun doit tenir compte des régimes simultanés, des démarrages et de chaque branche aval. Le plus gros moteur n’explique pas à lui seul tous les cas.",
+          "Les coefficients du livre correspondent à son cadre ; ils ne sont pas appliqués automatiquement au site."
+        ]
+      },
+      {
+        "heading": "Courbe et durée",
+        "paragraphs": [
+          "Les courbes temps-courant comportent des tolérances. Lire les unités, les axes logarithmiques et les multiples du courant nominal.",
+          "Un relais thermique et un fusible aM remplissent des fonctions différentes ; vérifier leur association plutôt que supposer une protection complète par l’un seul."
+        ]
+      },
+      {
+        "heading": "Démarrage et choix",
+        "paragraphs": [
+          "Étoile-triangle et autres démarrages modifient courant et couple. La plaque, la charge et la durée réelle doivent être cohérentes avec la méthode.",
+          "Les affirmations générales de supériorité d’un disjoncteur sur tout fusible dans le support sont écartées : comparer les produits et conditions exacts."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Multiple de courant",
+        "statement": "Une courbe utilise 3 × In pour un appareil fictif de 10 A. Quel courant correspond à ce point ?",
+        "solution": [
+          "3 × 10 = 30 A.",
+          "Le temps de déclenchement dépend de la courbe exacte et de ses tolérances."
+        ]
+      },
+      {
+        "title": "Courbe seule",
+        "statement": "Deux calibres sont différents. La sélectivité est-elle nécessairement démontrée ?",
+        "solution": [
+          "Non : étudier les courbes et associations documentées dans le domaine de défaut concerné.",
+          "Une différence de calibre ne suffit pas."
+        ]
+      }
+    ],
+    "references": [
+      "TECSUP-PFR, Installations électriques industrielles, fichier fourni livre-pdf-tecsup-sur-les-installations-electriques-et-industrielles_compress-1-.pdf, 329 pages PDF ; édition non identifiée, contexte CNE péruvien et exemples à 60 Hz.",
+      "Repères de lecture : pages PDF 143 à 157."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/dimensionnement/moteurs"
+    }
+  },
+  {
+    "slug": "tecsup-tableaux-dossier",
+    "title": "Tableaux industriels : caractéristiques et dossier",
+    "summary": "Lire les données assignées et les conditions d’environnement sans confondre encombrement et conformité.",
+    "sections": [
+      {
+        "heading": "Un ensemble, pas une boîte",
+        "paragraphs": [
+          "Le tableau réunit appareils, interconnexions et enveloppe. Ses caractéristiques dépendent de l’ensemble réalisé, pas seulement des composants pris séparément.",
+          "Le fait que des appareils tiennent dans une façade ne valide pas l’échauffement ou la tenue aux défauts."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Tensions et courants assignés",
+        "paragraphs": [
+          "Distinguer tension d’emploi, isolation, tenue aux chocs et caractéristiques de court-circuit. Une valeur doit être associée à ses conditions et à sa durée lorsqu’elle s’applique.",
+          "La référence CEI 439-1 du support est historique ; vérifier le référentiel actuel adapté à l’ensemble."
+        ]
+      },
+      {
+        "heading": "Milieu et accès",
+        "paragraphs": [
+          "Température, pollution, humidité, altitude, corrosion et maintenance influencent le dossier. Les degrés de protection sont ceux déclarés pour le produit et son montage.",
+          "La présentation ancienne d’un IP à trois chiffres n’est pas reprise comme codification actuelle."
+        ]
+      },
+      {
+        "heading": "Version et maintenance",
+        "paragraphs": [
+          "Associer plaque, schémas à jour, instructions et contrôles. Après remplacement, vérifier la compatibilité et mettre à jour l’identification.",
+          "Ne pas remplacer un fusible par un pont ; rechercher la cause du défaut avant remise en service par une personne autorisée."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Façade réussie",
+        "statement": "Tous les modules tiennent dans le coffret. La tenue au court-circuit est-elle prouvée ?",
+        "solution": [
+          "Non : l’encombrement et la tenue électrique sont distincts.",
+          "Demander les caractéristiques et vérifications de l’ensemble."
+        ]
+      },
+      {
+        "title": "Plaque manquante",
+        "statement": "Le dossier mentionne 25 kA sans durée ni nature de grandeur. Est-ce une donnée complète ?",
+        "solution": [
+          "Non : préciser la grandeur, les conditions et la documentation associée.",
+          "Ne pas confondre courant de crête, de courte durée et conditionnel."
+        ]
+      }
+    ],
+    "references": [
+      "TECSUP-PFR, Installations électriques industrielles, fichier fourni livre-pdf-tecsup-sur-les-installations-electriques-et-industrielles_compress-1-.pdf, 329 pages PDF ; édition non identifiée, contexte CNE péruvien et exemples à 60 Hz.",
+      "Repères de lecture : pages PDF 158 à 180."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/coffrets"
+    }
+  },
+  {
+    "slug": "tecsup-compensation-localisation",
+    "title": "Compensation : localisation, gradins et limites",
+    "summary": "Comprendre où agit une compensation et pourquoi elle ne supprime pas toutes les pertes.",
+    "sections": [
+      {
+        "heading": "Objectif et hypothèses",
+        "paragraphs": [
+          "La compensation peut réduire le transit réactif dans certaines parties du réseau. Le facteur de puissance n’est pas le rendement mécanique d’une machine.",
+          "Les économies de facture dépendent du contrat réel ; aucune pénalité ou économie locale n’est inventée."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Global, groupe et individuel",
+        "paragraphs": [
+          "Une compensation en tête réduit le transit en amont de son point de raccordement, pas nécessairement dans les branches internes. Une compensation locale agit sur un autre périmètre.",
+          "Les pertes actives ne deviennent pas nulles par compensation ; les formulations absolues du support sont écartées."
+        ]
+      },
+      {
+        "heading": "Fixe ou automatique",
+        "paragraphs": [
+          "Une charge variable peut nécessiter une compensation par gradins. Examiner risque de surcompensation, courant d’appel et énergie résiduelle.",
+          "Aucune bobine artisanale ni raccordement improvisé de condensateurs n’est proposé."
+        ]
+      },
+      {
+        "heading": "Calcul et coordination",
+        "paragraphs": [
+          "Pour un modèle sinusoïdal à puissance active constante, Qc = P × (tan φ1 − tan φ2). P en kW donne Qc en kvar.",
+          "Vérifier harmoniques, résonance, protection, décharge et notices avant un choix réel de batterie."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Calcul fictif",
+        "statement": "P = 20 kW, tan φ1 = 0,75 et tan φ2 = 0,25. Calculer Qc dans le modèle déclaré.",
+        "solution": [
+          "Qc = 20 × (0,75 − 0,25) = 10 kvar.",
+          "Cela ne sélectionne pas un appareil ni une protection."
+        ]
+      },
+      {
+        "title": "Pertes internes",
+        "statement": "Une batterie est installée à l’arrivée. Les pertes de toutes les branches aval deviennent-elles nulles ?",
+        "solution": [
+          "Non : les courants et pertes des branches restent à étudier.",
+          "Localiser l’effet de la compensation."
+        ]
+      }
+    ],
+    "references": [
+      "TECSUP-PFR, Installations électriques industrielles, fichier fourni livre-pdf-tecsup-sur-les-installations-electriques-et-industrielles_compress-1-.pdf, 329 pages PDF ; édition non identifiée, contexte CNE péruvien et exemples à 60 Hz.",
+      "Repères de lecture : pages PDF 181 à 206."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/calculatrices"
+    }
+  },
+  {
+    "slug": "tecsup-securite-potentiels",
+    "title": "Sécurité : contact, pas et limites des modèles",
+    "summary": "Distinguer les tensions dangereuses et les procédures, sans transformer un modèle du corps en seuil sûr.",
+    "sections": [
+      {
+        "heading": "Parties actives et masses",
+        "paragraphs": [
+          "Un contact direct concerne une partie active ; une masse peut devenir dangereuse par défaut. La protection ne se réduit pas à une seule mesure de résistance.",
+          "Une tension entre deux points peut entraîner un courant selon les chemins et impédances présents."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Contact et pas",
+        "paragraphs": [
+          "La tension de contact concerne les points touchés ; la tension de pas provient d’une différence de potentiel du sol entre deux positions.",
+          "Une faible résistance globale de terre ne démontre pas à elle seule l’absence de gradients dangereux."
+        ]
+      },
+      {
+        "heading": "Écarter les simplifications dangereuses",
+        "paragraphs": [
+          "Le corps humain ne possède pas une résistance fixe garantie. Les valeurs et affirmations rassurantes du support ne deviennent pas des seuils de sécurité.",
+          "Ni chaussures ordinaires, ni bois, ni absence de sensation ne prouvent une protection."
+        ]
+      },
+      {
+        "heading": "Intervention et secours",
+        "paragraphs": [
+          "L’intervention exige une procédure applicable, identification des sources et personnels autorisés. Ne pas improviser une vérification d’absence de tension avec le seul exemple du livre.",
+          "En cas d’accident, éviter tout contact avec une personne encore exposée et faire alerter les secours compétents ; les techniques anciennes de secours du support ne sont pas enseignées ici."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Valeur rassurante",
+        "statement": "Une résistance corporelle est supposée élevée dans un calcul. Peut-on toucher un conducteur pour vérifier ?",
+        "solution": [
+          "Non : aucune hypothèse de calcul n’autorise un contact.",
+          "Maintenir les barrières et la procédure de sécurité."
+        ]
+      },
+      {
+        "title": "Deux points du sol",
+        "statement": "Le potentiel du sol est différent à deux endroits proches. Quel danger faut-il examiner ?",
+        "solution": [
+          "La tension de pas, ainsi que les autres trajets de contact possibles.",
+          "Une étude du système de terre est nécessaire."
+        ]
+      }
+    ],
+    "references": [
+      "TECSUP-PFR, Installations électriques industrielles, fichier fourni livre-pdf-tecsup-sur-les-installations-electriques-et-industrielles_compress-1-.pdf, 329 pages PDF ; édition non identifiée, contexte CNE péruvien et exemples à 60 Hz.",
+      "Repères de lecture : pages PDF 207 à 246."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/dimensionnement/terre"
+    }
+  },
+  {
+    "slug": "tecsup-terre-mesures",
+    "title": "Terre : résistivité, mesures et influences",
+    "summary": "Distinguer Ω et Ω·m, puis interpréter les mesures sans recette chimique ni règle universelle.",
+    "sections": [
+      {
+        "heading": "Résistivité et résistance",
+        "paragraphs": [
+          "La résistivité caractérise le milieu en Ω·m ; une mesure de résistance d’électrode s’exprime en Ω. Composition, humidité et stratification influencent le résultat.",
+          "Un tableau typique de sol ne remplace pas une campagne de mesures."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Modèle à quatre sondes",
+        "paragraphs": [
+          "Dans l’approximation de sol homogène et sondes peu profondes devant l’espacement a, la relation de lecture est ρ ≈ 2π × a × R.",
+          "Les réseaux enterrés et les variations de terrain peuvent invalider les hypothèses."
+        ]
+      },
+      {
+        "heading": "Chute de potentiel",
+        "paragraphs": [
+          "La position des sondes et leurs zones d’influence affectent la mesure. Déplacer les positions et examiner la stabilité selon une méthode documentée.",
+          "La règle de position unique du livre n’est pas universelle pour toute géométrie."
+        ]
+      },
+      {
+        "heading": "Sécurité et maintenance",
+        "paragraphs": [
+          "Une mesure ne doit pas interrompre sans maîtrise la protection de l’installation. Les essais nécessitent procédure, matériel adapté et conditions sûres.",
+          "Les recettes au sel et les dosages commerciaux du support ne sont ni recommandés ni repris ; corrosion, environnement et étude restent à examiner."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Modèle fictif",
+        "statement": "Avec a = 5 m et R = 2 Ω dans le modèle déclaré, estimer ρ.",
+        "solution": [
+          "ρ ≈ 2π × 5 × 2 ≈ 62,83 Ω·m.",
+          "Ce n’est pas une résistance de prise de terre de 62,83 Ω."
+        ]
+      },
+      {
+        "title": "Sonde déplacée",
+        "statement": "La lecture varie fortement lorsque la sonde est déplacée. Peut-on conserver une valeur unique sans examen ?",
+        "solution": [
+          "Non : examiner interférences, géométrie et hypothèses de méthode.",
+          "Faire vérifier la mesure avant de conclure."
+        ]
+      }
+    ],
+    "references": [
+      "TECSUP-PFR, Installations électriques industrielles, fichier fourni livre-pdf-tecsup-sur-les-installations-electriques-et-industrielles_compress-1-.pdf, 329 pages PDF ; édition non identifiée, contexte CNE péruvien et exemples à 60 Hz.",
+      "Repères de lecture : pages PDF 247 à 264."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/dimensionnement/terre"
+    }
+  },
+  {
+    "slug": "tecsup-photometrie-maintenance",
+    "title": "Éclairage : photométrie et maintenance",
+    "summary": "Séparer flux, éclairement et luminance pour lire une étude d’éclairage.",
+    "sections": [
+      {
+        "heading": "Grandeurs distinctes",
+        "paragraphs": [
+          "Flux en lumen, intensité en candela, éclairement en lux et luminance en cd/m² décrivent des aspects différents. Une puissance en watts ne suffit pas pour connaître l’éclairement.",
+          "Les exemples de lampes anciennes du support ne sont pas des performances de produits actuels."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Méthode du flux",
+        "paragraphs": [
+          "Le modèle de flux total emploie surface A, éclairement moyen E, facteur d’utilisation u et facteur de maintenance m : Φ = E × A / (u × m).",
+          "Les facteurs doivent être documentés ; ce calcul ne garantit pas une uniformité point par point."
+        ]
+      },
+      {
+        "heading": "Réflexion et disposition",
+        "paragraphs": [
+          "Couleurs, surfaces, hauteur utile et distribution photométrique influencent l’étude. Examiner éblouissement et besoins de la tâche.",
+          "Le seul centre géométrique d’une pièce ne détermine pas une implantation satisfaisante."
+        ]
+      },
+      {
+        "heading": "Arrondi et vérification",
+        "paragraphs": [
+          "Un nombre calculé de luminaires est arrondi vers le haut si le modèle exige une quantité minimale. Recontrôler ensuite la disposition réelle et les critères.",
+          "Les plages de lux historiques du livre ne sont pas adoptées comme exigences actuelles pour tout site."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Flux fictif",
+        "statement": "E = 300 lx, A = 20 m², u = 0,5, m = 0,8. Calculer Φ.",
+        "solution": [
+          "Φ = 300 × 20 / (0,5 × 0,8) = 15 000 lm.",
+          "Avec 2 000 lm par luminaire dans ce modèle, 7,5 devient 8 luminaires ; la disposition reste à vérifier."
+        ]
+      },
+      {
+        "title": "Lumen ou lux",
+        "statement": "Une lampe annonce 2 000 lm. Connaît-on le niveau de lux sur le bureau ?",
+        "solution": [
+          "Non : distance, distribution, surface et environnement interviennent.",
+          "Utiliser les données photométriques adaptées."
+        ]
+      }
+    ],
+    "references": [
+      "TECSUP-PFR, Installations électriques industrielles, fichier fourni livre-pdf-tecsup-sur-les-installations-electriques-et-industrielles_compress-1-.pdf, 329 pages PDF ; édition non identifiée, contexte CNE péruvien et exemples à 60 Hz.",
+      "Repères de lecture : pages PDF 265 à 288."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/dimensionnement/eclairage"
+    }
+  },
+  {
+    "slug": "tecsup-atmospheres-explosibles",
+    "title": "Atmosphères explosibles : reconnaître les limites d’un guide",
+    "summary": "Identifier les données à transmettre à un spécialiste sans convertir classes et zones automatiquement.",
+    "sections": [
+      {
+        "heading": "Danger et source d’inflammation",
+        "paragraphs": [
+          "Gaz, vapeurs, poussières ou fibres peuvent créer des risques spécifiques. Étincelles, arcs et surfaces chaudes doivent être examinés.",
+          "Un appareil ordinaire protégé de la pluie n’est pas nécessairement adapté à une atmosphère explosible."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Classification contextualisée",
+        "paragraphs": [
+          "Le livre utilise classes, divisions et groupes de son cadre. Ces termes ne se convertissent pas automatiquement en zones d’un autre référentiel.",
+          "La classification nécessite étude du site, substances, fonctionnement et scénarios de défaillance."
+        ]
+      },
+      {
+        "heading": "Documents du matériel",
+        "paragraphs": [
+          "Vérifier marquage, certification, température admissible, conditions de montage, accessoires et instructions. Les ensembles doivent conserver leurs conditions documentées.",
+          "Un degré IP ne prouve pas la protection contre l’explosion."
+        ]
+      },
+      {
+        "heading": "Ne pas improviser",
+        "paragraphs": [
+          "Aucune dimension de ventilation, distance, joint, filetage ou choix de produit n’est fourni par ce cours. Les recettes du chapitre ne sont pas des prescriptions locales.",
+          "Confier classification, conception et intervention aux personnes compétentes et autorisées."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "IP et explosion",
+        "statement": "Une enveloppe est annoncée étanche. Est-elle automatiquement adaptée à une zone explosive ?",
+        "solution": [
+          "Non : l’étanchéité ne constitue pas une certification de protection contre l’explosion.",
+          "Vérifier le dossier et le marquage exacts."
+        ]
+      },
+      {
+        "title": "Deux référentiels",
+        "statement": "Une classe et division sont indiquées dans un ancien guide. Peut-on leur attribuer directement une zone locale ?",
+        "solution": [
+          "Non : il n’existe pas de conversion automatique démontrée ici.",
+          "Faire établir la classification du site."
+        ]
+      }
+    ],
+    "references": [
+      "TECSUP-PFR, Installations électriques industrielles, fichier fourni livre-pdf-tecsup-sur-les-installations-electriques-et-industrielles_compress-1-.pdf, 329 pages PDF ; édition non identifiée, contexte CNE péruvien et exemples à 60 Hz.",
+      "Repères de lecture : pages PDF 289 à 303."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/dimensionnement/protections"
+    }
+  },
+  {
+    "slug": "tecsup-harmoniques-cem",
+    "title": "Harmoniques et CEM : diagnostic avant correction",
+    "summary": "Lire un spectre, un THD et les effets sur le neutre sans choisir un filtre arbitraire.",
+    "sections": [
+      {
+        "heading": "Fréquence et rang",
+        "paragraphs": [
+          "Une harmonique a une fréquence multiple de la fondamentale. Les exemples à 60 Hz du livre doivent être adaptés à la fréquence étudiée, sans changer le rang.",
+          "Charges non linéaires et impédance du réseau peuvent déformer courant et tension."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Spectre et THD",
+        "paragraphs": [
+          "Dans la convention THD rapportée au fondamental, THD = √(somme des carrés des composantes harmoniques) / valeur efficace fondamentale. Préciser tension ou courant et convention de mesure.",
+          "Une faible valeur sur une grandeur ne caractérise pas automatiquement l’ensemble des perturbations."
+        ]
+      },
+      {
+        "heading": "Neutre et échauffement",
+        "paragraphs": [
+          "Certaines composantes homopolaires peuvent s’ajouter dans le neutre. Un équilibre des puissances de phase ne suffit pas à garantir son courant nul.",
+          "Examiner pertes, appareils, protections et résonance avec les condensateurs."
+        ]
+      },
+      {
+        "heading": "Correction documentée",
+        "paragraphs": [
+          "Mesurer, localiser les sources et étudier les impédances avant de choisir un filtre ou un transformateur. CEM comprend aussi émission et immunité.",
+          "Aucun filtre inséré dans le neutre ni modification artisanale n’est proposé sur la base du support."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Rang fictif",
+        "statement": "Pour une fondamentale de 50 Hz, quelle est la fréquence de l’harmonique de rang 5 ?",
+        "solution": [
+          "5 × 50 = 250 Hz.",
+          "La fréquence ne renseigne pas son amplitude."
+        ]
+      },
+      {
+        "title": "THD pédagogique",
+        "statement": "I1 = 10 A et une seule harmonique I5 = 1 A sont déclarées. Calculer le THD-I rapporté au fondamental.",
+        "solution": [
+          "THD-I = 1 / 10 = 0,10, soit 10 %.",
+          "Ce modèle fictif ne fixe pas une limite réglementaire de site."
+        ]
+      }
+    ],
+    "references": [
+      "TECSUP-PFR, Installations électriques industrielles, fichier fourni livre-pdf-tecsup-sur-les-installations-electriques-et-industrielles_compress-1-.pdf, 329 pages PDF ; édition non identifiée, contexte CNE péruvien et exemples à 60 Hz.",
+      "Repères de lecture : pages PDF 304 à 329."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/calculatrices"
+    }
+  },
+  {
+    "slug": "machines-wattmetres",
+    "title": "Mesure triphasée : méthodes des wattmètres",
+    "summary": "Comprendre les hypothèses de mesure et les signes des lectures.",
+    "sections": [
+      {
+        "heading": "Tension et courant",
+        "paragraphs": [
+          "Un wattmètre utilise une information de tension et une information de courant pour mesurer une puissance active. Les bornes et limites de l’instrument doivent être identifiées.",
+          "Ce cours n’est pas une procédure de raccordement sous tension."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Réseau équilibré",
+        "paragraphs": [
+          "Une mesure par phase peut être multipliée par trois si le régime et la charge sont équilibrés, avec un montage de mesure adapté.",
+          "Si les phases diffèrent, mesurer chaque contribution plutôt que supposer leur égalité."
+        ]
+      },
+      {
+        "heading": "Deux wattmètres",
+        "paragraphs": [
+          "Dans un système triphasé à trois fils sans courant de neutre, la somme algébrique des deux lectures donne la puissance active totale. Conserver le signe d’une lecture négative.",
+          "La relation de puissance réactive avec leur différence nécessite le régime sinusoïdal équilibré et la convention de branchement ; elle n’est pas généralisée au déséquilibre."
+        ]
+      },
+      {
+        "heading": "Conditions réelles",
+        "paragraphs": [
+          "Vérifier étendue, polarité, catégorie de mesure, transformateurs de mesure et documentation. Choisir un instrument compatible avec la forme d’onde.",
+          "Les dessins du support ne remplacent ni la notice ni les conditions de sécurité."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Lecture signée fictive",
+        "statement": "Deux lectures actives sont +5 kW et −1 kW dans le montage déclaré. Quelle est leur somme ?",
+        "solution": [
+          "P = 5 − 1 = 4 kW.",
+          "Ne pas remplacer −1 par +1."
+        ]
+      },
+      {
+        "title": "Charge déséquilibrée",
+        "statement": "Une phase absorbe 2 kW. Peut-on annoncer automatiquement 6 kW au total ?",
+        "solution": [
+          "Non : cette multiplication suppose des phases équilibrées.",
+          "Mesurer les autres contributions avec une méthode adaptée."
+        ]
+      }
+    ],
+    "references": [
+      "EMSI, Machines électriques, Pr Ridouane Errebyiy, année universitaire 2021/2022, fichier Machines-Electriques-Cours-Final-1.pdf fourni, 129 pages PDF.",
+      "Repères de lecture : pages PDF 51 à 55."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/calculatrices"
+    }
+  },
+  {
+    "slug": "machines-induction-entrefer",
+    "title": "Induction et entrefer : du flux au circuit magnétique",
+    "summary": "Relier variation de flux, induction et réluctance dans un modèle explicite.",
+    "sections": [
+      {
+        "heading": "Flux et surface",
+        "paragraphs": [
+          "Pour une induction uniforme normale à une surface, Φ = B × A. A est en m², B en tesla et Φ en weber.",
+          "L’orientation et l’uniformité doivent être précisées ; une simple surface dessinée ne suffit pas."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Variation de flux",
+        "paragraphs": [
+          "La loi de Faraday-Lenz relie la force électromotrice à la variation du flux lié aux spires. Le signe dépend de l’orientation et traduit l’opposition à la variation causale.",
+          "Un flux constant ne produit pas cette force électromotrice inductive dans le modèle étudié."
+        ]
+      },
+      {
+        "heading": "Entrefer et réluctance",
+        "paragraphs": [
+          "Un entrefer peut contribuer fortement à la réluctance malgré sa faible longueur. Dans un modèle uniforme linéaire, ℛ = longueur / (perméabilité × section).",
+          "Les pages manuscrites 72, 74 et 79 explicitent les hypothèses de parcours et de conservation du flux ; elles ne traitent pas toutes les fuites réelles."
+        ]
+      },
+      {
+        "heading": "Saturation et modèle",
+        "paragraphs": [
+          "Le flux utile, les fuites, les variations de section et la non-linéarité doivent être distingués. Une perméabilité constante n’est pas garantie pour un matériau réel.",
+          "Les exercices numériques simplifiés ne dimensionnent pas un électroaimant."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Conversion de surface",
+        "statement": "Dans un modèle uniforme, B = 0,5 T et A = 20 cm². Calculer Φ.",
+        "solution": [
+          "20 cm² = 0,002 m².",
+          "Φ = 0,5 × 0,002 = 0,001 Wb."
+        ]
+      },
+      {
+        "title": "Flux constant",
+        "statement": "Le flux lié reste constant dans le temps. La loi d’induction donne-t-elle une tension induite non nulle ?",
+        "solution": [
+          "Non : sa dérivée temporelle est nulle dans ce modèle.",
+          "Cela ne signifie pas qu’un circuit réel est sans autre source de tension."
+        ]
+      }
+    ],
+    "references": [
+      "EMSI, Machines électriques, Pr Ridouane Errebyiy, année universitaire 2021/2022, fichier Machines-Electriques-Cours-Final-1.pdf fourni, 129 pages PDF.",
+      "Repères de lecture : pages PDF 61 à 83."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/calculatrices"
+    }
+  },
+  {
+    "slug": "machines-transformateur-monophase",
+    "title": "Transformateur monophasé : modèle idéal et pertes",
+    "summary": "Distinguer rapport de spires, polarités et rendement réel.",
+    "sections": [
+      {
+        "heading": "Principe",
+        "paragraphs": [
+          "Un flux variable commun relie les enroulements par induction. Un transformateur à enroulements séparés et un autotransformateur ne présentent pas la même isolation électrique.",
+          "La fréquence est conservée dans le modèle étudié."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Rapport idéal",
+        "paragraphs": [
+          "Avec m = N2 / N1, les valeurs efficaces du modèle idéal vérifient U2 / U1 = m et I1 / I2 = m. Les signes des tensions instantanées dépendent des orientations et bornes homologues.",
+          "Une opposition de signe sur un schéma ne signifie pas une tension efficace négative."
+        ]
+      },
+      {
+        "heading": "Flux sinusoïdal",
+        "paragraphs": [
+          "Le support donne U ≈ 4,44 × f × N × Φmax pour le modèle sinusoïdal. Fréquence, nombre de spires et flux maximal doivent être cohérents.",
+          "Une alimentation continue ne doit pas être supposée compatible avec ce modèle de transformateur."
+        ]
+      },
+      {
+        "heading": "Pertes réelles",
+        "paragraphs": [
+          "Résistances d’enroulements, fuites et pertes fer interviennent. Le rendement idéal de 1 ne représente pas le rendement garanti d’un appareil.",
+          "Ne pas confondre ce modèle avec une validation de tension, température ou protection réelle."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Rapport fictif",
+        "statement": "N1 = 1 000, N2 = 100 et U1 = 230 V. Estimer U2 dans le modèle idéal.",
+        "solution": [
+          "m = 100 / 1 000 = 0,1.",
+          "U2 = 0,1 × 230 = 23 V."
+        ]
+      },
+      {
+        "title": "Rendement fictif",
+        "statement": "P utile = 900 W et pertes totales = 100 W. Calculer le rendement.",
+        "solution": [
+          "P absorbée = 900 + 100 = 1 000 W.",
+          "η = 900 / 1 000 = 0,90, soit 90 %."
+        ]
+      }
+    ],
+    "references": [
+      "EMSI, Machines électriques, Pr Ridouane Errebyiy, année universitaire 2021/2022, fichier Machines-Electriques-Cours-Final-1.pdf fourni, 129 pages PDF.",
+      "Repères de lecture : pages PDF 84 à 93."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/calculatrices"
+    }
+  },
+  {
+    "slug": "machines-essais-transformateur",
+    "title": "Essais de transformateur : lecture et schéma équivalent",
+    "summary": "Interpréter essais à vide et en court-circuit sans proposer une manipulation dangereuse.",
+    "sections": [
+      {
+        "heading": "Le but des essais",
+        "paragraphs": [
+          "Un essai renseigne des paramètres dans des conditions définies. Grandeurs, côté alimenté, tension, courant et température doivent être documentés.",
+          "Un essai en court-circuit n’est jamais une invitation à court-circuiter un appareil sur sa tension normale."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "À vide",
+        "paragraphs": [
+          "L’essai à vide renseigne la branche magnétisante et les pertes dans son approximation. Le courant à vide n’est pas exactement nul pour un transformateur réel.",
+          "Les pertes fer ne sont assimilées à la lecture de puissance que sous les hypothèses adaptées."
+        ]
+      },
+      {
+        "heading": "En court-circuit",
+        "paragraphs": [
+          "À conditions d’essai contrôlées, les mesures permettent d’estimer résistance et impédance équivalentes ramenées à un côté. Les pertes et courants sont interprétés selon le montage.",
+          "Ne pas mélanger données primaires et secondaires sans conversion du modèle."
+        ]
+      },
+      {
+        "heading": "Chute de tension",
+        "paragraphs": [
+          "L’approximation de Kapp utilise notamment résistance, réactance, courant et facteur de puissance. La charge inductive ou capacitive et la convention de signe influencent le résultat.",
+          "Les limites d’essai et les mesures réelles relèvent d’un laboratoire et de personnels compétents."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Données fictives d’essai",
+        "statement": "Dans un modèle monophasé ramené au côté déclaré, Pcc = 50 W et Icc = 10 A. Estimer R équivalente.",
+        "solution": [
+          "R = Pcc / Icc² = 50 / 100 = 0,5 Ω.",
+          "Cette relation suppose les hypothèses d’essai déclarées."
+        ]
+      },
+      {
+        "title": "Côté de référence",
+        "statement": "Une résistance est ramenée au primaire, mais le courant utilisé est secondaire. Peut-on multiplier directement R × I² ?",
+        "solution": [
+          "Non : toutes les grandeurs doivent être cohérentes avec le même côté.",
+          "Effectuer la conversion du modèle ou reprendre les données cohérentes."
+        ]
+      }
+    ],
+    "references": [
+      "EMSI, Machines électriques, Pr Ridouane Errebyiy, année universitaire 2021/2022, fichier Machines-Electriques-Cours-Final-1.pdf fourni, 129 pages PDF.",
+      "Repères de lecture : pages PDF 89 à 93 et 105 à 106."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/calculatrices"
+    }
+  },
+  {
+    "slug": "machines-autotransformateur-triphasé",
+    "title": "Autotransformateur et couplages triphasés",
+    "summary": "Lire isolation, tensions de ligne et indice horaire sans conclure à un couplage admissible.",
+    "sections": [
+      {
+        "heading": "Enroulement commun",
+        "paragraphs": [
+          "Un autotransformateur partage une partie de l’enroulement entre les deux circuits. Une modification de tension ne constitue donc pas une isolation galvanique.",
+          "Son usage doit être identifié dans la notice et le dossier."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Étoile, triangle, zigzag",
+        "paragraphs": [
+          "Les enroulements et tensions de ligne doivent être distingués. Le rapport entre tensions de ligne dépend des spires et des couplages.",
+          "Ne pas appliquer systématiquement N2 / N1 à tous les rapports de tension de ligne triphasés."
+        ]
+      },
+      {
+        "heading": "Indice horaire",
+        "paragraphs": [
+          "L’indice horaire exprime un déphasage entre tensions homologues selon la convention du groupe. Un pas horaire correspond à 30 degrés.",
+          "Le sens et la référence doivent être déclarés ; un indice ne prouve pas à lui seul la possibilité de mise en parallèle."
+        ]
+      },
+      {
+        "heading": "Choix réel",
+        "paragraphs": [
+          "Neutre, déséquilibre, caractéristiques de source et exigences de charge influencent le choix. Les recommandations générales du support ne sont pas des règles automatiques.",
+          "Aucune mise en parallèle ni modification de couplage n’est autorisée par ce cours."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Indice fictif",
+        "statement": "Dans la convention déclarée, un indice vaut 11. Quel angle modulo 360° correspond aux pas horaires ?",
+        "solution": [
+          "11 × 30° = 330°, équivalent à −30° modulo 360°.",
+          "La convention de référence reste indispensable."
+        ]
+      },
+      {
+        "title": "Isolation",
+        "statement": "Un autotransformateur abaisse la tension. L’isolement galvanique est-il garanti par cette fonction ?",
+        "solution": [
+          "Non : une partie d’enroulement est commune.",
+          "Vérifier la fonction de sécurité attendue et le matériel exact."
+        ]
+      }
+    ],
+    "references": [
+      "EMSI, Machines électriques, Pr Ridouane Errebyiy, année universitaire 2021/2022, fichier Machines-Electriques-Cours-Final-1.pdf fourni, 129 pages PDF.",
+      "Repères de lecture : pages PDF 94 à 106."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/calculatrices"
+    }
+  },
+  {
+    "slug": "machines-synchrones-principes",
+    "title": "Machines synchrones : vitesse, excitation et bilan",
+    "summary": "Comprendre alternateur et moteur synchrone sans promettre un rendement universel.",
+    "sections": [
+      {
+        "heading": "Synchronisme",
+        "paragraphs": [
+          "La vitesse du rotor en fonctionnement synchrone est liée au champ tournant. Avec p paires de pôles, n = f / p en tours par seconde.",
+          "En tours par minute, n = 60 × f / p. Ne pas confondre pôles et paires de pôles."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Rotor et excitation",
+        "paragraphs": [
+          "Le support décrit rotor bobiné ou aimants, stator et entrefer. L’excitation influence le fonctionnement selon la construction et le régime.",
+          "Les besoins de démarrage et de commande dépendent du matériel, pas d’une règle unique pour tous les moteurs synchrones."
+        ]
+      },
+      {
+        "heading": "Génératrice et moteur",
+        "paragraphs": [
+          "L’alternateur convertit une entrée mécanique en sortie électrique ; le moteur réalise la conversion inverse. Un bilan inclut pertes et éventuelle énergie d’excitation.",
+          "Le rendement annoncé dans un exemple ne devient pas une performance générale de la famille."
+        ]
+      },
+      {
+        "heading": "Modèle de phase",
+        "paragraphs": [
+          "Force électromotrice, résistance et réactance synchrone forment un modèle pédagogique. Conventions moteur et génératrice doivent être précisées.",
+          "La stabilité, le décrochage et le raccordement au réseau nécessitent une étude spécialisée."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Vitesse fictive",
+        "statement": "f = 50 Hz et p = 2 paires de pôles. Calculer la vitesse synchrone.",
+        "solution": [
+          "n = 50 / 2 = 25 tr/s.",
+          "n = 25 × 60 = 1 500 tr/min."
+        ]
+      },
+      {
+        "title": "Bilan fictif",
+        "statement": "Un alternateur délivre 9 kW avec une entrée totale déclarée de 10 kW, excitation incluse. Calculer η.",
+        "solution": [
+          "η = 9 / 10 = 0,90, soit 90 %.",
+          "Cette valeur fictive ne caractérise pas tout alternateur."
+        ]
+      }
+    ],
+    "references": [
+      "EMSI, Machines électriques, Pr Ridouane Errebyiy, année universitaire 2021/2022, fichier Machines-Electriques-Cours-Final-1.pdf fourni, 129 pages PDF.",
+      "Repères de lecture : pages PDF 107 à 117."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/dimensionnement/moteurs"
+    }
+  },
+  {
+    "slug": "machines-asynchrones-glissement",
+    "title": "Machines asynchrones : glissement et pertes rotoriques",
+    "summary": "Relier champ tournant, vitesse du rotor et conversion de puissance.",
+    "sections": [
+      {
+        "heading": "Stator et rotor",
+        "paragraphs": [
+          "Le support distingue stator triphasé, rotor à cage et rotor bobiné. Dans le modèle moteur étudié, le rotor tourne moins vite que le champ tournant.",
+          "Une machine asynchrone peut présenter d’autres régimes ; les relations doivent être associées au régime choisi."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Données et hypothèses",
+            "Fonction étudiée",
+            "Vérifications",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Glissement",
+        "paragraphs": [
+          "g = (ns − n) / ns est sans dimension, avec les deux vitesses dans la même unité. Dans le régime moteur, le modèle donne la fréquence rotorique fr = g × f.",
+          "Ne pas remplacer le glissement fractionnaire par son pourcentage dans les formules."
+        ]
+      },
+      {
+        "heading": "Plaque et couplage",
+        "paragraphs": [
+          "Distinguer tension de ligne et tension aux bornes d’un enroulement. Les indications Δ/Y et les tensions associées doivent être lues ensemble.",
+          "La seule règle « prendre la plus petite tension » sans symboles ni notice n’est pas suffisante pour tous les matériels."
+        ]
+      },
+      {
+        "heading": "Bilan des pertes",
+        "paragraphs": [
+          "Dans le modèle simplifié déclaré, P Joule rotor = g × P transmise au rotor. La puissance mécanique développée précède encore certaines pertes mécaniques.",
+          "Ne pas confondre cette puissance développée avec la puissance utile finale sur l’arbre."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Glissement fictif",
+        "statement": "ns = 1 500 tr/min, n = 1 440 tr/min et f = 50 Hz. Calculer g et fr.",
+        "solution": [
+          "g = (1 500 − 1 440) / 1 500 = 0,04, soit 4 %.",
+          "fr = 0,04 × 50 = 2 Hz."
+        ]
+      },
+      {
+        "title": "Pertes fictives",
+        "statement": "P transmise au rotor = 10 kW et g = 0,04. Estimer pertes rotoriques et puissance développée dans le modèle.",
+        "solution": [
+          "P Joule rotor = 0,04 × 10 = 0,4 kW.",
+          "P mécanique développée = 10 − 0,4 = 9,6 kW, avant pertes mécaniques restantes."
+        ]
+      }
+    ],
+    "references": [
+      "EMSI, Machines électriques, Pr Ridouane Errebyiy, année universitaire 2021/2022, fichier Machines-Electriques-Cours-Final-1.pdf fourni, 129 pages PDF.",
+      "Repères de lecture : pages PDF 118 à 129."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "tool": {
+      "label": "Ouvrir l’outil associé",
+      "path": "/dimensionnement/moteurs"
+    }
+  },
+  {
+    "slug": "guide-nfc2019-reperage",
+    "title": "Guide NF C 15-100 de 2019 : lecture et identification",
+    "summary": "Distinguer norme, guide fabricant et exemple de tableau, avec une documentation de circuits compréhensible.",
+    "level": "Intermédiaire",
+    "category": "installations",
+    "minutes": 20,
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Identifier le document",
+        "paragraphs": [
+          "Le fichier intitulé NORME_NFC15-100_1.pdf est un guide fabricant de 2019 consacré au résidentiel et à l’amendement A5 ; ce n’est pas le texte complet actuel de la norme.",
+          "Avant de comparer une prescription, vérifier date, périmètre et édition applicable au projet."
+        ],
+        "diagram": {
+          "title": "Parcours fonctionnel original",
+          "labels": [
+            "Nature du document",
+            "Date et périmètre",
+            "Dossier réel",
+            "Validation"
+          ]
+        }
+      },
+      {
+        "heading": "Décrire les circuits",
+        "paragraphs": [
+          "Le guide présente schéma et identification : usage, local, protections, conducteurs et informations utiles à l’utilisateur. Un repère compréhensible doit rester cohérent avec le dossier.",
+          "Les références commerciales citées ne sont pas nécessaires pour appliquer le principe pédagogique de traçabilité."
+        ]
+      },
+      {
+        "heading": "Comparer sans transposer",
+        "paragraphs": [
+          "Un exemple de tableau résidentiel ne vaut pas étude d’un atelier industriel. Une recommandation commerciale et une prescription normative doivent être distinguées.",
+          "Les valeurs minimales, seuils et classifications datés ne sont pas ajoutés automatiquement aux calculatrices de XYNERGIX CI."
+        ]
+      },
+      {
+        "heading": "Mettre à jour le dossier",
+        "paragraphs": [
+          "Après modification, vérifier la concordance entre appareil, circuit, local desservi et schéma. Conserver les notices et les références vérifiées.",
+          "Le guide français ne démontre pas une obligation identique en Côte d’Ivoire ; la validation reste liée au site et au référentiel applicable."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Nom de fichier et nature",
+        "statement": "Un fichier porte le nom « norme », mais sa couverture dit « Guide 2019 ». Peut-on le présenter comme la norme complète actuelle ?",
+        "solution": [
+          "Non : le titre du fichier ne change pas la nature, la date ni le périmètre du document.",
+          "Identifier le guide et consulter le texte applicable à jour."
+        ]
+      },
+      {
+        "title": "Repère incohérent",
+        "statement": "Un départ alimente un atelier mais conserve la légende « chambre ». Le dossier est-il cohérent ?",
+        "solution": [
+          "Non : corriger la désignation en lien avec l’usage réel vérifié.",
+          "Mettre à jour les documents concordants sans masquer les anciennes versions."
+        ]
+      }
+    ],
+    "references": [
+      "Schneider Electric, Norme NF C 15-100, Guide 2019, fichier NORME_NFC15-100_1.pdf fourni ; 44 pages PDF.",
+      "Repères de lecture : pages PDF 1, 3 à 7 et 23 (date, périmètre, amendements et identification). Les autres pages du guide ont été examinées, sans reprise des tableaux ni des références commerciales."
+    ],
+    "limits": [
+      "Synthèse originale et exercices fictifs, sans reproduction des figures, tables ou texte intégral des livres.",
+      "Aucune obligation automatique en Côte d’Ivoire : vérifier les éditions, le référentiel du site et les notices exactes. Les prescriptions historiques ou étrangères ne sont pas transposées.",
+      "Ces modèles ne valident pas une installation ni une intervention ; aucune autorisation de travaux, de manœuvre ou de réglage de protection."
+    ],
+    "tool": {
+      "label": "Consulter les protections",
+      "path": "/dimensionnement/protections"
+    }
+  }
+]
