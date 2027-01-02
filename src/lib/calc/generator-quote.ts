@@ -4,6 +4,7 @@ import { generateInstallation } from './generator';
 import { generatorSchemaProposal } from './generator-schema';
 import { generatorCoffretProposal } from './generator-coffret';
 import { generatorCableTakeoff } from './generator-takeoff';
+import { schemaCircuitPoles } from './schema';
 import { generatorCableComposition } from './generator-composition';
 
 export interface GeneratorQuoteProposal { values: QuoteValues | null; issues: string[] }
@@ -34,7 +35,7 @@ export function generatorQuoteProposal(v: GeneratorInput): GeneratorQuoteProposa
     const s = schema.values;
     lines.push({ id: 'general', designation: `Q0 · Disjoncteur général · ${s.general} A déclaré · ${v.distribution!.reference}`, unit: 'u', quantity: 1, unitPrice: null });
     for (const d of s.differentials ?? []) lines.push({ id: `diff:${d.id}`, designation: `${d.id} · Différentiel ${d.rating} A / ${d.sensitivity} mA · type ${d.type} · ${d.reference}`, unit: 'u', quantity: 1, unitPrice: null });
-    for (const [i, c] of s.circuits.entries()) lines.push({ id: `protection:${v.equipment[i]!.id}`, designation: `${c.id} · Disjoncteur de départ · ${c.rating} A indicatif · ${c.name} · courbe et pouvoir de coupure à préciser`, unit: 'u', quantity: 1, unitPrice: null });
+    for (const [i, c] of s.circuits.entries()) lines.push({ id: `protection:${v.equipment[i]!.id}`, designation: `${c.id} · Disjoncteur de départ · ${c.rating} A indicatif · ${schemaCircuitPoles(c)} · ${c.name} · courbe et pouvoir de coupure à préciser`, unit: 'u', quantity: 1, unitPrice: null });
   } else issues.push('Protections non reprises : le schéma prévisionnel n’est pas préparé. Ajoutez les appareils après étude.');
   if (coffret.values) {
     const c = coffret.values;

@@ -1,5 +1,6 @@
 import type { GeneratorInput } from '@/lib/generator-input';
 import { autoArrange, inspectCoffret, type CoffretValues } from './coffret';
+import { schemaCircuitPoles } from './schema';
 import { generatorSchemaProposal } from './generator-schema';
 import { CalcError } from './types';
 
@@ -44,7 +45,7 @@ export function generatorCoffretProposal(v: GeneratorInput): GeneratorCoffretPro
     const circuit = s.circuits.find(x => x.id === t.id);
     const extra = extras.find(e => `extra:${e.id}` === t.key);
     return { id: t.id, name: t.name, modules: d.modules!, reference: d.reference, row: 1, start: 1,
-      characteristics: extra ? `Accessoire déclaré · notice ${extra.reference} · implantation seule, sans connexion générée` : t.id === 'Q0' ? `${s.general} A · choix déclaré` : group ? `${group.rating} A / ${group.sensitivity} mA · type ${group.type}` : `${circuit!.rating} A indicatif · ${circuit!.section} mm² · ${circuit!.differentialId}` };
+      characteristics: extra ? `Accessoire déclaré · notice ${extra.reference} · implantation seule, sans connexion générée` : t.id === 'Q0' ? `${s.general} A · choix déclaré` : group ? `${group.rating} A / ${group.sensitivity} mA · type ${group.type}` : `${circuit!.rating} A indicatif · ${circuit!.section} mm² · ${circuit!.differentialId}${circuit!.supply === 'tri' ? ` · ${schemaCircuitPoles(circuit!)}` : ''}` };
   }) };
   try {
     const arranged = autoArrange(values);

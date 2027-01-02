@@ -71,7 +71,7 @@ export const generatorInputSchema = z.object({
     supply: z.enum(["mono", "tri"]), price: z.number().min(0).max(1e9).nullable(),
     cable: generatorCableSchema.optional(),
     cablePurchase: generatorCablePurchaseSchema.optional(),
-    distribution: z.object({ phase: z.enum(['L1', 'L2', 'L3']).nullable(), differentialId: text }).optional(),
+    distribution: z.object({ phase: z.enum(['L1', 'L2', 'L3']).nullable(), differentialId: text, neutral: z.boolean().nullable().optional() }).optional(),
   })).max(100),
 });
 export type GeneratorInput = z.infer<typeof generatorInputSchema>;

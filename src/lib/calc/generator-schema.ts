@@ -4,7 +4,7 @@ import { schemaTopology, type SchemaValues } from './schema';
 import { RATINGS } from './tables';
 
 export interface GeneratorSchemaProposal { values: SchemaValues | null; issues: string[] }
-/** Mapping to the existing 1P+N drawing only, never silently omitting departures or choosing devices. */
+/** Never silently omits departures or chooses devices. Neutral presence is explicit for three-phase loads. */
 export function generatorSchemaProposal(v: GeneratorInput): GeneratorSchemaProposal {
   const g = generateInstallation(v);
   const d = v.distribution;
@@ -22,11 +22,11 @@ export function generatorSchemaProposal(v: GeneratorInput): GeneratorSchemaPropo
       issues.push(`${group.id} : courant assigné, sensibilité, type et notice à renseigner dans le domaine de l’éditeur existant.`);
   }
   for (const c of g.circuits) {
-    if (c.supply === 'tri') issues.push(`${c.id} : récepteur triphasé non représentable par les départs 1P+N actuels ; étude distincte nécessaire.`);
+    if (c.supply === 'tri' && c.distribution?.neutral == null) issues.push(`${c.id} : récepteur triphasé, précisez la présence ou l’absence du neutre selon sa notice ; aucun choix implicite.`);
     if (c.sizing.status !== 'sized') issues.push(`${c.id} : câble non pré-dimensionné ; ${c.sizing.detail}`);
     else if (c.sizing.result.In > 125) issues.push(`${c.id} : calibre supérieur à 125 A, hors de l’éditeur existant.`);
     if (!c.distribution?.differentialId || !ids.has(c.distribution.differentialId)) issues.push(`${c.id} : affectez un différentiel existant.`);
-    if (v.system === 'tri' && !c.distribution?.phase) issues.push(`${c.id} : choisissez la phase du départ monophasé ; aucun équilibrage automatique.`);
+    if (v.system === 'tri' && c.supply === 'mono' && !c.distribution?.phase) issues.push(`${c.id} : choisissez la phase du départ monophasé ; aucun équilibrage automatique.`);
     if (v.system === 'mono' && c.distribution?.phase && c.distribution.phase !== 'L1') issues.push(`${c.id} : seule L1 est disponible en monophasé.`);
   }
   if (issues.length) return { values: null, issues };
@@ -38,9 +38,10 @@ export function generatorSchemaProposal(v: GeneratorInput): GeneratorSchemaPropo
     circuits: g.circuits.map((c, i) => {
       if (c.sizing.status !== 'sized') throw new Error('Départ non pré-dimensionné.');
       return { id: `Q${i + 1}`, name: c.name, type: c.type, rating: String(c.sizing.result.In), section: String(c.sizing.result.section),
-        phase: v.system === 'mono' ? 'L1' : c.distribution!.phase!, differentialId: c.distribution!.differentialId,
+        phase: v.system === 'mono' || c.supply === 'tri' ? 'L1' : c.distribution!.phase!, differentialId: c.distribution!.differentialId,
+        supply: c.supply, neutralRequired: c.supply === 'mono' || c.distribution!.neutral === true,
         reference: `C${i + 1} · ${c.cable?.reference ?? ''}`.slice(0, 160), equipment: `${c.room} · ${c.quantity} × ${c.name}`,
-        peRequired: true, connected: { phase: true, neutral: true, pe: true } };
+        peRequired: true, connected: { phase: true, neutral: c.supply === 'mono' || c.distribution!.neutral === true, pe: true } };
     }),
   };
   schemaTopology(values);

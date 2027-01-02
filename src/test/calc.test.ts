@@ -14,7 +14,7 @@ import { setPendingCoffretDraft, takePendingCoffretDraft } from '@/lib/pending-c
 import { powerBalance } from "@/lib/calc/power-balance";
 import { fuseK3, selectProtection } from "@/lib/calc/protection";
 import { tempFactor } from "@/lib/calc/tables";
-import { DEFAULT_SCHEMA, schemaTopology, schemaDifferentials, removeSchemaDifferential, schemaReport } from "@/lib/calc/schema";
+import { DEFAULT_SCHEMA, schemaTopology, schemaCircuitPhases, schemaCircuitPoles, schemaDifferentials, removeSchemaDifferential, schemaReport } from "@/lib/calc/schema";
 import { generatorCableComposition } from '@/lib/calc/generator-composition';
 import { EMPTY_GENERATOR_CABLE_COMPOSITION } from '@/lib/generator-input';
 import { generatorCableTakeoff } from '@/lib/calc/generator-takeoff';
@@ -173,6 +173,47 @@ describe("raccordements des schémas", () => {
     const reversed = { ...DEFAULT_SCHEMA, circuits: [...DEFAULT_SCHEMA.circuits].reverse() };
     expect(schemaTopology(reversed).wires).toHaveLength(schemaTopology(DEFAULT_SCHEMA).wires.length);
     expect(() => schemaTopology({ ...DEFAULT_SCHEMA, circuits: [DEFAULT_SCHEMA.circuits[0]!, DEFAULT_SCHEMA.circuits[0]!] })).toThrow('dupliqués');
+  });
+});
+
+describe('départs triphasés des schémas', () => {
+  const c = { ...DEFAULT_SCHEMA.circuits[0]!, supply: 'tri' as const, neutralRequired: false, connected: { phase: true, neutral: false, pe: true } };
+  const v = { ...DEFAULT_SCHEMA, system: 'tri' as const, circuits: [c] };
+  it('raccorde L1 L2 L3 et PE sans créer de neutre pour un départ 3P', () => {
+    const t = schemaTopology(v); expect(t.issues).toEqual([]);
+    for (const phase of ['L1','L2','L3'] as const) {
+      expect(t.wires).toContainEqual({ from: `bus:ID0:${phase}`, to: `Q1:in:${phase}`, conductor: phase });
+      expect(t.wires).toContainEqual({ from: `Q1:out:${phase}`, to: `charge:Q1:${phase}`, conductor: phase });
+    }
+    expect(t.wires.some(w => w.to === 'Q1:in:N' || w.to === 'charge:Q1:N')).toBe(false);
+    expect(t.wires).toContainEqual({ from: 'bus:PE', to: 'charge:Q1:PE', conductor: 'PE' });
+    expect(schemaCircuitPoles(c)).toBe('3P'); expect(schemaCircuitPhases(c)).toEqual(['L1','L2','L3']);
+  });
+  it('raccorde le neutre choisi au même différentiel sans confondre N et PE', () => {
+    const withN = { ...c, neutralRequired: true, connected: { ...c.connected, neutral: true }, differentialId: 'ID1' };
+    const d = { ...v, differentials: [{ id: 'ID0', rating: '63', sensitivity: '30', type: 'A', reference: '' }, { id: 'ID1', rating: '63', sensitivity: '30', type: 'A', reference: '' }], circuits: [withN] };
+    const t = schemaTopology(d);
+    expect(t.wires).toContainEqual({ from: 'bus:ID1:N', to: 'Q1:in:N', conductor: 'N' });
+    expect(t.wires.filter(w => w.to.startsWith('Q1:in:')).every(w => w.from.startsWith('bus:ID1:'))).toBe(true);
+    expect(t.wires.filter(w => w.conductor === 'PE').every(w => !w.from.startsWith('ID') && !w.to.startsWith('Q'))).toBe(true);
+    expect(schemaCircuitPoles(withN)).toBe('3P+N');
+    expect(schemaReport(d).table?.rows[0]?.[2]).toBe('L1 + L2 + L3 + N');
+  });
+  it('retire les trois liaisons de phase ensemble et signale chaque phase', () => {
+    const t = schemaTopology({ ...v, circuits: [{ ...c, connected: { ...c.connected, phase: false } }] });
+    expect(t.wires.filter(w => w.to.startsWith('Q1:in:'))).toHaveLength(0);
+    expect(t.issues).toHaveLength(3); expect(t.issues.join(' ')).toContain('phase L3');
+  });
+  it('refuse un départ tri sur arrivée mono et un neutre connecté déclaré absent', () => {
+    expect(() => schemaTopology({ ...v, system: 'mono' })).toThrow('départ triphasé incompatible');
+    expect(() => schemaTopology({ ...v, circuits: [{ ...c, connected: { ...c.connected, neutral: true } }] })).toThrow('neutre raccordé');
+    expect(() => schemaTopology({ ...v, circuits: [{ ...c, supply: 'mono' }] })).toThrow('phase-neutre');
+  });
+  it('préserve un ancien départ mono sur réseau tri sans ajouter L2 ni L3', () => {
+    const old = { ...DEFAULT_SCHEMA, system: 'tri' as const, circuits: [{ ...DEFAULT_SCHEMA.circuits[0]!, phase: 'L3' as const }] }; const before = structuredClone(old);
+    expect(schemaCircuitPoles(old.circuits[0]!)).toBe('1P+N');
+    expect(schemaTopology(old).wires.filter(w => w.to.startsWith('Q1:in:')).map(w => w.conductor)).toEqual(['L3','N']);
+    expect(old).toEqual(before);
   });
 });
 
@@ -431,6 +472,24 @@ describe('schéma prévisionnel du générateur', () => {
     expect(p.values?.general).toBe('40');
     expect(p.values?.circuits[0]).toMatchObject({ id: 'Q1', rating: '10', section: '1.5', phase: 'L1', differentialId: 'ID0', connected: { phase: true, neutral: true, pe: true } });
     expect(p.values?.differentials?.[1]).toMatchObject({ id: 'ID1', rating: '25', type: 'AC', reference: 'Autre notice' });
+  });
+  const tri = { ...base, system: 'tri' as const, voltage: 400, equipment: [{ ...base.equipment[0]!, supply: 'tri' as const, distribution: { differentialId: 'ID0', phase: null, neutral: false } }] };
+  it('prépare le récepteur triphasé sans le convertir ni exiger une phase unique', () => {
+    const p = generatorSchemaProposal(tri); expect(p.issues).toEqual([]);
+    expect(p.values?.circuits[0]).toMatchObject({ supply: 'tri', neutralRequired: false, connected: { phase: true, neutral: false, pe: true } });
+    expect(schemaTopology(p.values!).wires.filter(w => w.to.startsWith('Q1:in:')).map(w => w.conductor)).toEqual(['L1','L2','L3']);
+  });
+  it('exige une décision explicite du neutre tri et accepte le neutre déclaré', () => {
+    expect(generatorSchemaProposal({ ...tri, equipment: [{ ...tri.equipment[0]!, distribution: { differentialId: 'ID0', phase: null } }] }).values).toBeNull();
+    const p = generatorSchemaProposal({ ...tri, equipment: [{ ...tri.equipment[0]!, distribution: { ...tri.equipment[0]!.distribution, neutral: true } }] });
+    expect(p.values?.circuits[0]?.neutralRequired).toBe(true);
+    expect(schemaTopology(p.values!).wires).toContainEqual({ from: 'bus:ID0:N', to: 'Q1:in:N', conductor: 'N' });
+  });
+  it('transmet les pôles au devis et exige des largeurs documentées pour le coffret', () => {
+    const v = { ...tri, coffret: { enclosure: 'Apparent plastique' as const, rows: 2, perRow: 12, reserve: 20, reference: 'Notice déclarée', devices: [{ key: 'general', modules: 4, reference: 'Q0' }, { key: 'diff:ID0', modules: 4, reference: 'ID0' }, { key: 'diff:ID1', modules: 4, reference: 'ID1' }, { key: 'equipment:e0', modules: 3, reference: 'Q1' }] } };
+    expect(generatorCoffretProposal(v).values?.devices.find(d => d.id === 'Q1')?.characteristics).toContain('3P');
+    expect(generatorQuoteProposal(v).values?.lines.find(l => l.id.startsWith('protection:'))?.designation).toContain('3P');
+    expect(generatorCoffretProposal({ ...v, coffret: { ...v.coffret, devices: v.coffret.devices.filter(d => !d.key.startsWith('equipment:')) } }).values).toBeNull();
   });
   it('garde les neutres aval séparés et le PE hors des appareils de coupure', () => {
     const p = generatorSchemaProposal(base); if (!p.values) throw new Error('Schéma attendu');

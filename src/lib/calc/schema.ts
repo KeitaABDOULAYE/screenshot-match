@@ -7,6 +7,8 @@ export interface SchemaCircuit {
   reference: string; equipment: string; peRequired: boolean;
   connected: { phase: boolean; neutral: boolean; pe: boolean };
   differentialId?: string;
+  supply?: 'mono' | 'tri';
+  neutralRequired?: boolean;
 }
 export interface SchemaDifferential { id: string; rating: string; sensitivity: string; type: string; reference: string }
 export interface SchemaValues {
@@ -24,6 +26,10 @@ export const DEFAULT_SCHEMA: SchemaValues = {
   })),
 };
 export interface SchemaWire { from: string; to: string; conductor: Conductor }
+/** Missing fields retain the original 1P+N representation for saved drawings. */
+export function schemaCircuitPhases(c: SchemaCircuit): Conductor[] { return c.supply === 'tri' ? ['L1', 'L2', 'L3'] : [c.phase]; }
+export function schemaCircuitNeutral(c: SchemaCircuit) { return c.neutralRequired !== false; }
+export function schemaCircuitPoles(c: SchemaCircuit) { return `${c.supply === 'tri' ? '3P' : '1P'}${schemaCircuitNeutral(c) ? '+N' : ''}`; }
 /** Old saved drawings have one implicit ID0; do not modify their inputs on read. */
 export function schemaDifferentials(v: SchemaValues): SchemaDifferential[] {
   return v.differentials ?? [{ id: 'ID0', rating: v.rcdRating, sensitivity: v.rcd, type: v.rcdType, reference: '' }];
@@ -65,10 +71,16 @@ export function schemaTopology(v: SchemaValues) {
     if (!c.name.trim()) issues.push(`${c.id} : nom du circuit manquant.`);
     if (!Number.isFinite(Number(c.rating)) || Number(c.rating) <= 0 || !Number.isFinite(Number(c.section)) || Number(c.section) <= 0) throw new CalcError(`${c.id} : calibre ou section invalide.`);
     if (!phases.includes(c.phase)) throw new CalcError(`${c.id} : phase indisponible sur cette alimentation.`);
-    for (const [enabled, conductor] of [[c.connected.phase, c.phase], [c.connected.neutral, 'N']] as [boolean, Conductor][]) {
+    if (c.supply !== undefined && !['mono', 'tri'].includes(c.supply)) throw new CalcError(`${c.id} : alimentation du départ invalide.`);
+    if (c.supply === 'tri' && v.system !== 'tri') throw new CalcError(`${c.id} : départ triphasé incompatible avec une arrivée monophasée.`);
+    if (c.supply !== 'tri' && !schemaCircuitNeutral(c)) throw new CalcError(`${c.id} : départ monophasé représenté en phase-neutre uniquement.`);
+    if (!schemaCircuitNeutral(c) && c.connected.neutral) throw new CalcError(`${c.id} : neutre raccordé alors que ce départ est déclaré sans neutre.`);
+    const links: [boolean, Conductor][] = schemaCircuitPhases(c).map(p => [c.connected.phase, p]);
+    if (schemaCircuitNeutral(c)) links.push([c.connected.neutral, 'N']);
+    for (const [enabled, conductor] of links) {
       if (enabled) wires.push({ from: `bus:${groupId}:${conductor}`, to: `${c.id}:in:${conductor}`, conductor },
         { from: `${c.id}:out:${conductor}`, to: `charge:${c.id}:${conductor}`, conductor });
-      else issues.push(`${c.id} : ${conductor === 'N' ? 'neutre' : 'phase'} non raccordé${conductor === 'N' ? '' : 'e'}.`);
+      else issues.push(`${c.id} : ${conductor === 'N' ? 'neutre' : `phase ${conductor}`} non raccordé${conductor === 'N' ? '' : 'e'}.`);
     }
     if (c.connected.pe) wires.push({ from: 'bus:PE', to: `charge:${c.id}:PE`, conductor: 'PE' });
     else if (c.peRequired) issues.push(`${c.id} : conducteur de protection requis mais non raccordé.`);
@@ -82,8 +94,8 @@ export function schemaReport(v: SchemaValues): ReportBody {
     checks: [{ label: 'Raccordements déclarés', status: t.issues.length ? 'warn' : 'info', detail: t.issues.join(' ') || 'Les conducteurs déclarés sont raccordés dans la représentation.' },
       { label: 'Étude électrique', status: 'warn', detail: 'Calibres, sections, différentiel et régime de neutre à vérifier. Ce dessin ne valide ni la coordination ni la conformité.' }],
     steps: [{ title: 'Topologie des conducteurs', formula: 'Phase et N : arrivée → Q0 → différentiel affecté → départ → récepteur ; PE : borne de terre → récepteur', detail: 'Les bus de phase et de neutre en aval de chaque différentiel sont distincts. Aucune jonction N–PE n’est créée. Un croisement sans point de jonction ne représente pas une connexion. Décocher un raccordement retire la liaison correspondante.' }],
-    table: { head: ['Repère / différentiel', 'Circuit / équipement', 'Phase', 'Calibre', 'Section', 'Référence'], rows: v.circuits.map(c => [`${c.id} / ${c.differentialId ?? 'ID0'}`, `${c.name}${c.equipment ? ` / ${c.equipment}` : ''}`, c.phase, `${c.rating} A`, `${c.section} mm²`, c.reference || 'À renseigner']) },
-    hypotheses: ['Architecture représentée avec neutre et PE séparés ; PEN et régimes nécessitant un autre raccordement non modélisés.', 'Q0 et les différentiels coupent les conducteurs actifs ; départs représentés en 1P+N.', ...t.groups.map(g => `Différentiel ${g.id} : ${g.rating} A, ${g.sensitivity} mA, type ${g.type} ; notice : ${g.reference || 'à renseigner'}. Choix de l’utilisateur, sans recommandation automatique.`)],
+    table: { head: ['Repère / différentiel', 'Circuit / équipement', 'Conducteurs actifs', 'Calibre', 'Section', 'Référence'], rows: v.circuits.map(c => [`${c.id} / ${c.differentialId ?? 'ID0'}`, `${c.name}${c.equipment ? ` / ${c.equipment}` : ''}`, [...schemaCircuitPhases(c), ...(schemaCircuitNeutral(c) ? ['N'] : [])].join(' + '), `${c.rating} A`, `${c.section} mm²`, c.reference || 'À renseigner']) },
+    hypotheses: ['Architecture représentée avec neutre et PE séparés ; PEN et régimes nécessitant un autre raccordement non modélisés.', 'Q0 et les différentiels coupent les conducteurs actifs ; départs en 1P+N, 3P ou 3P+N suivant déclaration. En triphasé, les trois phases sont raccordées ou retirées ensemble. Neutre non dimensionné, charges déséquilibrées et harmoniques à étudier.', ...t.groups.map(g => `Différentiel ${g.id} : ${g.rating} A, ${g.sensitivity} mA, type ${g.type} ; notice : ${g.reference || 'à renseigner'}. Choix de l’utilisateur, sans recommandation automatique.`)],
     limits: ['Schéma pédagogique de distribution : pas un plan d’exécution ni une certification.', 'Les symboles sont simplifiés ; aucune conformité à un catalogue de symboles normalisés n’est revendiquée.', 'Commande industrielle, implantation et édition libre de composants à traiter dans des lots ultérieurs.'],
     references: [v.reference || 'Notices et référentiel du projet à renseigner par l’utilisateur.'],
   };
