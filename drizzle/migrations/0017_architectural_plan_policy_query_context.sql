@@ -1,0 +1,4 @@
+ALTER POLICY plans_read_owner ON public.architectural_plans USING ((select auth.uid())=user_id);
+ALTER POLICY plans_insert_pro_owner ON public.architectural_plans WITH CHECK ((select auth.uid())=user_id AND (select public.is_pro((select auth.uid()))) AND project_id IN (SELECT p.id FROM public.projects p WHERE p.user_id=(select auth.uid())));
+ALTER POLICY plans_update_pro_owner ON public.architectural_plans USING ((select auth.uid())=user_id) WITH CHECK ((select auth.uid())=user_id AND (select public.is_pro((select auth.uid()))) AND project_id IN (SELECT p.id FROM public.projects p WHERE p.user_id=(select auth.uid())));
+ALTER POLICY plans_delete_owner ON public.architectural_plans USING ((select auth.uid())=user_id);

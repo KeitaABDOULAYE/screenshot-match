@@ -44,3 +44,4 @@ use the editor.
 - Material references live in public.material_library with read-only published access and paginated database search; distinguish general families from exact manufacturer references. Why: growing content stays outside bundles and generic characteristics never silently become product specifications.
 
 - Optional Report.drawings stores self-contained SVG snapshots captured from the current editor on save/update; PDF validates and tiles these snapshots, and legacy reports without snapshots stay readable. Why: saved reports reproduce the view without changing historical inputs or fetching external media.
+- Architectural geometry lives in src/lib/architecture as a validated versioned document in metres; 2D and future 3D derive from this single document, with project-owned Cloud plans and optimistic revisions. Why: avoid divergent representations and silent concurrent overwrites without changing legacy reports.

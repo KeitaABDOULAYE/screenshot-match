@@ -6,10 +6,18 @@
 - [x] Établir l’état de référence de l’audit initial : 393 tests réussis, parcours ciblés et cours sur téléphone ; empreintes projets/calculs/tentatives identiques avant/après, catalogues relevés au départ seulement.
 - [x] Corriger le bilan : erreurs de qualification, sauvegarde d’implantation existante, défauts sourcés, matrice des fonctions manquantes, limites de tests et préservation des lectures existantes après expiration PRO.
 - [x] Accès choisis : dessin 2D et 3D gratuits, sauvegarde/reprise des plans PRO, agenda gratuit avec compte ; anciens droits inchangés.
-- [ ] Validation du bilan préalable par le propriétaire avant les modifications applicatives.
+- [x] Bilan corrigé validé par le propriétaire le 2 janvier 2027 ; démarrage progressif autorisé.
 - [ ] Vérifications réelles d’écriture/reprise/export PRO : attendent un compte autorisé avec accès PRO actif.
 - [ ] Vérification exhaustive de sécurité et d’authentification hébergée : attend les résultats de scan profond et des parcours dédiés autorisés.
 - La séquence de réalisation et les dix modules sont décrits dans le bilan ; aucun nouveau module livré pendant l’audit.
+
+## Deuxième évolution — premier lot architectural
+- [x] Modèle géométrique versionné, unités réelles, murs/pièces/ouvertures ; dix tests de précision/historique.
+- [x] Éditeur 2D gratuit vérifié : murs/pièces/portes/fenêtres, déplacement, propriétés, grille/cotations, annuler/rétablir et alerte de sortie ; dessin tactile et pincement réels.
+- [x] Table et services de plans liés aux projets existants ; retour de ligne/version et contrôle de concurrence prévus ; lecture réelle de la liste et refus anonyme/PRO expiré vérifiés.
+- [ ] Sauvegarde réussie, reprise, mise à jour/conflit et suppression réelles des nouveaux plans : attendent un compte autorisé PRO actif pour créer le plan de test.
+- [x] Contrôles ordinateur 1280 × 1800 et téléphone 390 × 844, 404 tests / 27 fichiers réussis, compilation OK et bilan du premier lot.
+- Lots ultérieurs du bilan : équipements et circuits explicites, 3D synchronisée, échanges avec les documents, agenda et PDF final ; non inclus dans ce premier lot.
 
 ## Lots de clôture réalisés et vérifiés
 - [x] Comparaison de deux à quatre fiches : sélection conservée entre recherches, retrait/vidage et invalidation vérifiés. Refus serveur réel malgré interface PRO isolée ; contenu comparé et téléphone avec réponses isolées, pas de droit réel actif.

@@ -113,6 +113,20 @@
       "when": 1798860632247,
       "tag": "0015_material_accessories_and_secure_pro_details",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1798864949552,
+      "tag": "0016_architectural_plans_versioned",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1798865036371,
+      "tag": "0017_architectural_plan_policy_query_context",
+      "breakpoints": true
     }
   ]
 }

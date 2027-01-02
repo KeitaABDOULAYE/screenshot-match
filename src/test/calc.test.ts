@@ -1232,3 +1232,10 @@ describe('Référentiel choisi pour le générateur', () => {
     expect(generatorReport(legacy).hypotheses[0]).toContain('non renseigné');
   });
 });
+
+describe('Précision architecturale', () => {
+  it('conserve une longueur de cinq mètres pour un mur de trois par quatre mètres', async () => {
+    const { wallLength } = await import('@/lib/architecture/plan');
+    expect(wallLength({ id: 'M1', name: '', a: { x: 0, y: 0 }, b: { x: 3, y: 4 }, thickness: 0.2, height: 2.8 })).toBe(5);
+  });
+});

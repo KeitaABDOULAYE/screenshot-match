@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      architectural_plans: {
+        Row: {
+          created_at: string
+          document: NonNullable<Json>
+          id: string
+          name: string
+          project_id: string
+          revision: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          document: NonNullable<Json>
+          id?: string
+          name: string
+          project_id: string
+          revision?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          document?: NonNullable<Json>
+          id?: string
+          name?: string
+          project_id?: string
+          revision?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "architectural_plans_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       calculations: {
         Row: {
           created_at: string

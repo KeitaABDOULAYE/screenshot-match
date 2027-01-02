@@ -18,6 +18,7 @@ import { Route as BibliothequeRouteImport } from './routes/bibliotheque'
 import { Route as CalculatricesRouteImport } from './routes/calculatrices'
 import { Route as CoffretsRouteImport } from './routes/coffrets'
 import { Route as GenerateurRouteImport } from './routes/generateur'
+import { Route as PlansRouteImport } from './routes/plans'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SchemasRouteImport } from './routes/schemas'
 import { Route as SchemasEtoileTriangleRouteImport } from './routes/schemas-etoile-triangle'
@@ -88,6 +89,11 @@ const CoffretsRoute = CoffretsRouteImport.update({
 const GenerateurRoute = GenerateurRouteImport.update({
   id: '/generateur',
   path: '/generateur',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlansRoute = PlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -242,6 +248,7 @@ export interface FileRoutesByFullPath {
   '/calculatrices': typeof CalculatricesRoute
   '/coffrets': typeof CoffretsRoute
   '/generateur': typeof GenerateurRoute
+  '/plans': typeof PlansRoute
   '/reset-password': typeof ResetPasswordRoute
   '/schemas': typeof SchemasRoute
   '/schemas-etoile-triangle': typeof SchemasEtoileTriangleRoute
@@ -279,6 +286,7 @@ export interface FileRoutesByTo {
   '/calculatrices': typeof CalculatricesRoute
   '/coffrets': typeof CoffretsRoute
   '/generateur': typeof GenerateurRoute
+  '/plans': typeof PlansRoute
   '/reset-password': typeof ResetPasswordRoute
   '/schemas': typeof SchemasRoute
   '/schemas-etoile-triangle': typeof SchemasEtoileTriangleRoute
@@ -318,6 +326,7 @@ export interface FileRoutesById {
   '/calculatrices': typeof CalculatricesRoute
   '/coffrets': typeof CoffretsRoute
   '/generateur': typeof GenerateurRoute
+  '/plans': typeof PlansRoute
   '/reset-password': typeof ResetPasswordRoute
   '/schemas': typeof SchemasRoute
   '/schemas-etoile-triangle': typeof SchemasEtoileTriangleRoute
@@ -357,6 +366,7 @@ export interface FileRouteTypes {
     | '/calculatrices'
     | '/coffrets'
     | '/generateur'
+    | '/plans'
     | '/reset-password'
     | '/schemas'
     | '/schemas-etoile-triangle'
@@ -394,6 +404,7 @@ export interface FileRouteTypes {
     | '/calculatrices'
     | '/coffrets'
     | '/generateur'
+    | '/plans'
     | '/reset-password'
     | '/schemas'
     | '/schemas-etoile-triangle'
@@ -432,6 +443,7 @@ export interface FileRouteTypes {
     | '/calculatrices'
     | '/coffrets'
     | '/generateur'
+    | '/plans'
     | '/reset-password'
     | '/schemas'
     | '/schemas-etoile-triangle'
@@ -471,6 +483,7 @@ export interface RootRouteChildren {
   CalculatricesRoute: typeof CalculatricesRoute
   CoffretsRoute: typeof CoffretsRoute
   GenerateurRoute: typeof GenerateurRoute
+  PlansRoute: typeof PlansRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SchemasRoute: typeof SchemasRoute
   SchemasEtoileTriangleRoute: typeof SchemasEtoileTriangleRoute
@@ -558,6 +571,13 @@ declare module '@tanstack/react-router' {
       path: '/generateur'
       fullPath: '/generateur'
       preLoaderRoute: typeof GenerateurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plans': {
+      id: '/plans'
+      path: '/plans'
+      fullPath: '/plans'
+      preLoaderRoute: typeof PlansRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -781,6 +801,7 @@ const rootRouteChildren: RootRouteChildren = {
   CalculatricesRoute: CalculatricesRoute,
   CoffretsRoute: CoffretsRoute,
   GenerateurRoute: GenerateurRoute,
+  PlansRoute: PlansRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SchemasRoute: SchemasRoute,
   SchemasEtoileTriangleRoute: SchemasEtoileTriangleRoute,
