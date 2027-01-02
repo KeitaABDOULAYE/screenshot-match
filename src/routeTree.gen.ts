@@ -19,6 +19,7 @@ import { Route as CoffretsRouteImport } from './routes/coffrets'
 import { Route as GenerateurRouteImport } from './routes/generateur'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SchemasRouteImport } from './routes/schemas'
+import { Route as SchemasEtoileTriangleRouteImport } from './routes/schemas-etoile-triangle'
 import { Route as SchemasIndustrielsRouteImport } from './routes/schemas-industriels'
 import { Route as SchemasInversionRouteImport } from './routes/schemas-inversion'
 import { Route as AuthenticatedCompteRouteImport } from './routes/_authenticated/compte'
@@ -89,6 +90,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const SchemasRoute = SchemasRouteImport.update({
   id: '/schemas',
   path: '/schemas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchemasEtoileTriangleRoute = SchemasEtoileTriangleRouteImport.update({
+  id: '/schemas-etoile-triangle',
+  path: '/schemas-etoile-triangle',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SchemasIndustrielsRoute = SchemasIndustrielsRouteImport.update({
@@ -219,6 +225,7 @@ export interface FileRoutesByFullPath {
   '/generateur': typeof GenerateurRoute
   '/reset-password': typeof ResetPasswordRoute
   '/schemas': typeof SchemasRoute
+  '/schemas-etoile-triangle': typeof SchemasEtoileTriangleRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
   '/schemas-inversion': typeof SchemasInversionRoute
   '/compte': typeof AuthenticatedCompteRoute
@@ -252,6 +259,7 @@ export interface FileRoutesByTo {
   '/generateur': typeof GenerateurRoute
   '/reset-password': typeof ResetPasswordRoute
   '/schemas': typeof SchemasRoute
+  '/schemas-etoile-triangle': typeof SchemasEtoileTriangleRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
   '/schemas-inversion': typeof SchemasInversionRoute
   '/compte': typeof AuthenticatedCompteRoute
@@ -287,6 +295,7 @@ export interface FileRoutesById {
   '/generateur': typeof GenerateurRoute
   '/reset-password': typeof ResetPasswordRoute
   '/schemas': typeof SchemasRoute
+  '/schemas-etoile-triangle': typeof SchemasEtoileTriangleRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
   '/schemas-inversion': typeof SchemasInversionRoute
   '/_authenticated/compte': typeof AuthenticatedCompteRoute
@@ -322,6 +331,7 @@ export interface FileRouteTypes {
     | '/generateur'
     | '/reset-password'
     | '/schemas'
+    | '/schemas-etoile-triangle'
     | '/schemas-industriels'
     | '/schemas-inversion'
     | '/compte'
@@ -355,6 +365,7 @@ export interface FileRouteTypes {
     | '/generateur'
     | '/reset-password'
     | '/schemas'
+    | '/schemas-etoile-triangle'
     | '/schemas-industriels'
     | '/schemas-inversion'
     | '/compte'
@@ -389,6 +400,7 @@ export interface FileRouteTypes {
     | '/generateur'
     | '/reset-password'
     | '/schemas'
+    | '/schemas-etoile-triangle'
     | '/schemas-industriels'
     | '/schemas-inversion'
     | '/_authenticated/compte'
@@ -424,6 +436,7 @@ export interface RootRouteChildren {
   GenerateurRoute: typeof GenerateurRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SchemasRoute: typeof SchemasRoute
+  SchemasEtoileTriangleRoute: typeof SchemasEtoileTriangleRoute
   SchemasIndustrielsRoute: typeof SchemasIndustrielsRoute
   SchemasInversionRoute: typeof SchemasInversionRoute
   DimensionnementBilanPuissanceRoute: typeof DimensionnementBilanPuissanceRoute
@@ -513,6 +526,13 @@ declare module '@tanstack/react-router' {
       path: '/schemas'
       fullPath: '/schemas'
       preLoaderRoute: typeof SchemasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schemas-etoile-triangle': {
+      id: '/schemas-etoile-triangle'
+      path: '/schemas-etoile-triangle'
+      fullPath: '/schemas-etoile-triangle'
+      preLoaderRoute: typeof SchemasEtoileTriangleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/schemas-industriels': {
@@ -702,6 +722,7 @@ const rootRouteChildren: RootRouteChildren = {
   GenerateurRoute: GenerateurRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SchemasRoute: SchemasRoute,
+  SchemasEtoileTriangleRoute: SchemasEtoileTriangleRoute,
   SchemasIndustrielsRoute: SchemasIndustrielsRoute,
   SchemasInversionRoute: SchemasInversionRoute,
   DimensionnementBilanPuissanceRoute: DimensionnementBilanPuissanceRoute,

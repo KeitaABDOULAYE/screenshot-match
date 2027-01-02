@@ -25,6 +25,7 @@ import { setPendingQuoteDraft, takePendingQuoteDraft } from '@/lib/pending-calc'
 import { EMPTY_QUOTE, quoteTotals } from "@/lib/calc/devis";
 import { DEFAULT_INDUSTRIAL, INDUSTRIAL_CONNECTIONS, industrialTopology, industrialReport, industrialWiringSchedule } from "@/lib/calc/industrial";
 import { DEFAULT_REVERSING, REVERSING_CONNECTIONS, reversingTopology, reversingReport, reversingWiringSchedule } from '@/lib/calc/reversing';
+import { DEFAULT_STAR_DELTA, STAR_DELTA_CONNECTIONS, starDeltaTopology, starDeltaReport, starDeltaWiringSchedule } from '@/lib/calc/star-delta';
 import { calcMeta } from "@/lib/calc";
 import { stepEvidence } from "@/lib/project-workflow";
 import { voltageDrop } from "@/lib/calc/voltage-drop";
@@ -922,5 +923,105 @@ describe('inversion de sens industrielle', () => {
     expect(calcMeta('schema-inversion')?.path).toBe('/schemas-inversion');
     expect(calcMeta('schema-industriel')?.path).toBe('/schemas-industriels');
     expect(stepEvidence(5, [{ id: 'reverse1', kind: 'schema-inversion', updated_at: '2027-01-02' }])).toBe('reverse1:2027-01-02');
+  });
+});
+
+describe('démarrage étoile-triangle', () => {
+  it('représente six bornes moteur et enroulements internes sans les compter comme fils', () => {
+    const t = starDeltaTopology(DEFAULT_STAR_DELTA);
+    expect(t.wires.filter(w => w.connection === 'motor')).toHaveLength(6);
+    expect(t.symbols.filter(s => s.type === 'winding').map(s => s.id)).toEqual(['M1:U1-U2', 'M1:V1-V2', 'M1:W1-W2']);
+    for (const start of ['U1', 'V1', 'W1']) expect(t.wires.some(w => w.from === `M1:${start}` && w.to.startsWith('M1:'))).toBe(false);
+    expect(t.terminals.filter(p => /^M1:[UVW][12]$/.test(p))).toHaveLength(6);
+    expect(t.wires).toHaveLength(50);
+  });
+  it('réunit U2/V2/W2 via KM2, sans raccorder point étoile, N et PE', () => {
+    const wires = starDeltaTopology(DEFAULT_STAR_DELTA).wires;
+    expect(wires.filter(w => w.connection === 'star' && w.to === 'etoile:commun').map(w => w.from)).toEqual(['KM2:out:U2', 'KM2:out:V2', 'KM2:out:W2']);
+    expect(wires.filter(w => w.conductor === 'PE').map(w => [w.from, w.to])).toEqual([['terre:PE', 'M1:PE']]);
+    expect(wires.some(w => w.to.endsWith(':N') || w.from.endsWith(':N'))).toBe(false);
+    expect(wires.filter(w => w.conductor === 'R').map(w => w.from)).toEqual(['KM1:A2', 'KT1:A2', 'KM2:A2', 'KM3:A2']);
+  });
+  it('forme le triangle U1–W2, V1–U2 et W1–V2 via trois pôles distincts', () => {
+    const wires = starDeltaTopology(DEFAULT_STAR_DELTA).wires;
+    for (const [phase, start, end] of [['L1', 'U1', 'W2'], ['L2', 'V1', 'U2'], ['L3', 'W1', 'V2']]) {
+      expect(wires.find(w => w.to === `KM3:in:${phase}`)?.from).toBe(`noeud:${start}`);
+      expect(wires.find(w => w.from === `KM3:out:${phase}`)?.to).toBe(`noeud:${end}`);
+    }
+    expect(wires.filter(w => w.connection === 'delta')).toHaveLength(6);
+  });
+  it('commande KT1 avec KM1 et croise les auxiliaires NF opposés', () => {
+    const wires = starDeltaTopology(DEFAULT_STAR_DELTA).wires;
+    expect(wires.find(w => w.to === 'KM1:A1')?.from).toBe('commande:aval');
+    expect(wires.find(w => w.to === 'KT1:A1')?.from).toBe('commande:aval');
+    expect(wires.find(w => w.from === 'KT1:KM2:out')?.to).toBe('KM3:NF:in');
+    expect(wires.find(w => w.from === 'KM3:NF:out')?.to).toBe('KM2:A1');
+    expect(wires.find(w => w.from === 'KT1:KM3:out')?.to).toBe('KM2:NF:in');
+    expect(wires.find(w => w.from === 'KM2:NF:out')?.to).toBe('KM3:A1');
+    expect(wires.some(w => w.conductor === 'C' && (w.from.includes(':out:L') || w.to.includes(':in:L')))).toBe(false);
+  });
+  it('ne suppose ni compatibilité moteur ni délais et signale les données incompatibles', () => {
+    const original = starDeltaReport(DEFAULT_STAR_DELTA);
+    expect(original.checks.find(c => c.label === 'Compatibilité moteur déclarée')?.detail).toContain('Aucune compatibilité supposée');
+    expect(original.summary.find(s => s.label === 'Durée étoile déclarée')?.value).toBe('À renseigner');
+    expect(original.summary.find(s => s.label === 'Temps mort déclaré')?.value).toBe('À renseigner');
+    expect(starDeltaReport({ ...DEFAULT_STAR_DELTA, sixTerminals: 'no' }).checks.find(c => c.label === 'Compatibilité moteur déclarée')?.status).toBe('fail');
+    expect(starDeltaReport({ ...DEFAULT_STAR_DELTA, sixTerminals: 'yes', deltaVoltage: 230 }).checks.find(c => c.label === 'Compatibilité moteur déclarée')?.status).toBe('fail');
+    const declared = starDeltaReport({ ...DEFAULT_STAR_DELTA, sixTerminals: 'yes', deltaVoltage: 400, motorReference: 'Plaque utilisateur' });
+    expect(declared.checks.find(c => c.label === 'Compatibilité moteur déclarée')?.status).toBe('warn');
+    expect(declared.checks.find(c => c.label === 'Compatibilité moteur déclarée')?.detail).toContain('Aucune compatibilité fabricant validée');
+  });
+  it('requiert temps mort positif et notice, sans proposer de réglage ni simulation', () => {
+    for (const [key, message] of [['starTime', 'Durée étoile'], ['deadTime', 'Temps mort'], ['deltaVoltage', 'Tension triangle']] as const) {
+      expect(() => starDeltaReport({ ...DEFAULT_STAR_DELTA, [key]: 0 })).toThrow(message);
+      expect(() => starDeltaReport({ ...DEFAULT_STAR_DELTA, [key]: NaN })).toThrow(message);
+      expect(() => starDeltaReport({ ...DEFAULT_STAR_DELTA, [key]: -1 })).toThrow(message);
+    }
+    const v = { ...DEFAULT_STAR_DELTA, starTime: 8, deadTime: 0.15 };
+    expect(starDeltaReport(v).checks.find(c => c.label === 'Temporisation et transition ouverte')?.detail).toContain('à renseigner');
+    const report = starDeltaReport({ ...v, timerReference: 'Notice KT1 utilisateur' });
+    expect(report.checks.find(c => c.label === 'Temporisation et transition ouverte')?.detail).toContain('Étoile 8,00 s, puis temps mort 0,15 s déclarés');
+    expect(report.checks.find(c => c.label === 'Temporisation et transition ouverte')?.status).toBe('warn');
+    expect(report.limits.join(' ')).toContain('Aucun calcul de courant de démarrage');
+  });
+  it('distingue verrouillages croisés et mécanique non validée', () => {
+    expect(starDeltaReport({ ...DEFAULT_STAR_DELTA, connections: { ...DEFAULT_STAR_DELTA.connections, starLock: false } }).checks.find(c => c.label === 'Verrouillages électriques croisés')?.status).toBe('fail');
+    expect(starDeltaReport({ ...DEFAULT_STAR_DELTA, connections: { ...DEFAULT_STAR_DELTA.connections, deltaLock: false } }).checks.find(c => c.label === 'Verrouillages électriques croisés')?.status).toBe('fail');
+    expect(starDeltaReport({ ...DEFAULT_STAR_DELTA, mechanicalInterlock: true }).checks.find(c => c.label === 'Verrouillage mécanique KM2/KM3')?.detail).toContain('non documenté');
+    const report = starDeltaReport({ ...DEFAULT_STAR_DELTA, mechanicalInterlock: true, interlockReference: 'Notice utilisateur' });
+    expect(report.checks.find(c => c.label === 'Verrouillage mécanique KM2/KM3')?.status).toBe('warn');
+    expect(report.checks.find(c => c.label === 'Verrouillage mécanique KM2/KM3')?.detail).toContain('ce n’est pas une validation');
+  });
+  it('retire chaque groupe sans renuméroter les fils, préserve les anciens modèles et gère zéro fil', () => {
+    const before = structuredClone(DEFAULT_INDUSTRIAL), reverse = structuredClone(DEFAULT_REVERSING);
+    const all = starDeltaTopology(DEFAULT_STAR_DELTA).wires;
+    for (const c of STAR_DELTA_CONNECTIONS) expect(starDeltaTopology({ ...DEFAULT_STAR_DELTA, connections: { ...DEFAULT_STAR_DELTA.connections, [c.key]: false } }).wires).toEqual(all.filter(w => w.connection !== c.key));
+    const connections = { ...DEFAULT_STAR_DELTA.connections };
+    for (const c of STAR_DELTA_CONNECTIONS) connections[c.key] = false;
+    expect(starDeltaWiringSchedule({ ...DEFAULT_STAR_DELTA, connections })).toEqual([]);
+    expect(starDeltaTopology({ ...DEFAULT_STAR_DELTA, connections }).terminals).toContain('M1:W2');
+    expect(starDeltaReport({ ...DEFAULT_STAR_DELTA, connections }).summary.find(s => s.label === 'Liaisons retirées')?.value).toBe('17');
+    expect(DEFAULT_INDUSTRIAL).toEqual(before); expect(DEFAULT_REVERSING).toEqual(reverse);
+  });
+  it('noms de bornes sans effet électrique, jonctions uniquement aux extrémités partagées', () => {
+    const v = { ...DEFAULT_STAR_DELTA, terminalLabels: { 'M1:U2': 'Moteur borne U2', 'noeud:U2': 'Jonction utilisateur' } };
+    expect(starDeltaWiringSchedule(v).find(w => w.from === 'M1:U2')?.documented).toBe(true);
+    expect(starDeltaTopology(v).wires).toEqual(starDeltaTopology(DEFAULT_STAR_DELTA).wires);
+    expect(() => starDeltaReport({ ...v, terminalLabels: { 'M1:U2': 'x'.repeat(61) } })).toThrow('60 caractères');
+    const t = starDeltaTopology(v), positions = new Map<string, string>();
+    for (const w of t.wires) for (const [terminal, point] of [[w.from, w.points.split(' ')[0]!], [w.to, w.points.split(' ').at(-1)!]]) {
+      if (positions.has(terminal!)) expect(point).toBe(positions.get(terminal!));
+      positions.set(terminal!, point!);
+    }
+    expect(t.junctions.some(j => j.id === 'noeud:U2')).toBe(true);
+    expect(t.junctions.some(j => j.id === 'M1:U2')).toBe(false);
+  });
+  it('conserve le courant moteur existant et associe le rapport aux projets sans remplacer les anciens', () => {
+    expect(starDeltaReport(DEFAULT_STAR_DELTA).summary.find(s => s.label === 'Courant théorique à pleine charge')?.value).toBe('14,47 A');
+    expect(() => starDeltaReport({ ...DEFAULT_STAR_DELTA, voltage: 0 })).toThrow('Tension');
+    expect(calcMeta('schema-etoile-triangle')?.path).toBe('/schemas-etoile-triangle');
+    expect(calcMeta('schema-inversion')?.path).toBe('/schemas-inversion');
+    expect(stepEvidence(5, [{ id: 'yd1', kind: 'schema-etoile-triangle', updated_at: '2027-01-02' }])).toBe('yd1:2027-01-02');
+    expect(starDeltaReport(DEFAULT_STAR_DELTA).steps.find(s => s.title === 'Puissance et six bornes')?.detail).toContain('F1 est en ligne');
   });
 });
