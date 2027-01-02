@@ -127,6 +127,13 @@
       "when": 1798865036371,
       "tag": "0017_architectural_plan_policy_query_context",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798865773154,
+      "tag": "0018_personal_agenda_events",
+      "breakpoints": true
     }
   ]
 }

@@ -7,4 +7,8 @@ describe.skipIf(!url || !key)('Confidentialité des plans architecturaux en Clou
     const response = await fetch(`${url}/rest/v1/architectural_plans?select=id&limit=1`, { headers: { apikey: key ?? '' } });
     expect([401, 403]).toContain(response.status);
   });
+  it('ne permet pas à un visiteur anonyme de lire les événements personnels', async () => {
+    const response = await fetch(`${url}/rest/v1/agenda_events?select=id&limit=1`, { headers: { apikey: key ?? '' } });
+    expect([401, 403]).toContain(response.status);
+  });
 });

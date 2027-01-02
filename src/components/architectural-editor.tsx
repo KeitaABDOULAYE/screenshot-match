@@ -3,14 +3,17 @@ import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
 import { Panel } from '@/components/app-shell';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { ArchitecturalElectrical, DeviceSymbol } from '@/components/architectural-electrical';
+import { DEVICE_LIBRARY, circuitStyle, type DeviceKind } from '@/lib/architecture/electrical';
 import { measure, moveElement, nextId, planSchema, removeElement, snapPoint, wallLength, wallPoint, type Plan, type Point } from '@/lib/architecture/plan';
 
-type Tool = 'select' | 'pan' | 'wall' | 'room' | 'door' | 'window';
+type Tool = 'select' | 'pan' | 'wall' | 'room' | 'door' | 'window' | 'device';
 const TOOLS: { key: Tool; name: string }[] = [{ key: 'select', name: 'Sélectionner' }, { key: 'pan', name: 'Déplacer la vue' }, { key: 'wall', name: 'Dessiner un mur' }, { key: 'room', name: 'Dessiner une pièce' }, { key: 'door', name: 'Poser une porte' }, { key: 'window', name: 'Poser une fenêtre' }];
 
 export function ArchitecturalEditor({ plan, onChange, undo, redo, canUndo, canRedo }: { plan: Plan; onChange: (p: Plan) => void; undo: () => void; redo: () => void; canUndo: boolean; canRedo: boolean }) {
   const [tool, setTool] = useState<Tool>('select');
   const [selected, setSelected] = useState('');
+  const [deviceKind, setDeviceKind] = useState<DeviceKind>('light');
   const [anchor, setAnchor] = useState<Point | null>(null);
   const [error, setError] = useState('');
   const [preview, setPreview] = useState<Plan | null>(null);
@@ -65,6 +68,7 @@ export function ArchitecturalEditor({ plan, onChange, undo, redo, canUndo, canRe
   };
   const draw = (e: PointerEvent) => {
     if (e.button !== 0) return;
+    if (tool === 'device') { const p = point(e); if (!p) return; const id = nextId(plan, 'E'); if (attempt({ ...plan, devices: [...plan.devices, { id, kind: deviceKind, name: '', ...p, elevation: 0, rotation: 0, roomId: null, circuitId: null, notes: '' }] })) { setSelected(id); setTool('select'); } return; }
     if (tool !== 'wall' && tool !== 'room') return;
     const p = point(e); if (!p) return;
     if (!anchor) { setAnchor(p); setError(''); return; }
@@ -108,6 +112,7 @@ export function ArchitecturalEditor({ plan, onChange, undo, redo, canUndo, canRe
       <div className="mb-3 flex flex-wrap gap-4 text-sm"><label className="flex items-center gap-2"><input type="checkbox" checked={plan.snap} onChange={e => attempt({ ...plan, snap: e.target.checked })} />Aligner sur la grille</label><label className="flex items-center gap-2"><input type="checkbox" checked={plan.dimensions} onChange={e => attempt({ ...plan, dimensions: e.target.checked })} />Afficher les cotations</label></div>
       <p className="mb-3 text-sm text-muted-foreground">Murs et pièces : cliquez ou touchez deux points. Porte/fenêtre : touchez un mur. Sélection : glissez un mur ou une pièce ; modifiez une ouverture par ses propriétés. Molette et pincement : zoom. « Déplacer la vue » : déplacement de la surface.</p>
       <p className="mb-3 text-xs text-muted-foreground">Les dimensions initiales des nouveaux murs et ouvertures sont des exemples modifiables ; elles ne constituent aucune prescription.</p>
+      {tool === 'device' && <p role="status" className="mb-3 text-sm">Placement : {DEVICE_LIBRARY.find(k => k.kind === deviceKind)?.name}. Touchez le plan ; hauteur, pièce et circuit restent à renseigner.</p>}
       {anchor && <p role="status" className="mb-3 text-sm">Premier point : {measure(plan, anchor.x)} ; {measure(plan, anchor.y)}. Choisissez le second point.<Button size="sm" variant="ghost" onClick={() => setAnchor(null)}>Abandonner le tracé</Button></p>}
       {error && <p role="alert" className="mb-3 rounded-lg border p-3 text-sm text-destructive">{error}</p>}
       <TransformWrapper minScale={0.3} maxScale={8} initialScale={0.8} centerOnInit wheel={{ step: 0.05 }} panning={{ disabled: tool !== 'pan' }} doubleClick={{ disabled: true }}>
@@ -138,12 +143,15 @@ export function ArchitecturalEditor({ plan, onChange, undo, redo, canUndo, canRe
                   <text x={(a.x + b.x) / 2} y={(a.y + b.y) / 2 + 0.4} fontSize={0.25} fill="currentColor" pointerEvents="none">{o.id}{plan.dimensions ? ` · ${measure(plan, o.width)}` : ''}</text>
                 </g>;
               })}
+              {displayed.connections.map(c => { const from = displayed.devices.find(d => d.id === c.from), to = displayed.devices.find(d => d.id === c.to); if (!from || !to) return null; const style = circuitStyle(displayed.circuits.find(v => v.id === c.circuitId)?.category ?? ''); return <g key={c.id} role="button" tabIndex={0} aria-label={`Sélectionner la liaison ${c.id}`} onPointerDown={e => { if (tool === 'select') { e.stopPropagation(); setSelected(c.id); } }} onKeyDown={e => { if (e.key === 'Enter') setSelected(c.id); }}><polyline points={[from, ...c.via, to].map(p => `${p.x},${p.y}`).join(' ')} stroke={style.color} strokeWidth={0.04} strokeDasharray={c.kind === 'commande' ? '0.08 0.06' : style.dash} fill="none" /><polyline points={[from, ...c.via, to].map(p => `${p.x},${p.y}`).join(' ')} stroke="transparent" strokeWidth={0.3} fill="none" /><text x={from.x + 0.35} y={from.y + 0.3} fontSize={0.2} fill={style.color}>{c.id} · {c.circuitId}</text></g>; })}
+              {displayed.devices.map(d => <g key={d.id} role="button" tabIndex={0} aria-label={`Sélectionner l’équipement ${d.id}`} onPointerDown={e => startElement(e, d.id)} onKeyDown={e => { if (e.key === 'Enter') setSelected(d.id); }}><DeviceSymbol device={d} /></g>)}
               {anchor && <circle cx={anchor.x} cy={anchor.y} r={0.1} fill="var(--primary)" pointerEvents="none" />}
             </svg>
           </TransformComponent></div>
         </>}
       </TransformWrapper>
       <p className="mt-3 text-sm" data-testid="architecture-count">{plan.walls.length} mur(s) · {plan.rooms.length} pièce(s) · {plan.openings.length} ouverture(s)</p>
+      <p className="mt-2 text-sm" data-testid="electrical-count">{plan.devices.length} équipement(s) · {plan.circuits.length} circuit(s) · {plan.connections.length} liaison(s) validée(s)</p>
     </Panel>
     <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <Panel><h2 className="mb-3 font-semibold">Éléments du plan</h2>{![...plan.walls, ...plan.rooms, ...plan.openings].length && <p className="text-sm text-muted-foreground">Aucun élément : choisissez un outil et tracez sur la grille.</p>}<div className="flex flex-wrap gap-2">{[...plan.walls, ...plan.rooms, ...plan.openings].map(e => <Button key={e.id} size="sm" variant={selected === e.id ? 'default' : 'outline'} onClick={() => { setSelected(e.id); setTool('select'); }}>{e.id}{'name' in e && e.name ? ` · ${e.name}` : ''}</Button>)}</div></Panel>
@@ -156,6 +164,7 @@ export function ArchitecturalEditor({ plan, onChange, undo, redo, canUndo, canRe
         {(wall || room || opening) && <Button className="mt-4" variant="outline" onClick={() => { if (attempt(removeElement(plan, selected))) setSelected(''); }}>Supprimer {selected}</Button>}
       </Panel>
     </div>
+    <ArchitecturalElectrical plan={plan} selected={selected} onSelect={id => { setSelected(id); setTool('select'); }} onPlace={kind => { setDeviceKind(kind); setTool('device'); setAnchor(null); }} apply={attempt} />
     <p className="text-xs text-muted-foreground">Plan architectural déclaré : aucune validation structurelle, aucun raccordement électrique ni conformité réglementaire déduits du dessin. Pièces rectangulaires, portes représentées par leur battant ; jonctions de murs non calculées. Les anciens schémas et implantations restent indépendants et inchangés.</p>
   </div>;
 }

@@ -1,19 +1,23 @@
-import { useEffect, useState } from 'react';
-import { createFileRoute, Link, useBlocker } from '@tanstack/react-router';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { ClientOnly, createFileRoute, Link, useBlocker } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { PageHeader, Panel } from '@/components/app-shell';
 import { ArchitecturalEditor } from '@/components/architectural-editor';
+import { ArchitecturalReferences } from '@/components/architectural-references';
+import { ReportPdfButton } from '@/components/report-pdf-button';
+import { architecturalReport } from '@/lib/architecture/report';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAuth, useSubscription } from '@/hooks/use-auth';
 import { deletePlan, getPlan, listPlans, planProjects, savePlan } from '@/lib/architecture.functions';
-import { EMPTY_PLAN, recordPlan, redoPlan, undoPlan, type Plan, type PlanHistory } from '@/lib/architecture/plan';
+import { EMPTY_PLAN, planSchema, recordPlan, redoPlan, undoPlan, type Plan, type PlanHistory } from '@/lib/architecture/plan';
 import { seo } from '@/lib/seo';
+const Architectural3D = lazy(() => import('@/components/architectural-3d'));
 
 export const Route = createFileRoute('/plans')({
-  head: () => seo('Plans architecturaux 2D', 'Dessinez vos murs, pièces, portes et fenêtres en unités réelles. Édition gratuite et sauvegarde des plans dans vos projets avec PRO.'),
+  head: () => seo('Plans architecturaux 2D et 3D', 'Dessinez un bâtiment, implantez ses équipements et déclarez ses liaisons. Vue 3D synchronisée gratuite et sauvegarde des plans avec PRO.'),
   component: Page,
 });
 
@@ -25,6 +29,9 @@ function Page() {
   const [loaded, setLoaded] = useState<{ id: string; revision: number; projectId: string } | null>(null);
   const [generation, setGeneration] = useState(0);
   const [ready, setReady] = useState(false);
+  const [show3d, setShow3d] = useState(false);
+  const { isPro } = useSubscription();
+  const pdfOptions = useCallback(() => ({ filename: 'xynergix-plan-architectural.pdf', title: 'Plan architectural déclaré', reports: [architecturalReport(history.present, name)] }), [history.present, name]);
   const dirty = JSON.stringify(history.present) !== saved || name !== savedName;
   useEffect(() => setReady(true), []);
   const blocker = useBlocker({ shouldBlockFn: () => dirty, enableBeforeUnload: dirty, withResolver: true });
@@ -32,19 +39,23 @@ function Page() {
     setHistory({ past: [], present: document, future: [] }); setSaved(JSON.stringify(document)); setName(planName); setSavedName(planName); setLoaded(record); setGeneration(n => n + 1);
   };
   return <div className="space-y-5">
-    <PageHeader eyebrow="Deuxième évolution · premier lot" title="Plans architecturaux 2D" description="Un nouveau plan lié à vos projets, sans remplacer les schémas et implantations existants.">
+    <PageHeader eyebrow="Deuxième évolution · conception" title="Plans architecturaux 2D" description="Architecture, équipements et liaisons explicites ; une même géométrie pour les vues 2D et 3D.">
       <Button variant="outline" asChild><Link to="/schemas">Schémas existants</Link></Button>
       <Button variant="outline" disabled={!ready} onClick={() => { if (!dirty || window.confirm('Abandonner les modifications non sauvegardées et créer un plan vide ?')) replace(EMPTY_PLAN, '', null); }}>Nouveau plan</Button>
+      {isPro ? <ReportPdfButton options={pdfOptions} label="Préparer le plan et son rapport PDF" /> : <Button variant="outline" asChild><Link to="/abonnement">Rapport du plan PDF : PRO</Link></Button>}
     </PageHeader>
     {blocker.status === 'blocked' && <Panel><p className="mb-3">Ce plan contient des modifications non sauvegardées. Quitter cette page les effacera.</p><div className="flex flex-wrap gap-2"><Button onClick={() => blocker.reset?.()}>Rester sur le plan</Button><Button variant="outline" onClick={() => blocker.proceed?.()}>Quitter sans enregistrer</Button></div></Panel>}
-    <Panel><p className="text-sm">Dessin 2D gratuit. Enregistrement PRO dans Lovable Cloud ; vos plans déjà enregistrés restent consultables avec votre compte. Sans enregistrement, recharger la page efface le dessin.</p><p className="mt-2 text-xs text-muted-foreground">Premier lot architectural : équipements, liaisons, vue 3D et agenda seront ajoutés dans les lots suivants. Aucun bouton ne simule ces fonctions.</p></Panel>
+    <Panel><p className="text-sm">Dessin 2D et vue 3D gratuits. Enregistrement PRO dans Lovable Cloud ; vos plans déjà enregistrés restent consultables avec votre compte. Sans enregistrement, recharger la page efface le dessin.</p><p className="mt-2 text-xs text-muted-foreground">Les anciens outils et résultats restent inchangés. Aucun transfert ne modifie automatiquement un schéma ni un calcul enregistré.</p></Panel>
     <p role="status" className="text-sm">{dirty ? 'Modifications non sauvegardées' : loaded ? 'Plan chargé — aucune modification' : 'Plan vide — prêt à dessiner'}</p>
     <ArchitecturalEditor key={generation} plan={history.present} onChange={next => setHistory(h => recordPlan(h, next))} undo={() => setHistory(undoPlan)} redo={() => setHistory(redoPlan)} canUndo={history.past.length > 0} canRedo={history.future.length > 0} />
-    <PlanStorage plan={history.present} name={name} setName={setName} loaded={loaded} dirty={dirty} onLoad={(row) => replace(row.document, row.name, { id: row.id, revision: row.revision, projectId: row.project_id })} onSaved={(row, document, planName, projectId) => { setLoaded({ ...row, projectId }); setSaved(JSON.stringify(document)); setSavedName(planName); }} onDelete={id => { if (loaded?.id === id) replace(EMPTY_PLAN, '', null); }} />
+    <Button variant="outline" onClick={() => setShow3d(v => !v)}>{show3d ? 'Fermer la vue 3D' : 'Ouvrir la vue 3D'}</Button>
+    {show3d && <ClientOnly fallback={<Panel><p>Chargement de la vue 3D…</p></Panel>}><Suspense fallback={<Panel><p>Chargement de la vue 3D…</p></Panel>}><Architectural3D plan={history.present} onChange={next => setHistory(h => recordPlan(h, next))} /></Suspense></ClientOnly>}
+    <PlanStorage plan={history.present} onChange={next => setHistory(h => recordPlan(h, next))} name={name} setName={setName} loaded={loaded} dirty={dirty} onLoad={(row) => replace(row.document, row.name, { id: row.id, revision: row.revision, projectId: row.project_id })} onSaved={(row, document, planName, projectId) => { setLoaded({ ...row, projectId }); setSaved(JSON.stringify(document)); setSavedName(planName); }} onDelete={id => { if (loaded?.id === id) replace(EMPTY_PLAN, '', null); }} />
   </div>;
 }
 
-function PlanStorage({ plan, name, setName, loaded, dirty, onLoad, onSaved, onDelete }: {
+function PlanStorage({ plan, onChange, name, setName, loaded, dirty, onLoad, onSaved, onDelete }: {
+  onChange: (p: Plan) => void;
   plan: Plan; name: string; setName: (s: string) => void; loaded: { id: string; revision: number; projectId: string } | null; dirty: boolean;
   onLoad: (row: Awaited<ReturnType<typeof getPlan>>) => void;
   onSaved: (row: { id: string; revision: number }, document: Plan, name: string, projectId: string) => void;
@@ -64,7 +75,7 @@ function PlanStorage({ plan, name, setName, loaded, dirty, onLoad, onSaved, onDe
   const projects = useQuery({ queryKey: ['architectural-projects', user?.id, projectsCursor], enabled: !!user, queryFn: () => projectsFn({ data: projectsCursor ? { after: projectsCursor } : {} }), retry: false });
   const plans = useQuery({ queryKey: ['architectural-plans', user?.id, activeProject, plansCursor], enabled: !!user && !!activeProject, queryFn: () => listFn({ data: { projectId: activeProject, ...(plansCursor ? { after: plansCursor } : {}) } }), retry: false });
   const load = useMutation({ mutationFn: loadFn, onSuccess: row => { onLoad(row); setProjectId(row.project_id); }, onError: e => toast.error(e.message) });
-  const save = useMutation({ mutationFn: saveFn, onSuccess: async (row, variables) => { onSaved(row, variables.data.document, variables.data.name, variables.data.projectId); await queryClient.invalidateQueries({ queryKey: ['architectural-plans'] }); toast.success('Plan enregistré et version confirmée.'); }, onError: e => toast.error(e.message) });
+  const save = useMutation({ mutationFn: saveFn, onSuccess: async (row, variables) => { onSaved(row, planSchema.parse(variables.data.document), variables.data.name, variables.data.projectId); await queryClient.invalidateQueries({ queryKey: ['architectural-plans'] }); toast.success('Plan enregistré et version confirmée.'); }, onError: e => toast.error(e.message) });
   const remove = useMutation({ mutationFn: deleteFn, onSuccess: async row => { onDelete(row.id); setConfirmDelete(null); await queryClient.invalidateQueries({ queryKey: ['architectural-plans'] }); toast.success('Plan supprimé.'); }, onError: e => toast.error(e.message) });
   const busy = save.isPending || load.isPending || remove.isPending;
   const selectedProject = projects.data?.find(p => p.id === activeProject);
@@ -81,6 +92,7 @@ function PlanStorage({ plan, name, setName, loaded, dirty, onLoad, onSaved, onDe
       <div className="mt-4 flex flex-wrap gap-3">{isPro ? <Button disabled={busy || !activeProject || !name.trim() || !dirty} onClick={() => save.mutate({ data: { projectId: activeProject, name, document: plan, ...(loaded ? { id: loaded.id, revision: loaded.revision } : {}) } })}>{save.isPending ? 'Enregistrement…' : loaded ? 'Mettre à jour le plan' : 'Enregistrer le plan'}</Button> : <Button variant="outline" asChild><Link to="/abonnement">Sauvegarde des plans : PRO</Link></Button>}{loaded && <p className="self-center text-sm">Version enregistrée : {loaded.revision}</p>}</div>
       <p className="mt-3 text-xs text-muted-foreground">Un nouveau plan s’ajoute à un projet existant ; aucune création automatique de projet. Modifier un plan n’écrase pas les anciens rapports. Les conflits de version sont refusés.</p>
       {activeProject && <>
+        <ArchitecturalReferences plan={plan} projectId={activeProject} onChange={onChange} />
         <h3 className="mt-5 mb-3 font-semibold">Plans enregistrés du projet</h3>
         {plans.isPending && <p className="text-sm">Chargement des plans…</p>}
         {plans.isError && <p role="alert" className="text-sm">Les plans n’ont pas pu être chargés.<Button size="sm" variant="ghost" onClick={() => void plans.refetch()}>Réessayer les plans</Button></p>}

@@ -45,3 +45,4 @@ use the editor.
 
 - Optional Report.drawings stores self-contained SVG snapshots captured from the current editor on save/update; PDF validates and tiles these snapshots, and legacy reports without snapshots stay readable. Why: saved reports reproduce the view without changing historical inputs or fetching external media.
 - Architectural geometry lives in src/lib/architecture as a validated versioned document in metres; 2D and future 3D derive from this single document, with project-owned Cloud plans and optimistic revisions. Why: avoid divergent representations and silent concurrent overwrites without changing legacy reports.
+- The architectural 3D viewer uses three.js and React Three Fiber with the 3d-game skill, loaded lazily behind ClientOnly; read that skill before rendering or performance changes. Why: keep WebGL off SSR and diagnose scene-specific rendering failures rather than changing unrelated tools.

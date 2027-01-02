@@ -19,6 +19,14 @@
 - [x] Contrôles ordinateur 1280 × 1800 et téléphone 390 × 844, 404 tests / 27 fichiers réussis, compilation OK et bilan du premier lot.
 - Lots ultérieurs du bilan : équipements et circuits explicites, 3D synchronisée, échanges avec les documents, agenda et PDF final ; non inclus dans ce premier lot.
 
+## Deuxième évolution — lots suivants en cours
+- [ ] Équipements documentés, propriétés, pièce/circuit, déplacement et suppression dans le nouveau plan.
+- [ ] Circuits et cheminements explicitement validés, limites de métrés et cohérence de suppression.
+- [ ] Vue 3D dérivée du même plan : ouvertures, hauteur, caméra, intérieur/extérieur et parois masquables.
+- [ ] Références en lecture seule aux documents existants, sans modification de schéma ni de résultat.
+- [ ] Agenda personnel gratuit avec compte : création/modification/suppression, vues jour/semaine/mois et association facultative au projet.
+- [ ] Tests, navigateur ordinateur/téléphone et rapport des lots.
+
 ## Lots de clôture réalisés et vérifiés
 - [x] Comparaison de deux à quatre fiches : sélection conservée entre recherches, retrait/vidage et invalidation vérifiés. Refus serveur réel malgré interface PRO isolée ; contenu comparé et téléphone avec réponses isolées, pas de droit réel actif.
 - [x] Référentiel choisi : série NF C 15-100 révisée 2024 ; identifier cette référence dans les propositions, sans déduire de prescriptions non vérifiées ni d’application réglementaire locale automatique.

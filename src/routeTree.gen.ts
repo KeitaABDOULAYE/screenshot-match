@@ -26,6 +26,7 @@ import { Route as SchemasIndustrielsRouteImport } from './routes/schemas-industr
 import { Route as SchemasInversionRouteImport } from './routes/schemas-inversion'
 import { Route as SchemasLibresRouteImport } from './routes/schemas-libres'
 import { Route as SchemasVariateurRouteImport } from './routes/schemas-variateur'
+import { Route as AuthenticatedAgendaRouteImport } from './routes/_authenticated/agenda'
 import { Route as AuthenticatedCompteRouteImport } from './routes/_authenticated/compte'
 import { Route as AuthenticatedDevisGenerateurRouteImport } from './routes/_authenticated/devis-generateur'
 import { Route as DimensionnementIndexRouteImport } from './routes/dimensionnement.index'
@@ -130,6 +131,11 @@ const SchemasVariateurRoute = SchemasVariateurRouteImport.update({
   id: '/schemas-variateur',
   path: '/schemas-variateur',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAgendaRoute = AuthenticatedAgendaRouteImport.update({
+  id: '/agenda',
+  path: '/agenda',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedCompteRoute = AuthenticatedCompteRouteImport.update({
   id: '/compte',
@@ -256,6 +262,7 @@ export interface FileRoutesByFullPath {
   '/schemas-inversion': typeof SchemasInversionRoute
   '/schemas-libres': typeof SchemasLibresRoute
   '/schemas-variateur': typeof SchemasVariateurRoute
+  '/agenda': typeof AuthenticatedAgendaRoute
   '/compte': typeof AuthenticatedCompteRoute
   '/devis-generateur': typeof AuthenticatedDevisGenerateurRoute
   '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
@@ -294,6 +301,7 @@ export interface FileRoutesByTo {
   '/schemas-inversion': typeof SchemasInversionRoute
   '/schemas-libres': typeof SchemasLibresRoute
   '/schemas-variateur': typeof SchemasVariateurRoute
+  '/agenda': typeof AuthenticatedAgendaRoute
   '/compte': typeof AuthenticatedCompteRoute
   '/devis-generateur': typeof AuthenticatedDevisGenerateurRoute
   '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
@@ -334,6 +342,7 @@ export interface FileRoutesById {
   '/schemas-inversion': typeof SchemasInversionRoute
   '/schemas-libres': typeof SchemasLibresRoute
   '/schemas-variateur': typeof SchemasVariateurRoute
+  '/_authenticated/agenda': typeof AuthenticatedAgendaRoute
   '/_authenticated/compte': typeof AuthenticatedCompteRoute
   '/_authenticated/devis-generateur': typeof AuthenticatedDevisGenerateurRoute
   '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
@@ -374,6 +383,7 @@ export interface FileRouteTypes {
     | '/schemas-inversion'
     | '/schemas-libres'
     | '/schemas-variateur'
+    | '/agenda'
     | '/compte'
     | '/devis-generateur'
     | '/dimensionnement/bilan-puissance'
@@ -412,6 +422,7 @@ export interface FileRouteTypes {
     | '/schemas-inversion'
     | '/schemas-libres'
     | '/schemas-variateur'
+    | '/agenda'
     | '/compte'
     | '/devis-generateur'
     | '/dimensionnement/bilan-puissance'
@@ -451,6 +462,7 @@ export interface FileRouteTypes {
     | '/schemas-inversion'
     | '/schemas-libres'
     | '/schemas-variateur'
+    | '/_authenticated/agenda'
     | '/_authenticated/compte'
     | '/_authenticated/devis-generateur'
     | '/dimensionnement/bilan-puissance'
@@ -629,6 +641,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SchemasVariateurRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/agenda': {
+      id: '/_authenticated/agenda'
+      path: '/agenda'
+      fullPath: '/agenda'
+      preLoaderRoute: typeof AuthenticatedAgendaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/compte': {
       id: '/_authenticated/compte'
       path: '/compte'
@@ -773,6 +792,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAgendaRoute: typeof AuthenticatedAgendaRoute
   AuthenticatedCompteRoute: typeof AuthenticatedCompteRoute
   AuthenticatedDevisGenerateurRoute: typeof AuthenticatedDevisGenerateurRoute
   AuthenticatedProjetsIdRoute: typeof AuthenticatedProjetsIdRoute
@@ -781,6 +801,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAgendaRoute: AuthenticatedAgendaRoute,
   AuthenticatedCompteRoute: AuthenticatedCompteRoute,
   AuthenticatedDevisGenerateurRoute: AuthenticatedDevisGenerateurRoute,
   AuthenticatedProjetsIdRoute: AuthenticatedProjetsIdRoute,

@@ -53,3 +53,18 @@ export const deletePlan = createServerFn({ method: 'POST' }).middleware([require
     if (error || !row) throw new Error('Suppression non confirmée. Le plan a peut-être changé.');
     return { id: row.id };
   });
+
+export const listPlanDocuments = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).inputValidator(z.object({ projectId: z.string().uuid(), after: z.string().uuid().optional() })).handler(async ({ data, context }) => {
+  let query = context.supabase.from('calculations').select('id,title,updated_at').eq('project_id', data.projectId).eq('kind', 'schema').order('id').limit(20);
+  if (data.after) query = query.gt('id', data.after);
+  const { data: rows, error } = await query;
+  if (error) throw new Error('Impossible de charger les références de schémas.');
+  return rows ?? [];
+});
+export const getPlanDocumentCircuits = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).inputValidator(z.object({ projectId: z.string().uuid(), id: z.string().uuid() })).handler(async ({ data, context }) => {
+  const { data: row, error } = await context.supabase.from('calculations').select('id,title,inputs,updated_at').eq('id', data.id).eq('project_id', data.projectId).eq('kind', 'schema').maybeSingle();
+  if (error || !row) throw new Error('Document introuvable ou non autorisé.');
+  const parsed = z.object({ circuits: z.array(z.object({ id: z.string().min(1).max(40), name: z.string().max(80), type: z.enum(['Éclairage', 'Prises', 'Spécialisé', 'Équipement']) })).max(12) }).safeParse(row.inputs);
+  if (!parsed.success) throw new Error('Ce document ne possède pas de départs compatibles. Il reste inchangé.');
+  return { id: row.id, title: row.title, updatedAt: row.updated_at, circuits: parsed.data.circuits };
+});

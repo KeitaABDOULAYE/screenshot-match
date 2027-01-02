@@ -17,6 +17,7 @@ const NAV = [
   { to: "/calculatrices", label: "Calculatrices", icon: Calculator, exact: false },
   { to: "/schemas", label: "Schémas électriques", icon: CircuitBoard, exact: false },
   { to: "/plans", label: "Plans architecturaux 2D", icon: Ruler, exact: false },
+  { to: "/agenda", label: "Agenda professionnel", icon: FolderKanban, exact: false },
   { to: "/bibliotheque", label: "Bibliothèque", icon: BookOpen, exact: false },
   { to: "/formation", label: "Cours et formations", icon: GraduationCap, exact: false },
   { to: "/aide", label: "AIDE", icon: CircleHelp, exact: false },
