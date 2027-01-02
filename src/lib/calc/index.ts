@@ -12,6 +12,7 @@ export const CALCS = [
 export type CalcKind = (typeof CALCS)[number]["kind"];
 
 export function calcMeta(kind: string) {
+  if (kind === "schema") return { kind: "schema", path: "/schemas", title: "Schéma de distribution électrique", description: "Conducteurs et départs modifiables." } as const;
   if (kind === "coffret") return { kind: "coffret", path: "/coffrets", title: "Vue de face du coffret", description: "Implantation sur rails DIN." } as const;
   return CALCS.find((c) => c.kind === kind);
 }

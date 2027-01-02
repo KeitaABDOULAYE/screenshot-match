@@ -8,6 +8,7 @@ import { motorCurrent } from "@/lib/calc/motor";
 import { powerBalance } from "@/lib/calc/power-balance";
 import { fuseK3, selectProtection } from "@/lib/calc/protection";
 import { tempFactor } from "@/lib/calc/tables";
+import { DEFAULT_SCHEMA, schemaTopology } from "@/lib/calc/schema";
 import { voltageDrop } from "@/lib/calc/voltage-drop";
 import { isProActive, PRO_PRICE_FCFA, TRIAL_DAYS } from "@/lib/plan";
 
@@ -123,5 +124,37 @@ describe("implantation des coffrets", () => {
   it("refuse les dimensions absentes et les repères dupliqués", () => {
     expect(() => inspectCoffret({ ...EMPTY_COFFRET, devices: [{ ...device, modules: NaN }] })).toThrow("Largeur");
     expect(() => inspectCoffret({ ...EMPTY_COFFRET, devices: [device, device] })).toThrow("uniques");
+  });
+});
+
+describe("raccordements des schémas", () => {
+  it("sépare le neutre et la terre et ne fait jamais passer PE dans les protections", () => {
+    const { wires, issues } = schemaTopology(DEFAULT_SCHEMA);
+    expect(issues).toEqual([]);
+    expect(wires.filter(w => w.conductor === 'PE')).toHaveLength(4);
+    expect(wires.filter(w => w.conductor === 'PE').every(w => !w.from.startsWith('Q') && !w.to.startsWith('Q') && !w.to.startsWith('ID'))).toBe(true);
+    expect(wires.every(w => w.from.endsWith(`:${w.conductor}`) && w.to.endsWith(`:${w.conductor}`))).toBe(true);
+  });
+  it("retire réellement un raccordement décoché et signale le PE manquant lorsqu’il est requis", () => {
+    const first = DEFAULT_SCHEMA.circuits[0]!;
+    const result = schemaTopology({ ...DEFAULT_SCHEMA, circuits: [{ ...first, connected: { phase: false, neutral: true, pe: false } }] });
+    expect(result.wires.some(w => w.to === 'Q1:in:L1')).toBe(false);
+    expect(result.wires.some(w => w.to === 'charge:Q1:PE')).toBe(false);
+    expect(result.wires.some(w => w.to === 'charge:Q1:N')).toBe(true);
+    expect(result.issues).toHaveLength(2);
+    expect(schemaTopology({ ...DEFAULT_SCHEMA, circuits: [{ ...first, peRequired: false, connected: { phase: true, neutral: true, pe: false } }] }).issues).toEqual([]);
+  });
+  it("raccorde un départ triphasé à la phase choisie, sans garder l’ancienne liaison", () => {
+    const first = DEFAULT_SCHEMA.circuits[0]!;
+    const v = { ...DEFAULT_SCHEMA, system: 'tri' as const, circuits: [{ ...first, phase: 'L3' as const }] };
+    const { wires } = schemaTopology(v);
+    expect(wires).toContainEqual({ from: 'bus:L3', to: 'Q1:in:L3', conductor: 'L3' });
+    expect(wires.some(w => w.to === 'Q1:in:L1')).toBe(false);
+    expect(() => schemaTopology({ ...v, system: 'mono' })).toThrow('phase indisponible');
+  });
+  it("préserve les repères au réordonnancement et refuse leur duplication", () => {
+    const reversed = { ...DEFAULT_SCHEMA, circuits: [...DEFAULT_SCHEMA.circuits].reverse() };
+    expect(schemaTopology(reversed).wires).toHaveLength(schemaTopology(DEFAULT_SCHEMA).wires.length);
+    expect(() => schemaTopology({ ...DEFAULT_SCHEMA, circuits: [DEFAULT_SCHEMA.circuits[0]!, DEFAULT_SCHEMA.circuits[0]!] })).toThrow('dupliqués');
   });
 });
