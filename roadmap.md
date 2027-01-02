@@ -6,7 +6,8 @@
 - [ ] Schémas suivants : édition libre des composants et connexions, plusieurs différentiels, commande/puissance industrielle, développé, câblage, implantation.
 - [x] Lot devis : éditeur de quantitatif, quantités/prix, main-d’œuvre, frais, observations, totaux, brouillon incomplet et export PDF. 28 tests réussis ; écran/PDF/mobile vérifiés avec données isolées et réponses Cloud simulées, sans écriture réelle ni changement d’abonnement. Accès FREE vérifié avec la session réelle.
 - [ ] Sauvegarde/récupération du devis en Lovable Cloud : intégrée aux projets ; contrôle réel en attente d’un compte PRO actif, sans prolongation artificielle.
-- [ ] Projets : enrichir l’identification, modèles et parcours des 10 étapes, progression, dépendances et résultats obsolètes.
+- [x] Lot parcours des projets : identification détaillée et modèles sans valeurs inventées ; dix étapes, notes, progression déclarée, dépendances de fin, documents modifiés signalés à revérifier et notes dans le rapport PDF. 34 tests passent ; parcours/PDF/mobile vérifiés avec réponses Cloud simulées et données isolées, accès FREE testé en session réelle.
+- [ ] Avancement et identification : sauvegarde Lovable Cloud intégrée ; contrôle réel en attente d’un compte PRO actif. Les calculs ne sont pas recalculés automatiquement entre modules ; révision humaine signalée.
 - [ ] Lots suivants : générateur et bibliothèques ; aide, cours et quiz FREE/PRO, selon les priorités du document.
 - [ ] Documentation fabricant : références et largeurs à fournir par l’utilisateur, aucune donnée constructeur inventée.
 - [ ] Paiements Wave / Orange Money, version installable et hors connexion : hors du lot actuel.

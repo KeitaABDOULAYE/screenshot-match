@@ -11,10 +11,11 @@ import { useSubscription } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
 import { projectsQuery, type Installation } from "@/lib/projects";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/_authenticated/projets/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(projectsQuery),
-  head: () => ({ meta: [{ title: "Projets — XYNERGIX CI" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [...seo("Projets", "Créez un projet électrique avec une identification détaillée, des calculs et un devis.").meta, { name: "robots", content: "noindex" }] }),
   component: Page,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,

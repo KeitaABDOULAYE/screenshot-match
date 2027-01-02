@@ -1,12 +1,21 @@
 import { queryOptions } from "@tanstack/react-query";
 
 import { supabase } from "@/integrations/supabase/client";
+import type { Workflow } from "@/lib/project-workflow";
 
 export interface Installation {
   siteType?: string;
   network?: string;
   earthing?: string;
   location?: string;
+  building?: string;
+  usage?: string;
+  surface?: string;
+  rooms?: string;
+  levels?: string;
+  voltage?: string;
+  clientNeeds?: string;
+  workflow?: Workflow;
 }
 
 export const SITE_TYPES = ["Habitation", "Tertiaire", "Industriel", "Agricole", "Autre"];
@@ -19,6 +28,13 @@ export function installationLines(i: Installation) {
     { label: "Réseau", value: i.network ?? "" },
     { label: "Schéma de liaison à la terre", value: i.earthing ?? "" },
     { label: "Lieu", value: i.location ?? "" },
+    { label: "Type de bâtiment", value: i.building ?? "" },
+    { label: "Usage du bâtiment", value: i.usage ?? "" },
+    { label: "Surface", value: i.surface ? `${i.surface} m²` : "" },
+    { label: "Pièces ou locaux", value: i.rooms ?? "" },
+    { label: "Niveaux", value: i.levels ?? "" },
+    { label: "Tension renseignée", value: i.voltage ? `${i.voltage} V` : "" },
+    { label: "Besoins du client", value: i.clientNeeds ?? "" },
   ].filter((l) => l.value);
 }
 

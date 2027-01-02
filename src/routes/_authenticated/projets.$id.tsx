@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { PageHeader, Panel } from "@/components/app-shell";
 import { ReportView } from "@/components/calc/report-view";
 import { ProjectForm } from "@/components/project-form";
+import { ProjectWorkflow } from "@/components/project-workflow";
 import { RouteError, RouteNotFound } from "@/components/route-states";
 import { Button } from "@/components/ui/button";
 import { useSubscription } from "@/hooks/use-auth";
@@ -18,6 +19,7 @@ import { exportReportsPdf, slugify } from "@/lib/pdf";
 import { setPendingCalc } from "@/lib/pending-calc";
 import { installationLines, projectQuery, type Installation } from "@/lib/projects";
 import { seo } from "@/lib/seo";
+import { effectiveWorkflow, PROJECT_STEPS, type Workflow } from "@/lib/project-workflow";
 
 export const Route = createFileRoute("/_authenticated/projets/$id")({
   loader: async ({ context, params }) => {
@@ -38,19 +40,32 @@ function Page() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const [editing, setEditing] = useState(false);
+  const [workflowVersion, setWorkflowVersion] = useState(0);
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["projects"] });
 
   const update = useMutation({
     mutationFn: async (v: { name: string; description: string; installation: Installation }) => {
-      const { error } = await supabase.from("projects").update({ name: v.name, description: v.description, installation: v.installation as unknown as NonNullable<Json> }).eq("id", id);
+      if (!isPro) throw new Error("Accès PRO requis.");
+      const { error } = await supabase.from("projects").update({ name: v.name, description: v.description, installation: v.installation as unknown as NonNullable<Json> }).eq("id", id).select("id").single();
       if (error) throw error;
     },
     onSuccess: async () => {
       await refresh();
       setEditing(false);
+      setWorkflowVersion(n => n + 1);
       toast.success("Projet modifié.");
     },
     onError: () => toast.error("La modification a échoué. Vérifiez que votre accès PRO est actif."),
+  });
+  const saveWorkflow = useMutation({
+    mutationFn: async (workflow: Workflow) => {
+      if (!isPro || !project) throw new Error("Accès PRO requis.");
+      const installation = { ...((project.installation ?? {}) as Installation), workflow };
+      const { error } = await supabase.from("projects").update({ installation: installation as unknown as NonNullable<Json> }).eq("id", id).select("id").single();
+      if (error) throw error;
+    },
+    onSuccess: async () => { await refresh(); setWorkflowVersion(n => n + 1); toast.success("Avancement enregistré."); },
+    onError: () => toast.error("L’avancement n’a pas pu être enregistré. Vos notes restent affichées ; vérifiez votre connexion et votre accès PRO."),
   });
   const removeCalc = useMutation({
     mutationFn: async (calcId: string) => {
@@ -77,6 +92,8 @@ function Page() {
   const installation = (project.installation ?? {}) as Installation;
   const lines = installationLines(installation);
   const calcs = project.calculations.map((c) => ({ ...c, report: c.report as unknown as Report }));
+  const workflow = effectiveWorkflow(installation.workflow, calcs);
+  const workflowReport: Report = { title: "Avancement et observations du projet", inputs: lines, summary: [{ label: "Étapes déclarées terminées", value: `${workflow.steps.filter(s => s.status === 'Terminée').length} / 10` }], checks: [{ label: "Validation humaine", status: "warn", detail: "Les états sont déclarés par l’utilisateur et ne constituent pas une certification de conformité. Les étapes à corriger doivent être revérifiées." }], steps: PROJECT_STEPS.map((s, i) => ({ title: `${i + 1}. ${s.title}`, formula: workflow.steps[i]!.status, detail: workflow.steps[i]!.notes || "Notes non renseignées." })), hypotheses: ["Documents enregistrés à vérifier dans leurs modules respectifs."], limits: ["Les dessins des schémas et coffrets ne sont pas intégrés au PDF global."], references: ["Notes de projet saisies par l’utilisateur."] };
 
   return (
     <div>
@@ -87,8 +104,7 @@ function Page() {
         {isPro ? (
           <>
             <Button
-              disabled={calcs.length === 0}
-              onClick={() => void exportReportsPdf({ filename: `xynergix-${slugify(project.name)}.pdf`, title: project.name, subtitle: project.description, meta: lines, reports: calcs.map((c) => c.report) })}
+              onClick={() => void exportReportsPdf({ filename: `xynergix-${slugify(project.name)}.pdf`, title: project.name, subtitle: project.description, meta: lines, reports: [workflowReport, ...calcs.map((c) => c.report)] }).catch(() => toast.error("L’export PDF a échoué."))}
             >
               <FileDown /> Exporter en PDF
             </Button>
@@ -120,6 +136,8 @@ function Page() {
           </dl>
         )}
       </Panel>
+
+      <ProjectWorkflow key={`${id}-${workflowVersion}`} raw={installation.workflow} documents={calcs} projectId={id} editable={isPro} saving={saveWorkflow.isPending} onSave={w => saveWorkflow.mutate(w)} />
 
       <Panel className="mb-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
