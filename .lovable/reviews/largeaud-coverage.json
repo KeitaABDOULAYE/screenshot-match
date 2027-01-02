@@ -1,0 +1,3137 @@
+{
+  "pageCount": 447,
+  "originalCourseCount": 64,
+  "originalCourseFingerprint": "12cb0c729ff5795f1900242447af04e9",
+  "method": "OCR page par page, index de chaque page, vues d’ensemble et relecture ciblée des passages utilisés ; pas de certification exhaustive des schémas ou tableaux.",
+  "pages": [
+    {
+      "page": 1,
+      "characters": 44,
+      "ocrSha256": "b462320babbe4e2c567c4610d10a40e3b1642ddcaed5a0a290e355380807252a",
+      "topic": "Préliminaires",
+      "visualOverview": true
+    },
+    {
+      "page": 2,
+      "characters": 1586,
+      "ocrSha256": "c62c186e161090696ff1642f76eed788a3f5554685a705144a2b1d027138f3a8",
+      "topic": "Préliminaires",
+      "visualOverview": true
+    },
+    {
+      "page": 3,
+      "characters": 20,
+      "ocrSha256": "d887b30aa0b83ca4829dff74490ce2f96b961622785859865fa00e4ecc0e8208",
+      "topic": "Préliminaires",
+      "visualOverview": true
+    },
+    {
+      "page": 4,
+      "characters": 837,
+      "ocrSha256": "a4cea7a97ca92272f1b493f1b90879a852f4795711a1a0dda165b34665090e53",
+      "topic": "Préliminaires",
+      "visualOverview": true
+    },
+    {
+      "page": 5,
+      "characters": 201,
+      "ocrSha256": "b2d0396de74b0c5b21ed20d45227284f5ff06e24adfafa8c09b2ecd9a886efc2",
+      "topic": "Préliminaires",
+      "visualOverview": true
+    },
+    {
+      "page": 6,
+      "characters": 1138,
+      "ocrSha256": "f1c95a5c4673ad3a38992c3e9b1c236c0d29c58181f3c28ae980e424b4ebb50b",
+      "topic": "Préliminaires",
+      "visualOverview": true
+    },
+    {
+      "page": 7,
+      "characters": 969,
+      "ocrSha256": "6d045b9f41287247f4d7330d6ad5be638df8d97b3a9e2b1d56192acc31a2f429",
+      "topic": "Préliminaires",
+      "visualOverview": true
+    },
+    {
+      "page": 8,
+      "characters": 1788,
+      "ocrSha256": "f99e8966029b45c039e66d155b1234edd8c436f472e8902cc618cefa091ad9b8",
+      "topic": "Préliminaires",
+      "visualOverview": true
+    },
+    {
+      "page": 9,
+      "characters": 565,
+      "ocrSha256": "4f1a998e62c53634f6e20b7c7bdbbc285268617e56ab0e09f79b169f6ac3f490",
+      "topic": "Préliminaires",
+      "visualOverview": true
+    },
+    {
+      "page": 10,
+      "characters": 11,
+      "ocrSha256": "68efc6f53120a50069812be60f4ad9c466e929a0e0739136081258eb5a257f8b",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 11,
+      "characters": 1473,
+      "ocrSha256": "a530a303cc0a37b7fe530eb5b23063465fa4b18857ff831bd86a5b9fb1115dfa",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 12,
+      "characters": 797,
+      "ocrSha256": "e0727323464e3e49c725c684c37fffd29d705e785adfea26c967d872bd547f5f",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 13,
+      "characters": 1517,
+      "ocrSha256": "1e93301abff587793703ef0103d67d6d15be7271677569dacab682e591bfd328",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 14,
+      "characters": 1669,
+      "ocrSha256": "1d41834d812efad01c85ec91a402201032f1d0e1ceab175ad5c327692c566b6d",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 15,
+      "characters": 908,
+      "ocrSha256": "56a2ac3370656d8a4cb72b8851d56044f1e9c0704716f5f7f760a51ff8b3935c",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 16,
+      "characters": 1674,
+      "ocrSha256": "346b0875c11fc4f87e2b2e7f41b375548756964963410daa76caa47046c01215",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 17,
+      "characters": 648,
+      "ocrSha256": "49563a71340c9bc9f59be3e924118381df76c56d0a91914a1e542b1990ef0b9b",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 18,
+      "characters": 1471,
+      "ocrSha256": "e18fe57820399af828377f757f3811ac2b94322bcd415d84aad7afc435ddc114",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 19,
+      "characters": 916,
+      "ocrSha256": "3336c2bf82a5694d6ad87f3fe9ae5561daca87064917380df3e0900f0816f2cb",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 20,
+      "characters": 805,
+      "ocrSha256": "e66544280241daf11cb0d0408eb4691b90b883a12699acb44c75f55281e92589",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 21,
+      "characters": 1232,
+      "ocrSha256": "62842354ee356c794c97b58e9b795fb2aac4764bc7b7d003f7fc7bd12bf79721",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 22,
+      "characters": 768,
+      "ocrSha256": "0a0dd241fbd69a86f7633eba83087e2fc0e280324c4cba57bfd5b925b41db9b4",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 23,
+      "characters": 846,
+      "ocrSha256": "d2e6cfa2a96d25825475680164583e2e1afcc8cac8c9976f3b382b30e1b8acad",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 24,
+      "characters": 464,
+      "ocrSha256": "6482df59adffa6352980992ff2d54a26bdbf57b512c1dd56aa25ee5abba903ba",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 25,
+      "characters": 1667,
+      "ocrSha256": "fa2abce14b9cb47407225c7d58609d960925c4e35e933def9999675eeb05b3f7",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 26,
+      "characters": 0,
+      "ocrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 27,
+      "characters": 1163,
+      "ocrSha256": "ba251966fb9f50401adc3c1eac0a1eb95497bc867729c607344bc5b8b9c77e93",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 28,
+      "characters": 744,
+      "ocrSha256": "073e2023cbb76d0a4156a0bc8c0f4de8e4d37f945b340d508a3d61188538993f",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 29,
+      "characters": 1972,
+      "ocrSha256": "1a8af88bb4e2e3738826964ae931864bef0d76a06091636a9a06e6faad9e5558",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 30,
+      "characters": 1149,
+      "ocrSha256": "334088d91a8dfa4d548f123a6c0df08180aeec37fb1d89f6686656b400484d4e",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 31,
+      "characters": 1614,
+      "ocrSha256": "c170c3add41669cf13ede10b6a696d1727393cb2aa7aa55b860347227e7a789a",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 32,
+      "characters": 1689,
+      "ocrSha256": "d9577589ae44dd39f51e2b74da0bde651ccbc3b2aced82a53ca5f75c478477f1",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 33,
+      "characters": 544,
+      "ocrSha256": "7dff7917e65d6d380ecc3d317c40555223f95461537d5384a9a61c90339c2f4d",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 34,
+      "characters": 1309,
+      "ocrSha256": "00df7000f905fc2dda53c912c5061788d4a98a65a86a47a1bd2e53d287cbb0bc",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 35,
+      "characters": 946,
+      "ocrSha256": "308a4ceff449d38e0951bf495020497c8bb953d3c0d5239a18abb0b2c4ac6c65",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 36,
+      "characters": 1186,
+      "ocrSha256": "16294bd3fe58ce25cc0e59ecb5964ee39e7fc8c0ca1c8e4ee3e21efc85c331b1",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 37,
+      "characters": 1457,
+      "ocrSha256": "dc430e58eb298e992dc59f8fb0a61da40da6e8ad438bb0104c170bcbd313af30",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 38,
+      "characters": 1595,
+      "ocrSha256": "b91d94bc0869a79d3415d2b60d9fa444a4eac1bc0f781d2dd9e061d65477f06c",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 39,
+      "characters": 984,
+      "ocrSha256": "d2ce08ca3f3208778e0af968e18f96a0e6943110fefe4c24216b6155d02acf35",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 40,
+      "characters": 576,
+      "ocrSha256": "5ae8a12e23b9f70a199b669c444d91d9aea0e6bd8c756c17fc4f0a5953630c0f",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 41,
+      "characters": 683,
+      "ocrSha256": "d49956f9b9940584f67f636e95f6a4b20fe1c349b282010cefa4b5744b1404ad",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 42,
+      "characters": 651,
+      "ocrSha256": "375fcb0c29d9fff4eaae1e2526237bed7d82d18dd30eb7ee6945bc2fe5045fa8",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 43,
+      "characters": 905,
+      "ocrSha256": "f358a7022687b13d1c2c22c23ce63bc26a5c9a81452b42650393b66be8584a6d",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 44,
+      "characters": 1029,
+      "ocrSha256": "7ca48f0114997ed2469a2fe174d61be47b42122b2a561ec11762fe168e3db923",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 45,
+      "characters": 1035,
+      "ocrSha256": "1281ef0db64f9f560f9de519fee9030820e9455fcd601f4167f2128bcd9e4a19",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 46,
+      "characters": 804,
+      "ocrSha256": "df6a4cbe958d159763cf2ad6790079a2f31d38b32e6fc7f908c6b02ce035fd1b",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 47,
+      "characters": 854,
+      "ocrSha256": "875c67a8a94c556a43c80ee2dd9123f2ddceea47ff3ea650ac79b23055cd622b",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 48,
+      "characters": 384,
+      "ocrSha256": "206bcfa6f550710b0ec273a64f6a661d359b599ef06681c4148568b87ac75781",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 49,
+      "characters": 1293,
+      "ocrSha256": "00ae5f25504b4aabc85e0009917857cc1226dbbda1a5e075e4d97a5ef510d37b",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 50,
+      "characters": 1291,
+      "ocrSha256": "9f99f696ce3ebc240c56dc353f4fd99d4a2d87bbca335fcd985fa923ab4b17d7",
+      "topic": "Représentations et repérage",
+      "visualOverview": true
+    },
+    {
+      "page": 51,
+      "characters": 45,
+      "ocrSha256": "7daa3fbae3f6aa37d947522f1862d3cb87abf95e661a52d2fe8cf4c3b1e8a10c",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 52,
+      "characters": 1864,
+      "ocrSha256": "da99390b76c33928d4c7a1253c332c6dc864eb380e6d7058260263b48e9e4ad7",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 53,
+      "characters": 1546,
+      "ocrSha256": "9417269c825bd56326b72e77cfc71d7b9ad9cb8fe95f95723faff9e5c549bdd7",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 54,
+      "characters": 1234,
+      "ocrSha256": "5c73e6d07e31f8a5e16598c7df36c10c7c8fab2e407c24aef2c33bafbf0fd2b4",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 55,
+      "characters": 1282,
+      "ocrSha256": "1034b2c5376e5d5d75f275cc2141b1c0437a52f354bbeab882129a1d94ec7a49",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 56,
+      "characters": 1536,
+      "ocrSha256": "8e14459f04a074a04201236879e75362578d7235f0498e3e478548cb3f043de2",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 57,
+      "characters": 1591,
+      "ocrSha256": "35dcf79c2e21f1c0c83a323e8066c0f58e8a67bfc68388490f5d97503cbadf42",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 58,
+      "characters": 1291,
+      "ocrSha256": "5f35dcebf85e3a3a4b48264e5f4ccda5b7a13c347c20c153cd5be542ef7d9e63",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 59,
+      "characters": 812,
+      "ocrSha256": "7cc3f23f33c5e842a00959d90a5f2865f3a0e9de01daf521ea95a9bf54ff54d1",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 60,
+      "characters": 650,
+      "ocrSha256": "d71b45b94e498d4db87cbe27087cd3ecb2c7729b9edc0560dcdd06d17ad920e8",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 61,
+      "characters": 809,
+      "ocrSha256": "3a40a6549e8df140468838a4b6f69ca8ede96078adb1fbacd90ded0b1ca3db44",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 62,
+      "characters": 908,
+      "ocrSha256": "55618ae6766670fc428611c58d46985418fdbb4b5972259b984c49c0dad598a6",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 63,
+      "characters": 615,
+      "ocrSha256": "1c50ab8d674439212a3cd1f27414eeb0ad2b4360a85d7ecdc402e8bb9694d681",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 64,
+      "characters": 655,
+      "ocrSha256": "7cc9e1f6f0f09024a5c73b631eeebd8727420f1dbcd0ef76402f60b7661fe486",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 65,
+      "characters": 381,
+      "ocrSha256": "db048457512e86a2ac65756b8605d89f44f91932dd50c640e09456f8201ab860",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 66,
+      "characters": 766,
+      "ocrSha256": "e11e1e62158760986701ebb7b173e3242e155ee3299c73396982428e4bbcfd01",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 67,
+      "characters": 87,
+      "ocrSha256": "0a239de240b81c896d5206b7118fa4f55692e758960350792c38f49992d63ddc",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 68,
+      "characters": 1105,
+      "ocrSha256": "e57c377b6fb2dc29e73fcc7d4290abd922b610f478348433c836b340991dac62",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 69,
+      "characters": 146,
+      "ocrSha256": "c98b69478ca1219a09879c94aaf0c1d81366ad49b1f920e57a0b9a1a33619006",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 70,
+      "characters": 785,
+      "ocrSha256": "40158e829adef4e02d5713f2ed323ecf70a9624a7657ed4e82ba9813734687e0",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 71,
+      "characters": 60,
+      "ocrSha256": "e30d5cd038720698586a3b2dea0f9ab9798a61101b62b99f788097968ad1c978",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 72,
+      "characters": 780,
+      "ocrSha256": "0dd14e41910d105fa5cf3e25d2d7d42c355d02a729569212ba81cde41c0b8d1f",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 73,
+      "characters": 66,
+      "ocrSha256": "3b334493a07b83dc8619794608f5afd68d01705313078328ab087af79cbd4e34",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 74,
+      "characters": 825,
+      "ocrSha256": "38bf0e64851ace79f9e4888f208a99e905dee578c55410d589e7db8e58a6c34b",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 75,
+      "characters": 80,
+      "ocrSha256": "4d29912c640f4de202bb0fd288a97bdd9a708f8dea4c5bc047080f8c86dc5289",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 76,
+      "characters": 762,
+      "ocrSha256": "f402f8dbe83b93df2b51039c4c3d335dc7e1daaa3aaac9748beda8ec4e00cecc",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 77,
+      "characters": 107,
+      "ocrSha256": "bdf9a7359ea81dd23a7f93fb23facf12c419dd8c3675d0720e4e3fc0d860cb2a",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 78,
+      "characters": 785,
+      "ocrSha256": "72d6d7b45182d4ab10491f438854f47e5857ebb337ceee707fe6afe4fd68be09",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 79,
+      "characters": 178,
+      "ocrSha256": "542e27f37d7d916a5969cde6a9fa07d926d467396d69ed32f8c1018a88d45520",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 80,
+      "characters": 838,
+      "ocrSha256": "7fc49b833ffcf341c273c811b6a97198c67fe9bb7736866ad896d37962d8cd31",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 81,
+      "characters": 65,
+      "ocrSha256": "e0dc4a509d55e81ea9c8308f2b677fd659144dbc2e889ea7a0d72e783d82f1e8",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 82,
+      "characters": 656,
+      "ocrSha256": "50f2011c55643853ef9219738b7a3b3b75ecc5d648a040a0d1a236b8044a36ad",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 83,
+      "characters": 87,
+      "ocrSha256": "d71ef99d074ae1c9233c5126b2ff053e9cd36d3898d7e2a21366fafe54c1119b",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 84,
+      "characters": 1037,
+      "ocrSha256": "4ec2977f142b1dd650c6a651ee23fc2987f3d370a6e30138c26a87040f3439ed",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 85,
+      "characters": 69,
+      "ocrSha256": "3539a84e86d63da4e1986f8483c2cbbdf92aa3be11b869bdfc26514b0b13145e",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 86,
+      "characters": 1348,
+      "ocrSha256": "945047386958ba980aa3b9546bafd1eb7961bce93c2bbc4240f965068bd513b0",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 87,
+      "characters": 210,
+      "ocrSha256": "72923e6a2c44d900c6bacf364d748b826d52031dc5bd3e51e435f9c77d5d0949",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 88,
+      "characters": 411,
+      "ocrSha256": "35a33e01618ba7d7396ebcf07871c6408d8da8f17ed0dbd07f811094edcc3068",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 89,
+      "characters": 108,
+      "ocrSha256": "9c4ce6c3b090bb84489fd5b7bdcc8300c7e693ce312ce0ce40649f71a35360e1",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 90,
+      "characters": 1607,
+      "ocrSha256": "ad850b707ad47fa24cd2fc0dfbedc62ebe3a54c01374d9b25a35d9150c3fed73",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 91,
+      "characters": 1060,
+      "ocrSha256": "c27312abbd82950fbe3c9a84d42aec40acd31034bfa1e76bfd50966f8aff9134",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 92,
+      "characters": 1110,
+      "ocrSha256": "748c253fdc11df98194ef020be93374d331077a0391703f38bc617e58bad711e",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 93,
+      "characters": 1228,
+      "ocrSha256": "5c751e5af6c41dda120d2d7f55cd7f55e142f7229dd5cf505ea23e18d30a202b",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 94,
+      "characters": 718,
+      "ocrSha256": "b08dabcbfc60a41b011c6ffb2003cf9a9232fb54fcf5315e23cbb14904c1238b",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 95,
+      "characters": 921,
+      "ocrSha256": "6e82094bcde04ce1faf34ee3f3e33ef3e11a14c7c6ef0f48421b27aee5436b9f",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 96,
+      "characters": 1278,
+      "ocrSha256": "81cd3ebaae59dc11620036dc1d6807452b9d3ea110e984c02c843328c418602c",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 97,
+      "characters": 1155,
+      "ocrSha256": "3e7e26ad8fd0a4b771b00262e5aa9e472b92bb8c9b075b1111b37a5d9e1816ab",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 98,
+      "characters": 1185,
+      "ocrSha256": "2b7a6c559f5032ec8fd6f1987c172c5e733ac90ebc8d99c1befc21566101547b",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 99,
+      "characters": 71,
+      "ocrSha256": "477f747e8b6914e48833a59a2b64c1272ee1fcadbe0776f33354ef3ecfbb3e28",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 100,
+      "characters": 885,
+      "ocrSha256": "ec1f771a99cb9e0ba75accfd5e4d7951946b3abd27dd92089614c75dd020af8c",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 101,
+      "characters": 845,
+      "ocrSha256": "7573899234421c77d8947bbcaf30434ace837dcae46c307490b730a303c60876",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 102,
+      "characters": 610,
+      "ocrSha256": "b79b5fd80ef924df1feacaf091b83085f9ad5e3d6d51dfbe46812f1777c70010",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 103,
+      "characters": 722,
+      "ocrSha256": "4db8a1342ec35d6e4a1f7ee21f7541ef2a9b9a51913c39d2134c26934c78532b",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 104,
+      "characters": 1077,
+      "ocrSha256": "ce9a4d08e3fb31076f2e161dc5796314eb394b0ac2615d2443a4f4fd2432bb1a",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 105,
+      "characters": 1010,
+      "ocrSha256": "f4103f87013c7a5355e0be146f6c06e513bbdcde16e1f0a71bc4fe5355724740",
+      "topic": "Installations et éclairage",
+      "visualOverview": true
+    },
+    {
+      "page": 106,
+      "characters": 19,
+      "ocrSha256": "8de75d8ab82975d98a25cc9dc4611462aa38d5d9107cd9c9f37300e7bd4de603",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 107,
+      "characters": 1118,
+      "ocrSha256": "8aa06acd95e889d72c9f6b6582f8b8ff0cb1ea24187eb978d8c6972e58513c7e",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 108,
+      "characters": 1033,
+      "ocrSha256": "b8ba64f0b370bcb6a3d9b2e4d0bef2f0ef874e0a93f75e9c988dfe20e4904f34",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 109,
+      "characters": 801,
+      "ocrSha256": "1a217cd87d408ea458712aac74c7c7a27e86246df5ec95437d280fb019c73b5a",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 110,
+      "characters": 632,
+      "ocrSha256": "359ebd02c28413fe3fcafefc8dbac9d2f194869320a091c7390172f37ccdc94e",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 111,
+      "characters": 986,
+      "ocrSha256": "df9b98499e4ff81b5aacb5a74f6764e418db943b105a3c639da911d314e0425b",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 112,
+      "characters": 518,
+      "ocrSha256": "db096e0badbbae67d3e63c186180610a328e77846c7aae1983414f5877480842",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 113,
+      "characters": 619,
+      "ocrSha256": "5a5961933f9a86a02ba045d9e9e20c09f130d316eb9d01e57c846261091a2b9e",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 114,
+      "characters": 745,
+      "ocrSha256": "c51c3f20101c97cc1748b9bac2fecdb237a358f02712032f6a9cbf49677cbbee",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 115,
+      "characters": 597,
+      "ocrSha256": "6af8c7f20e9b4ba9feceaf15937c02d47516ac0d90475cf25813e07eaa9c8950",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 116,
+      "characters": 650,
+      "ocrSha256": "b24c01e98f1db8ad454fcd06cfa1593e5e533fd43e3641c5d6abde75ebebb7c6",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 117,
+      "characters": 870,
+      "ocrSha256": "0b2887b292c74e8cf9da48561875063931f4b7db664f3d3e8d28c2263af742d0",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 118,
+      "characters": 1112,
+      "ocrSha256": "63a0939558f1535ae56dc13573bbba4737ee6c814ff383e98f2d052e2cdaca10",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 119,
+      "characters": 1174,
+      "ocrSha256": "83c94a9d4e404d4716e9c936562154a2e4f6937c43eb97d835ef8d2c67541321",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 120,
+      "characters": 1221,
+      "ocrSha256": "a6eb8e2e512a8734b84d9e92092cf135bce51121eb426198d8d5a03903f4e6d3",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 121,
+      "characters": 989,
+      "ocrSha256": "4c655da0488519c53e59bbc540095e374155ab6d4088f3649adbc1dd6934005b",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 122,
+      "characters": 983,
+      "ocrSha256": "cd801ce5ce1f25dc44f6e48f8c06f0d1411a81fa4486ea8808e41c492cfaed92",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 123,
+      "characters": 1001,
+      "ocrSha256": "67b991ff0146b62d1cd65d4421d0c1c5e76e4794c1f394d7f97fc23aafca7312",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 124,
+      "characters": 792,
+      "ocrSha256": "7755d587337365502031fc01ffbdba9493cb03c600adc7705b61112a85cad6b1",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 125,
+      "characters": 745,
+      "ocrSha256": "a2c0a01151a89af09d5068587716727c7540076c44764989a3157d16eb553473",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 126,
+      "characters": 686,
+      "ocrSha256": "4a1312b1c7e78b10fedf8a45014690916fb972d1b07a12eb6babfe18e7fa880d",
+      "topic": "Éléments chauffants",
+      "visualOverview": true
+    },
+    {
+      "page": 127,
+      "characters": 11,
+      "ocrSha256": "5228edc0da3f7c1ed182f6c3d4e6215e9534b96329295a775e9ebd25d21cbce5",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 128,
+      "characters": 1759,
+      "ocrSha256": "cbcbe356795e9fa40146b60169a1bdbb5a0efb6007f734ac23e50e02def098b9",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 129,
+      "characters": 1565,
+      "ocrSha256": "738294fd6d9a81924295dc3914e8974a689ed68c1b3baf05064c078543fc7def",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 130,
+      "characters": 1955,
+      "ocrSha256": "7af4576829485aafcf77cce136b56453ea125f5ad9d1d67abad113c08ea8c558",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 131,
+      "characters": 1529,
+      "ocrSha256": "a256ca1c34c37badd949c09caba104d7b4ba0c7f26676451bff535800b5d975c",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 132,
+      "characters": 1465,
+      "ocrSha256": "1a8b9edeb30d595eab95fbdd44dc6792c4bcca6f16f75f119aa026cc7805d0e1",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 133,
+      "characters": 1421,
+      "ocrSha256": "267734a9b1f7eb9f2c5f3e2c9caea10ae35cd4b94175a6caab6499abfa00112e",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 134,
+      "characters": 1432,
+      "ocrSha256": "c773c16095f4c994213a03f1b811c6fd59c27e508a76aba0c412928ad633ce7c",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 135,
+      "characters": 1065,
+      "ocrSha256": "cf4e4a1f58c91e465c998a1b9edba8bbfe461bc7751ea28a136a07dc1aa14826",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 136,
+      "characters": 1514,
+      "ocrSha256": "1747074a70e64095973e7fc231af717a03f6cbefad1c533a379ce14f257888b9",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 137,
+      "characters": 1309,
+      "ocrSha256": "d62041f9b24329150ffebdbfe9af4bfe23d1c6218d754962b714387c3802f7c1",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 138,
+      "characters": 758,
+      "ocrSha256": "3e8f57648ebf059df78b496a71c9f05a1818661a0a79bf59d4bc487b578a5d43",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 139,
+      "characters": 1181,
+      "ocrSha256": "6a39b0ddf96be5d22faaf69686c936a5cee9a5de6d8d26a3e23c667d2ffa0619",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 140,
+      "characters": 561,
+      "ocrSha256": "e7ceb3752b4c2f2c8cc6e72391d4a38127d172e1706f5b550557ec4ef11847aa",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 141,
+      "characters": 621,
+      "ocrSha256": "67a53fef8de400c7d259a6b391057c6634ab8f6eb3f90a5870818c424e4baf71",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 142,
+      "characters": 1002,
+      "ocrSha256": "19a8d96cceea65387e162d75098e76b703408ef5922b12076acf01601b2b5df3",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 143,
+      "characters": 916,
+      "ocrSha256": "2e0c660c5b802a6add6782f567202ba87ff31a10d531d80e870679075c2116a4",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 144,
+      "characters": 1702,
+      "ocrSha256": "cd8a1e4712ea336bf2c014813d9d8bbbd2d046ccbd52325c1d78cccf4fddcbbd",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 145,
+      "characters": 1403,
+      "ocrSha256": "58847b20a9aa156ee9655e6433b65ce70aea9d84fe6854a349699dd9e8f8d65f",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 146,
+      "characters": 1422,
+      "ocrSha256": "1279c8c6acc6240bfccf5016b512d15941eb6ebd367561884f0c19bd68687439",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 147,
+      "characters": 687,
+      "ocrSha256": "dc0157904bd87a45d7f48cbfcb709c17c3c25b080307c5a243aa927d683c994a",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 148,
+      "characters": 574,
+      "ocrSha256": "6396cf8868f05d7857710adcecdf1f906691b439ad929252a5ad743f0616dd42",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 149,
+      "characters": 1418,
+      "ocrSha256": "7b3e61345777c485f7ce882287a2189176a4aa5050a4b00c1b7e5abedf78f791",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 150,
+      "characters": 1476,
+      "ocrSha256": "9e1e691687b4cbede40e7fc67745fa37eacc8d5c8d51c232c2ad1ef0c338424e",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 151,
+      "characters": 689,
+      "ocrSha256": "c21f937f5f923102bd18611f4cb63746ac29579ef679e860be32b696aefaeac6",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 152,
+      "characters": 693,
+      "ocrSha256": "b276989e74eb37d3304e1489707f7295f097afa382b757f89724a8bbd3bc1780",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 153,
+      "characters": 1722,
+      "ocrSha256": "37ebb841a98a86c016352fad5e4551316157d9043b468e795b7e91835e4a8267",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 154,
+      "characters": 1582,
+      "ocrSha256": "c9cae82ec58180ceae78d652eaff55b7cb8bdc2aff801b20b70fc7dbbba6aed5",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 155,
+      "characters": 1168,
+      "ocrSha256": "35d78c567bf06aa3c0ded134661e280c1586775c0fabe62324a3590d25c91393",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 156,
+      "characters": 1425,
+      "ocrSha256": "abab45236d1c486a3225cdc78842247fe8a063622f23b50a4f6876d658096cca",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 157,
+      "characters": 746,
+      "ocrSha256": "ec43316cb048422dd684216d0455fee29e2d597190222d6dd5fb2689bcabdac0",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 158,
+      "characters": 474,
+      "ocrSha256": "038c86c0678cb3be5f315b38fb7e6ca9df1756e253912227bfffb549f09fb46f",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 159,
+      "characters": 1414,
+      "ocrSha256": "37875520bffc7d861acdbdb4f09c65c9985be2b7274435d8f2a925fba4678b8b",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 160,
+      "characters": 1845,
+      "ocrSha256": "560f3ae720f9af4925f5b68456171950f48a81922cd1873ab2e39bbc3eb41279",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 161,
+      "characters": 1204,
+      "ocrSha256": "76990323f805003e3933f48ac9cb52e7b2a5c607a39159c74636d57bcd653959",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 162,
+      "characters": 1493,
+      "ocrSha256": "7242fb23c3050b8609b92a86a2e4f8a4d4217a8d9e97f2c6af9a86e6f80eeb94",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 163,
+      "characters": 1532,
+      "ocrSha256": "dbf1a473cfa0914d8c56dff5e47d96b2472b5d217bfd21555172c8a3f1d76d0e",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 164,
+      "characters": 1143,
+      "ocrSha256": "303e00591edff1a95d23562347e58c69523534e1ce4ec1883c40418a85d49a05",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 165,
+      "characters": 1220,
+      "ocrSha256": "0ce2b75934dd324698b54f2cb00a725fee967c78560e22a0103cca17e7a0fccf",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 166,
+      "characters": 1389,
+      "ocrSha256": "9d5ec5add3e295b76dca8577c9b9f2f5b0dea79cb4449d9bd363047f331454e3",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 167,
+      "characters": 1557,
+      "ocrSha256": "10735d5424f86c9e7385411f8a5d60a69b60fac01b747dfe992acbc143dce628",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 168,
+      "characters": 1000,
+      "ocrSha256": "f86f973f6a08d4eaf6723873e322e77dd1dbc26253ad5725818bdf06e452aa93",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 169,
+      "characters": 767,
+      "ocrSha256": "a16e79c68763f5b52573524142d8703dadc81da9af188f3eb576b064d4657cfe",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 170,
+      "characters": 948,
+      "ocrSha256": "1a356e8b0e9152a1f29332c4301b53c8efe90a9da19f2336b96f0b3fa615cdb0",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 171,
+      "characters": 565,
+      "ocrSha256": "84d247ae9f7dabf879aee18434911be7edd11d1d9acd80dd61886de19db00f24",
+      "topic": "Automatisme et technologie",
+      "visualOverview": true
+    },
+    {
+      "page": 172,
+      "characters": 958,
+      "ocrSha256": "c10a6b4f89687ee7b59b748301cdd7145d416de15356ee3e79d3c4da34a80294",
+      "topic": "Commandes et verrouillages",
+      "visualOverview": true
+    },
+    {
+      "page": 173,
+      "characters": 1385,
+      "ocrSha256": "22aae52cca3a45a2f66852b10a8c4a95072ad0ba164086041809046da19931a2",
+      "topic": "Commandes et verrouillages",
+      "visualOverview": true
+    },
+    {
+      "page": 174,
+      "characters": 1344,
+      "ocrSha256": "b53cb21e523b504020e2b7ce4261a0b5c9ccf22b1ce767d88dc97aab3dfff275",
+      "topic": "Commandes et verrouillages",
+      "visualOverview": true
+    },
+    {
+      "page": 175,
+      "characters": 935,
+      "ocrSha256": "1cb2885a194439cd91147cfdbf401ff6d4caf6dbf7d57b52839346cd0ac46259",
+      "topic": "Commandes et verrouillages",
+      "visualOverview": true
+    },
+    {
+      "page": 176,
+      "characters": 1246,
+      "ocrSha256": "dad3ca6df1adc76d73f342fe4c92ecc8aca777531c0522ee54f8582ecd52e329",
+      "topic": "Commandes et verrouillages",
+      "visualOverview": true
+    },
+    {
+      "page": 177,
+      "characters": 1019,
+      "ocrSha256": "e6e47ec0132299a2d0600dc0d5df1738cb0626cc6e2685ec768d08731d39debc",
+      "topic": "Commandes et verrouillages",
+      "visualOverview": true
+    },
+    {
+      "page": 178,
+      "characters": 1377,
+      "ocrSha256": "549a51492183195a712453163f712c2ae5f55d7577802a8349334cc0a39d80cc",
+      "topic": "Commandes et verrouillages",
+      "visualOverview": true
+    },
+    {
+      "page": 179,
+      "characters": 1059,
+      "ocrSha256": "c0b17389dfa4886eefb1fb51951ea004879b216daaeb8b76e0ff3a02ab4d4214",
+      "topic": "Commandes et verrouillages",
+      "visualOverview": true
+    },
+    {
+      "page": 180,
+      "characters": 1283,
+      "ocrSha256": "cff4b3b2c6cee8e4544b986efed15fa0528ac0ae25df496b12937b7edbe9e517",
+      "topic": "Commandes et verrouillages",
+      "visualOverview": true
+    },
+    {
+      "page": 181,
+      "characters": 1021,
+      "ocrSha256": "23b674229757a548b494c493101c1bdab2546d5a9d981a0534a80b8a33c34954",
+      "topic": "Commandes et verrouillages",
+      "visualOverview": true
+    },
+    {
+      "page": 182,
+      "characters": 570,
+      "ocrSha256": "3e084598a56e0679b31b1aa5b3e5f84ada279becf95c3b0842a45924d326ea0b",
+      "topic": "Commandes et verrouillages",
+      "visualOverview": true
+    },
+    {
+      "page": 183,
+      "characters": 1438,
+      "ocrSha256": "aa30958815f6f36f3dbc0a8e3898888c9fb526317292b445044a5956282d097b",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 184,
+      "characters": 1595,
+      "ocrSha256": "07839110de4734cd0cde9798a3e553d8c42dda5fe2160789e083bf7725409825",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 185,
+      "characters": 1754,
+      "ocrSha256": "2bf882ac7dfc4d49dbd38322662657a1a5c21a72bf174a0f147931132b83549b",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 186,
+      "characters": 1385,
+      "ocrSha256": "727e1a990f5dcee217c91436d9b14a5b5d23ce2f6bb08ab87acd915d9b19798e",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 187,
+      "characters": 798,
+      "ocrSha256": "fd18ff63c0cd82f5fae064a32559ae250e7650a80309e468e3540cf2374cfc00",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 188,
+      "characters": 902,
+      "ocrSha256": "03b06306b4222c539a756d4f2558644dca6ebe0ca8f60a48033110e22b48cb4a",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 189,
+      "characters": 587,
+      "ocrSha256": "d168cfc2336484f6e1a6d2e32bc85430ebb910356bdc7467fe9b12adc79cc891",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 190,
+      "characters": 1531,
+      "ocrSha256": "8bcea3fa229d725acfd202121c2a4caf52c53d4d2e4e5d26f3d1137b7daeb584",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 191,
+      "characters": 1067,
+      "ocrSha256": "e97dd02a8f992a860671c295fba982a369c33191b1a2a1cbf906ea932ee9d459",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 192,
+      "characters": 1445,
+      "ocrSha256": "039d075a542c84ecd13eb96a163b0677c54e4b17db31d0e5ce5054d39d5421be",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 193,
+      "characters": 957,
+      "ocrSha256": "9c37157fab8b6b3950e6c328380cebe7111d76c1b304629b19f10f113ed6a7ad",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 194,
+      "characters": 369,
+      "ocrSha256": "f6ade21b1d313d1357f2eb724322b574cb7bfe0cee7ea9104b339cb7d4ff9fd4",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 195,
+      "characters": 425,
+      "ocrSha256": "58cc64752b005bce55f092cbd6afdbf226461eeb8927aa72ea56529836ee612e",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 196,
+      "characters": 954,
+      "ocrSha256": "07779abff0f301ed8741bc6b4098226b24295db2f4b9d7cc95cec9ec49559078",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 197,
+      "characters": 670,
+      "ocrSha256": "e45cb827ab5a59fd61241f745691f4bd31148f3fed4c5966f699a557aead2189",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 198,
+      "characters": 1374,
+      "ocrSha256": "cedec53ac8ab33ccfe385e3599f6ebb89898e984209eaff56b326d3a402859aa",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 199,
+      "characters": 770,
+      "ocrSha256": "056630e6d42238aade7ccd5dd43878e35a8791f82fa20ecd01b4c197a877126e",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 200,
+      "characters": 1178,
+      "ocrSha256": "62bb675553ac4feab552e19a1d5b8899eb7f8c371376158f964f132ab0f91f82",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 201,
+      "characters": 1461,
+      "ocrSha256": "4fea1102d5b8cbe07dc996f0b7807e7f29aeaa2885374a62fa57239b79e01d8b",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 202,
+      "characters": 693,
+      "ocrSha256": "234e2b3f7411e4f136a0b8fdba1754c7663ac1f30be120c41b73f14eb31474e0",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 203,
+      "characters": 988,
+      "ocrSha256": "f36bdb394d50978eec7ebd6d7beab5478bdfa2c91d4c5d6c071c892ee0ab5769",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 204,
+      "characters": 765,
+      "ocrSha256": "13a66cafc3ae6015b8313b57368a32d0f00426c0ea5a84f392c6c15d7e36053b",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 205,
+      "characters": 584,
+      "ocrSha256": "8bb3d3071753abe17c2c3341336a32ba09d683e827022699b3cbca381d443553",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 206,
+      "characters": 1354,
+      "ocrSha256": "4bf71ef5f609ac2c015efe337ddb769b0b33e8e3e558df742b545d22e510daf6",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 207,
+      "characters": 1464,
+      "ocrSha256": "a145f19ec5784c2c5a2dd6a1d80cc81483bfa3c57e9bd9dc9fbc2a2b46fd9bb9",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 208,
+      "characters": 761,
+      "ocrSha256": "a48e33025e7cd3e09da4738a2ed0701585ccb738015d57bd95bc240029e37033",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 209,
+      "characters": 1056,
+      "ocrSha256": "f1b5493ec592c389b3107af6254a463652dd8c49c802a8966c87b4ee0815e3c8",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 210,
+      "characters": 613,
+      "ocrSha256": "6445a21bd2cacde7a7b7e688523ba344efd6f637d5925b296381d60557992080",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 211,
+      "characters": 636,
+      "ocrSha256": "59398ed3b7398c951868a22d210c8714acc114a9e0653fbb45b62aa47a6881da",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 212,
+      "characters": 1507,
+      "ocrSha256": "86a0bd0f97612a394f4f675d4bd662689f8850617aef648ac9b8fceb8121791e",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 213,
+      "characters": 1572,
+      "ocrSha256": "d7f4c1a5ceded032046104150d410c37093e0be5ed0cea60f599f8cb694fb460",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 214,
+      "characters": 702,
+      "ocrSha256": "845ed148cf04f5beba378bf92b771b07e0b3d1110691c50ac80a9abcd2abe08d",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 215,
+      "characters": 176,
+      "ocrSha256": "302aca3394b310613f8c91caf7df81ae9f6f0e12e0e2583c42a0a959a453f8b5",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 216,
+      "characters": 1302,
+      "ocrSha256": "ff4cd12fcbe2ed80f0454c76ac6dbed9bb849c7cd3f88ddc20630389f7889cd5",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 217,
+      "characters": 557,
+      "ocrSha256": "6d04032c3996e0ebfaad92c3fcf2c47c8f218f8fc228f95166ab9ebada2a053c",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 218,
+      "characters": 1295,
+      "ocrSha256": "68c6fcc7000fafec6587acb819225b6b1a91fb62b5096e8ae127e3a8f6a40369",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 219,
+      "characters": 1355,
+      "ocrSha256": "dd9d81043549f267b62fd22f8c4bd309c892b2006592c6584582266bc52fe6fb",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 220,
+      "characters": 815,
+      "ocrSha256": "bd280b6ef4e38d4d85e8e8c81f4a9f09e5c7dd6608d963b4bd1a8dc3517acfd7",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 221,
+      "characters": 693,
+      "ocrSha256": "684313bd607a7a6e56471f68fedcb67353a2b0efa7502474d7a2f5dde24702e6",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 222,
+      "characters": 1677,
+      "ocrSha256": "a17d653ba502510b42a10119757137f40129d9c38b2bcc7875e0afae78a3e19a",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 223,
+      "characters": 1325,
+      "ocrSha256": "a34563c7ff5b37aa92a64dc339e93f998399ce196a8989a0f73e1f17e688d684",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 224,
+      "characters": 532,
+      "ocrSha256": "2ab0a12ccf997baf9569cabf9ad92ccb9ea1ef8d5cbe880ce3a36c135775c634",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 225,
+      "characters": 932,
+      "ocrSha256": "026208a2a2d062cce008c05dd82db770dfff112ed455733a559d303fefcae5c6",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 226,
+      "characters": 1228,
+      "ocrSha256": "2109aa72c112ccb9ba0a5d8181f501f976e93de2dca5168f9e463a6e7f2c52f3",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 227,
+      "characters": 1424,
+      "ocrSha256": "567acafb644fc7ae4331bda4234a36cddf8823c5fcf4a3fd32ae2b97bc30e4c1",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 228,
+      "characters": 1138,
+      "ocrSha256": "533dc2f7d38819ca4229d651e7c91143765858d399bd5f2d60cfb2f3a5c53fa0",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 229,
+      "characters": 1005,
+      "ocrSha256": "91f5d0424cfd0019082932159280fdf3bc40417b37c6ef2805376297500b974c",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 230,
+      "characters": 1068,
+      "ocrSha256": "d621e528c9ce1fb8839f7894be721dfb3b59c33b8f20d9d28f561b5ee7a8f06f",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 231,
+      "characters": 1150,
+      "ocrSha256": "1f467a7cd4df663b3f62d9422e7e0e43f2985864785f3fd41e1d1a215e244491",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 232,
+      "characters": 1500,
+      "ocrSha256": "ea2476a81d048cd69bba69ca07ea5cfef05aa5e554caeb6f0f065a1a1cb7914e",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 233,
+      "characters": 553,
+      "ocrSha256": "1e2881967a3684427a31680619418e437a743b44265189a4e9e6d7f26a57df50",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 234,
+      "characters": 1660,
+      "ocrSha256": "69a6aa0bfc402148c818f2c84982f540054d15b15f59031808aa3998d8e03691",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 235,
+      "characters": 652,
+      "ocrSha256": "f92c7f86d22f94b28bce495d7dea7579e2a998e8b98c59aa08125df719df3a5a",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 236,
+      "characters": 1130,
+      "ocrSha256": "92690ce5283dbc2f19eb45ea297e48f2d8da5f503a38321923613f81dec97fa4",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 237,
+      "characters": 1073,
+      "ocrSha256": "9f4391f22a3272f632b79f573973c8fdab2916efff9f998e00d3e05ba62884a7",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 238,
+      "characters": 429,
+      "ocrSha256": "7b5bcf3c78f03efdfeac9975953afc8f04cc4db3c34b11ea62f59b282d1068f6",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 239,
+      "characters": 323,
+      "ocrSha256": "7cb4db5e46b1c9a1534c7c1a71dd477f88f3f3206c151cecfb6cdea7fec162a5",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 240,
+      "characters": 1975,
+      "ocrSha256": "51ffe32e4ad077cf73c7efff6adeaee4e28d0526dc1a440ba20746435c0b076d",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 241,
+      "characters": 667,
+      "ocrSha256": "9a31e28156e445375a50ead67be801f4989748410dffb00ded97f698644c5a6b",
+      "topic": "Moteurs asynchrones triphasés",
+      "visualOverview": true
+    },
+    {
+      "page": 242,
+      "characters": 1537,
+      "ocrSha256": "cb3c3788fe95da1bfaf72e29b79d4462c07cc19d03351e6710b1bdd6c0416d35",
+      "topic": "Moteur synchrone",
+      "visualOverview": true
+    },
+    {
+      "page": 243,
+      "characters": 1123,
+      "ocrSha256": "5b02eeed6f5198cb60fdb2098c0f2771138cc098ed7251d4b476df85232ee249",
+      "topic": "Moteur synchrone",
+      "visualOverview": true
+    },
+    {
+      "page": 244,
+      "characters": 607,
+      "ocrSha256": "2ea5ad425362914da11e8603ec0c8704228e38da2ca99e8e6d45839f065a9f36",
+      "topic": "Moteur synchrone",
+      "visualOverview": true
+    },
+    {
+      "page": 245,
+      "characters": 213,
+      "ocrSha256": "8f50d5455cb17fc148ceddab5a780b84ec2b73e01dc15e8347e4ee16c2895736",
+      "topic": "Moteur synchrone",
+      "visualOverview": true
+    },
+    {
+      "page": 246,
+      "characters": 1655,
+      "ocrSha256": "59b4b936a75155e6eaeb4e781617657ff088f8a753c0a252fab8503fe913d67b",
+      "topic": "Moteur synchrone",
+      "visualOverview": true
+    },
+    {
+      "page": 247,
+      "characters": 1862,
+      "ocrSha256": "9102fe1f19b4421f9335dbcb9c33caf8e56335b32814935973a9a141bf57bce0",
+      "topic": "Moteur asynchrone monophasé",
+      "visualOverview": true
+    },
+    {
+      "page": 248,
+      "characters": 1222,
+      "ocrSha256": "8250820be1827a7a0c8e077ee78b42f2464beeac43f06c086c41945676063319",
+      "topic": "Moteur asynchrone monophasé",
+      "visualOverview": true
+    },
+    {
+      "page": 249,
+      "characters": 900,
+      "ocrSha256": "5ea4de05b8da8ff7275b7c194931b07ae18a28d23829f2e904166aa98fbba969",
+      "topic": "Moteur asynchrone monophasé",
+      "visualOverview": true
+    },
+    {
+      "page": 250,
+      "characters": 1211,
+      "ocrSha256": "32a3f09ce14b210665e33edf2a021eecb7971c69421b24f26e5a9e9d245103b2",
+      "topic": "Moteur asynchrone monophasé",
+      "visualOverview": true
+    },
+    {
+      "page": 251,
+      "characters": 1695,
+      "ocrSha256": "725daf2c1bb1ac9d39fe08b1b6b417144b749782ae4b36349578f34f1c434201",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 252,
+      "characters": 1622,
+      "ocrSha256": "dcd0aa8b0ae6df7dae2abd3312b15a863af53dff2138160a9c3d18e4d1d05f6c",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 253,
+      "characters": 1670,
+      "ocrSha256": "642afc8cf936680b4355b9bfc06f8eed152d1ca02cc50758838a2863da7d1bea",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 254,
+      "characters": 995,
+      "ocrSha256": "e36df50c949a06e470cedbbd2b7b32b9717192115c10ffca0dc4b10d31922d61",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 255,
+      "characters": 1002,
+      "ocrSha256": "471fa2cfbadac4385b5606bde5beebdf00f686e83757d1371ed05c8ea91a421d",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 256,
+      "characters": 969,
+      "ocrSha256": "5ab33265290748b954fbd77753c34d43a05457af684a3642f5dfc4d4a5476a0b",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 257,
+      "characters": 574,
+      "ocrSha256": "e100c570967b4420c0723f086972af500a828a50a50bba5b339abd7e37bf8c16",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 258,
+      "characters": 762,
+      "ocrSha256": "8e7c239aba4fdcaf36a93a89eb733a12973ffc46919f4852f0e90b0dad0367d5",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 259,
+      "characters": 1581,
+      "ocrSha256": "ebe8e43d5c486f98d3f838dd30cd97ad24df5e3f2e8c2b8a4155d91a777517e9",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 260,
+      "characters": 842,
+      "ocrSha256": "99d8664aa4967b31d1ced84fd384bb7969396d087da8009ce420458b56b745e0",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 261,
+      "characters": 1816,
+      "ocrSha256": "cfa216c418d0e101dced1060b70d459e3e8496aa74677148ad55cf6abc467daf",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 262,
+      "characters": 877,
+      "ocrSha256": "4d4b469760140b51baed6c81be21150223252e76aa0e82559040755c9796111b",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 263,
+      "characters": 1733,
+      "ocrSha256": "b137f9d787ab1574139c5f6288e2be3d76c35f1566091e86fada0760b8875b64",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 264,
+      "characters": 622,
+      "ocrSha256": "e4dfcfb06bce70ebce6e80e8e4b00c990e8c19813c7919e560ebcd3519f419ad",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 265,
+      "characters": 1711,
+      "ocrSha256": "b13829c1e675ed32ae71f667d46c214b00b2139bcc5e164831b135548c360eab",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 266,
+      "characters": 728,
+      "ocrSha256": "70a0199493450a608b18ea13aabaf6805a57a184b1b4b0c016ba3fc45192154b",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 267,
+      "characters": 1726,
+      "ocrSha256": "bb4f924187a628969dad258aa8e342058f07e5b218ff6f0b69fda8e14ecc00e4",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 268,
+      "characters": 723,
+      "ocrSha256": "1b5388164fac86ca94e0e5bff2980f01941b0c8f202f67d72b0f8be5a9c13403",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 269,
+      "characters": 1446,
+      "ocrSha256": "ae8ebf99eb5bf8e1e0889fc8e740e54b324781b0260233dec0cfa06bb0487c86",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 270,
+      "characters": 1324,
+      "ocrSha256": "c2d044a40bcfa455bf940ed227550112ab374588454976e09db7ef611c3cd18e",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 271,
+      "characters": 649,
+      "ocrSha256": "c9d3702e9d1b4d66547dbbae27a280f4e39cc3c2d965e9bc0a981a93edb3dab9",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 272,
+      "characters": 507,
+      "ocrSha256": "ca549df1076a2729c21cba8dd6da2e19eca97f9fee912379c0ec4ad579e65cc3",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 273,
+      "characters": 968,
+      "ocrSha256": "13ff3ddad7af3843ceb50d1f5b7e5aae251d771ddfcc6b7bd3ca86725109d92d",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 274,
+      "characters": 723,
+      "ocrSha256": "7bfd7f292328825895f79ed684db7ddd23845073d4fd880966f6c19a93d8b726",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 275,
+      "characters": 1563,
+      "ocrSha256": "7c3afa752901cb41460976a5420b8424548f48ac8dde75ccd09adcd3b14db2ad",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 276,
+      "characters": 849,
+      "ocrSha256": "cf6e0e7c99beeaa5a4232443820ff4473f238c709847c54bf370f810c8c93a0e",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 277,
+      "characters": 1777,
+      "ocrSha256": "7e53f37e59b5277ca74747c13d4f1cbc41aa2e6799e833815a03619808aac9c4",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 278,
+      "characters": 828,
+      "ocrSha256": "f23c47ce5a68485464885a42f40acbd8d6fc9838cf9148995d6d65ee3c501670",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 279,
+      "characters": 1653,
+      "ocrSha256": "8606a38879f2151b8c546a81fca9623172e6db1686bc2c20309d299a67bf03f4",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 280,
+      "characters": 910,
+      "ocrSha256": "7abbf86d25924ebc4a1ea9257f4f5a1b33fdcb71bcb6f6166d4527445e64647a",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 281,
+      "characters": 1676,
+      "ocrSha256": "aa250f103b9edc800e594945ac7e30681e9d653d8f34cefc3cb85d324df60248",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 282,
+      "characters": 762,
+      "ocrSha256": "73da508700f4b59fd025426b914a1477d05151bc506f6f28ca648901af207574",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 283,
+      "characters": 1481,
+      "ocrSha256": "ab6ca50cd54198a7ff6727dc88fb9d8c9176e11045c6add7ae8a3f40f9786036",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 284,
+      "characters": 792,
+      "ocrSha256": "22bffc0b47f7f794586ee1ce2105f8b43db59c236ee1f141302d3e7c6955e536",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 285,
+      "characters": 1722,
+      "ocrSha256": "e04e443560b66aef1560b82b083aa5f27e8d6bc5137d2d8745e745867a95222d",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 286,
+      "characters": 1217,
+      "ocrSha256": "b4e8b6b414ea969224589717d86b6e4a95abd6dcd01cce1f7b0ba7e70121c53d",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 287,
+      "characters": 1454,
+      "ocrSha256": "305fc12d1fea07f70e076d18a75a4e4e299496f6d359158b88dc2956377353fd",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 288,
+      "characters": 859,
+      "ocrSha256": "2f23f7999bfdbfa6fe751f192c9f241f4b082027b5546a14f073f46ab3b34cb1",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 289,
+      "characters": 697,
+      "ocrSha256": "ba00be9b89803930b4efeb063bb48e8a577540077e068ebe2aa809252392554d",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 290,
+      "characters": 587,
+      "ocrSha256": "85ed8ad3afa5c911cfef1e02e1a2032082c5a1caf992364dc9e02400a13d5d8b",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 291,
+      "characters": 988,
+      "ocrSha256": "fc9fae365a97fca584a51392abdd09dadf4617f05e3fa6aa130ef2e2d0b3f073",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 292,
+      "characters": 731,
+      "ocrSha256": "3e47af950ff4004596f4d1ee2b267275b7754859b1fdeca2d9e63d3f3d24be1d",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 293,
+      "characters": 1591,
+      "ocrSha256": "39d0390efe3877e56da895a334eb4b1d29ba3bbfc2daaad1eda0c8fec01e55ac",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 294,
+      "characters": 716,
+      "ocrSha256": "0662a44b63e4e543165f145b13f747be9aa6062a389f207d678b91fab2cc6679",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 295,
+      "characters": 1748,
+      "ocrSha256": "042d8ff80e0cedb637a3056b667a5e3f5e658ad6482379c45bb8d0ddb626705c",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 296,
+      "characters": 653,
+      "ocrSha256": "915b473a0aed65ef0907dde7d60e8db509ada9ed0cbf81105860dcb3c73da656",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 297,
+      "characters": 1588,
+      "ocrSha256": "92a1db638d49997c9a656018b5acce2f7ae8d8a6899cec940a36776a8df3891d",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 298,
+      "characters": 1051,
+      "ocrSha256": "d279e049cddc35cef9f32d628ffb76099f88874cd4e5fdbfcfd1a17777f03195",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 299,
+      "characters": 1173,
+      "ocrSha256": "9033769daa5ac562858fd880260766b257dfbc7b278d8c8450c3d5324b4a442c",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 300,
+      "characters": 817,
+      "ocrSha256": "7118492c8ec0cae91efaa4e90127b82ba8fefa6458af78a5cd4f78fda9e7f7a5",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 301,
+      "characters": 1641,
+      "ocrSha256": "ad9f4a80dbadf69cc57b67482307b405bcf9eb7d73bd91caefdd85d2dc532daf",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 302,
+      "characters": 771,
+      "ocrSha256": "c1913ddbf678c4ebc2300f6611656c80d9f1056c0ae05018e6e2f086c1156dfd",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 303,
+      "characters": 1868,
+      "ocrSha256": "35056df76f620c1d727580281963967fa720c44ebad2a37f8294735ad61cf70d",
+      "topic": "Moteurs à courant continu",
+      "visualOverview": true
+    },
+    {
+      "page": 304,
+      "characters": 1037,
+      "ocrSha256": "e24a608972d2decc51f49f6ac8b760ba64ae762f5e19d0840708b59af75d63ff",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 305,
+      "characters": 1278,
+      "ocrSha256": "fa9a704dfeed7cd474bea88e299c70061fb53ba0d6ab5643d6bdda7fa6d2bd4b",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 306,
+      "characters": 366,
+      "ocrSha256": "fbb04169b9da0f9709d63d2adb6487cf0d4abafbb03b41fdaec995b3010949d9",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 307,
+      "characters": 980,
+      "ocrSha256": "415c5cd1e49991398cc64ce6f3ddc6a169deee05c4f96ea61c0588f8b8bc5116",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 308,
+      "characters": 241,
+      "ocrSha256": "33bd3fd2f257f6a9d9efb62d3fcb27c851c43887384a2f91c54f860378baba61",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 309,
+      "characters": 2081,
+      "ocrSha256": "25bfe2a2fd2e694656e365c110d02ab8cfe029fe4f669f419b80e7fc4c8b0f69",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 310,
+      "characters": 19,
+      "ocrSha256": "95e5ef4df8eb06d796daada9b97e528311efab80468e6e1bf0360b879ec07609",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 311,
+      "characters": 1325,
+      "ocrSha256": "abe52cb581b8d8809024b377964f5786c3d6261225aff5dfaa63edb7e77bbc39",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 312,
+      "characters": 340,
+      "ocrSha256": "09b9582ea08aa1909639f7a66c6dbd44e2f0307f5943a81c930bd185c310af49",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 313,
+      "characters": 2102,
+      "ocrSha256": "8eacded67af026d38a6e30d2b9d6dee90e726943b9a1e3bee4b5292c843a76ca",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 314,
+      "characters": 728,
+      "ocrSha256": "25f14c71a052c4de028f7c9ed4827e2cc7f3a3a0feb49209c89e33892622dcf9",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 315,
+      "characters": 1619,
+      "ocrSha256": "fb8365d128b49a9a99c5d7fa5c1e5c4943a80408304b25f69173ed4108b7f9d7",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 316,
+      "characters": 524,
+      "ocrSha256": "d4bb8a2c2dd1d132bcdfb744a67810c65a98cb96907c24e19892f7e735d86897",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 317,
+      "characters": 686,
+      "ocrSha256": "53b06e46dc83a926b8924701e4a8ceef7493feddf616952e91f478e375219c02",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 318,
+      "characters": 767,
+      "ocrSha256": "cf3dd82640ef4964fe4e712165f590aed81158b2b45ca95a38db4ea537fa128c",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 319,
+      "characters": 1636,
+      "ocrSha256": "a0cba2f5ed598c6fd6b596fa99e65f2d64b76a7090e1bfa2a345cad8696ea2e4",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 320,
+      "characters": 1100,
+      "ocrSha256": "26a531250e66436708609ecb9dfb1483a7fe9cdc100145efabebc46c345d4545",
+      "topic": "Exemples de séquences",
+      "visualOverview": true
+    },
+    {
+      "page": 321,
+      "characters": 1715,
+      "ocrSha256": "07e8f716bbd9833eae886629e351cc3e46264d826e4ed6955cf6bb26ee3ab719",
+      "topic": "Diagnostic",
+      "visualOverview": true
+    },
+    {
+      "page": 322,
+      "characters": 1782,
+      "ocrSha256": "0998a7d3ff187e065c480a21be25facc98d54b38865ce974e7e63eab2705a794",
+      "topic": "Diagnostic",
+      "visualOverview": true
+    },
+    {
+      "page": 323,
+      "characters": 1500,
+      "ocrSha256": "e3e3a7b1a7a18d0dc4c877ad89fdc8c5ae6c4719f84bea60d96bc63b70cb64ed",
+      "topic": "Diagnostic",
+      "visualOverview": true
+    },
+    {
+      "page": 324,
+      "characters": 1556,
+      "ocrSha256": "a0ebc0ce73e5d3c491adfa62c3bae7d48fbbfb08cbfd89bb96f5b7b9286603ed",
+      "topic": "Diagnostic",
+      "visualOverview": true
+    },
+    {
+      "page": 325,
+      "characters": 1518,
+      "ocrSha256": "79381d77a4256c87430c2c82b63b8b3003de0db7ceb6e57b32aff65752fe3ac5",
+      "topic": "Diagnostic",
+      "visualOverview": true
+    },
+    {
+      "page": 326,
+      "characters": 2028,
+      "ocrSha256": "1def8605c4371f097e4ad3ab360658588f5c5e8d9bba09d09c8b2d437ea9d655",
+      "topic": "Diagnostic",
+      "visualOverview": true
+    },
+    {
+      "page": 327,
+      "characters": 1304,
+      "ocrSha256": "865420fdbee87094a39eb48ebfe8e1bbe96fda1534e9ae096a073924b088c705",
+      "topic": "Diagnostic",
+      "visualOverview": true
+    },
+    {
+      "page": 328,
+      "characters": 13,
+      "ocrSha256": "10c549c6f6d6ceb106f685a8196c61c47b29b57e62c39877be95936ca9599143",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 329,
+      "characters": 1450,
+      "ocrSha256": "769c94555fb7b5494815ebd85f8b777912a6430e7f34c5e6b7ce4d2f97b88b65",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 330,
+      "characters": 1104,
+      "ocrSha256": "07db011470cff6128a2b8df47fb6c434364ea29cb229fe97d0fe24602bd468d6",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 331,
+      "characters": 987,
+      "ocrSha256": "307b173de3dbd3d305577ce708baf4819a1685e11cf07c9e3a2b2fdfdd1d9ed0",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 332,
+      "characters": 1571,
+      "ocrSha256": "391466306421b66ed42e73da287628e0de569aa656e7a33ff42af80e9c0f6cf9",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 333,
+      "characters": 1663,
+      "ocrSha256": "f3044e7709b459183c10e73b3530570593b8461e114cfd2f9f3e9a2a35451d4a",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 334,
+      "characters": 757,
+      "ocrSha256": "cf0398fe85dbeffb5e96d9c5975c84dde65a1d9e5483f2783786c69bb87f1f8a",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 335,
+      "characters": 315,
+      "ocrSha256": "6288592acfbdf118af113190b02ff23d63962e0434db49116a4dfbb136b6a490",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 336,
+      "characters": 915,
+      "ocrSha256": "29a25ce4ce46f08f93c41c867bec37b3b50c5f542790f18ec0261322253505cf",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 337,
+      "characters": 913,
+      "ocrSha256": "bc12c12ac858acf12465d4930f5bbbf87f7d05e530f3d8e1f95adba0f608273d",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 338,
+      "characters": 477,
+      "ocrSha256": "56b96cd21457fbbfba6d9a903028504f9ca3bfe5abb2426a338b1ff6d6d84e12",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 339,
+      "characters": 998,
+      "ocrSha256": "48ebf691c7c1a3cbb12bb14d716f2526fa3793e1f862d125222607c60e438504",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 340,
+      "characters": 953,
+      "ocrSha256": "a2ebee8dfaeb5cea8becbe6bf337fdda809ca93415f38413db5995d40c24a3f6",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 341,
+      "characters": 81,
+      "ocrSha256": "e3b721ed01306ebc27d6dd4c5629780d608f49152863a22bae8f6a33558eca90",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 342,
+      "characters": 779,
+      "ocrSha256": "cce17fb8a9e91748dc8bd389dc121ba8ee40651a5e3c41b65ca30ea02d45c1b0",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 343,
+      "characters": 1492,
+      "ocrSha256": "79aa054a450f4e00beaa653ffb0a3f38b05c3af691c5d9038498aa5bbaae5af3",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 344,
+      "characters": 232,
+      "ocrSha256": "0e8ccffa5925108b530a0753db5adac3369a00949ed5a0a4c8a069cd4573a4e2",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 345,
+      "characters": 1883,
+      "ocrSha256": "e889eee9003539c90c29df8b1d30db9cda694efd47370e90048ffd4b56657873",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 346,
+      "characters": 705,
+      "ocrSha256": "fe1ba87e39f4813892de35545c55128cb73c88a40f4a688f25a4b634e272211c",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 347,
+      "characters": 770,
+      "ocrSha256": "81c2464a09415d74d9e77173eccf4e91b7697d5fde3c218f6b3f9ed77af2a724",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 348,
+      "characters": 1439,
+      "ocrSha256": "ccdde19887e96fcd6809b7d12ca738ef4a1d4b6d9f610d178a22848474f20e17",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 349,
+      "characters": 698,
+      "ocrSha256": "923126c49c4e25ed27e9eb208d11523fdcfd1f87cd242eb814bb9634e45a2a3d",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 350,
+      "characters": 894,
+      "ocrSha256": "bb2628908bb0cd492d5cc484cd53d3b9a16433abeb8a3c4ea235ac4741b1e6a5",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 351,
+      "characters": 746,
+      "ocrSha256": "5d99afda1d515ec6dfe7c30fbfd3f1a093f89e856f569413b7f7fd7a3a8aeb62",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 352,
+      "characters": 1237,
+      "ocrSha256": "3f02e32fbcf148a9e5d688d1228c9ef1bae172f18f65bd9dc6441879ef53c3bd",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 353,
+      "characters": 1021,
+      "ocrSha256": "2d32cf80fb7637163739004f1c7f2f3397b7c0d009c524e643631203dd932522",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 354,
+      "characters": 1727,
+      "ocrSha256": "0773a258cfcea67731d68f740940a121793b4632d091a41bdbed531de877491e",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 355,
+      "characters": 922,
+      "ocrSha256": "54a63e23788b0a211c2b8b8e6a302ac981b64788486bcf94c794a5cc76076cb0",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 356,
+      "characters": 1610,
+      "ocrSha256": "b40694ca978f9772cd5affa79d86a4ca64530345cc716a9127b92ad248a5dd0b",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 357,
+      "characters": 1033,
+      "ocrSha256": "f49a4ab0e794bd6fc30ba1ed80eb7de9e304f08efbb63da61fd44c78d93f6abc",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 358,
+      "characters": 477,
+      "ocrSha256": "58821ae45ccb66f0a781e1fe3720d83523b272ee2e489fa261c5170ab55d912e",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 359,
+      "characters": 804,
+      "ocrSha256": "25a1b3a16cb13554caa2bcdc3e50c2215404db4b91c636b769a2dfb04a3aad0d",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 360,
+      "characters": 1851,
+      "ocrSha256": "3fbb702a495269c64948d4079fb9a7710a22e946ef75b318d5f9d23215d1a78c",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 361,
+      "characters": 1109,
+      "ocrSha256": "03e8e63fb925eeb8b13a93cfef50fb6b7933a4c50779199b4dadf97640639b1b",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 362,
+      "characters": 1461,
+      "ocrSha256": "014e1a7b947f7ccd5227f28e973ac80a9853da6041fbdc4399410f16c6c77615",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 363,
+      "characters": 931,
+      "ocrSha256": "1b6d2e7cb7ab57c1d975f8a6de634c789be473129c89411becf75058d869d77e",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 364,
+      "characters": 1864,
+      "ocrSha256": "bd84ac17e04e3d99644fd3a9561058841fa7aaddaa1197a66ca0cf6a925088ab",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 365,
+      "characters": 1318,
+      "ocrSha256": "344b517da051f3d2f86f160c50b0e147c6ac527623d42b839bcb88b2846486a6",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 366,
+      "characters": 801,
+      "ocrSha256": "b3c9ab3fea297e37b77c1166fbc3458088729391679d4a92963798738be68fc0",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 367,
+      "characters": 1431,
+      "ocrSha256": "265317b0a76fd6950dbd7d21e850495677447d5c3977eae33fab3a0a78927bb3",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 368,
+      "characters": 1036,
+      "ocrSha256": "3846a3427d0171384a9ef1cb0ce1c564b7aceb67fe506ef98c41e2d1d67e1718",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 369,
+      "characters": 1012,
+      "ocrSha256": "1b3f959f943c33c8b5647e81f37fe76a923f3965e41d97fb91e24b3c5d27147e",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 370,
+      "characters": 1057,
+      "ocrSha256": "90cfab46cda11d7385021af935f4485f3a6259a3a4870c7e2e03fec1279cd3ed",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 371,
+      "characters": 1553,
+      "ocrSha256": "0c253ef6386a29007812cc323edb07961f6fb072f4ab583e47eb9e4bfaa05aa5",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 372,
+      "characters": 1444,
+      "ocrSha256": "02fb77507a0a080bb2ee2e5c058d7da59191643e32423f221ff6820ea0dbc3f8",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 373,
+      "characters": 1302,
+      "ocrSha256": "65a505907d8ab4e4a5c025e123e021df1133b4e8e89496b26daa2504e48c0a37",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 374,
+      "characters": 1700,
+      "ocrSha256": "2bdbc8bf4fa8ceb91ad994ffb90f7f88fa52a2b3865b7bbd45d14400b126168f",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 375,
+      "characters": 1041,
+      "ocrSha256": "82f79a3a1a5eea54991ca7df2ff8ea90f57fb40a1773d0bb93bc9e347004ddb0",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 376,
+      "characters": 1092,
+      "ocrSha256": "bdb411a0c8b89709cc24585714831de4766f5fd772f53f7e9aa4cc50038ad3df",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 377,
+      "characters": 1186,
+      "ocrSha256": "35248b4810a7241ea63f1530c7c83c87898032e84d82193d76a0a59b80012272",
+      "topic": "Signalisation",
+      "visualOverview": true
+    },
+    {
+      "page": 378,
+      "characters": 7,
+      "ocrSha256": "5ef7949058c4b1f7787c82825f8161e3c0c761e40f1dca37b69bbde774ec2b26",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 379,
+      "characters": 1614,
+      "ocrSha256": "8e96f2a8970eae7770e9a397b2239d81f20604cad71a4a1ca4abc49e5b93f70f",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 380,
+      "characters": 1388,
+      "ocrSha256": "35d7e5291e4590e378d48be554e7de7ac692bad0316139fefcd8580d96e622e2",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 381,
+      "characters": 1362,
+      "ocrSha256": "43a4549afcf2c263a5676ca01ab4f8bf9151582f866ca32f331b7a00025297e6",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 382,
+      "characters": 1251,
+      "ocrSha256": "c217081558aa7cca1ddd0ceca7c4efdad3e838834c00a848ab4cb0a38ce87eeb",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 383,
+      "characters": 1089,
+      "ocrSha256": "320567a9c9e0a2e1ab9fb8b949405260661d514aed292f7e8222381d3528d809",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 384,
+      "characters": 1527,
+      "ocrSha256": "f8ae08d9a7df5d82c7edafb0afb553c6355e6d45270ad2a65ccebdb77c00a408",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 385,
+      "characters": 1081,
+      "ocrSha256": "dd6b4622c7c642078bc0bc609fbd9a77eda31ba060d6559d179eea470dea7c09",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 386,
+      "characters": 1594,
+      "ocrSha256": "6f7ef2228b133fbfc4f1c9a3111c73f93fb67333c584e2cf03387bf85dd9503a",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 387,
+      "characters": 1282,
+      "ocrSha256": "a3564175370e351711f2c96f5e691757505cf65faee6f69b34cc8bf50a72505e",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 388,
+      "characters": 972,
+      "ocrSha256": "7e06e0fde52fa43bc385ec167b0cec8bfa9144b1e393277ee562ed8c9efcd5fd",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 389,
+      "characters": 865,
+      "ocrSha256": "ee1ed9a3d119a310e978ea15234f09cb918554b8fd22ffef091c08b33734cc2d",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 390,
+      "characters": 1054,
+      "ocrSha256": "ca1a6c049692d6333e01ba383d04fc59b928285ab338d59646de322a0fe1e6eb",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 391,
+      "characters": 911,
+      "ocrSha256": "70526b84b5408142b38803719ce7d92bb1e231f113cf6b9634ce3493e624dc40",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 392,
+      "characters": 1451,
+      "ocrSha256": "34d21eb1534700bfb72c682bd213af808d2baa1a31f5c797b403ea97431174ab",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 393,
+      "characters": 1084,
+      "ocrSha256": "ca20a8f7982c48bd75db72a60733440a3290bed1452d4499a13ad60f044c8521",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 394,
+      "characters": 1069,
+      "ocrSha256": "799a33a235278e03edb009ebae2fa3b3376e4c0823815d6fd3436f4e3c923f97",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 395,
+      "characters": 937,
+      "ocrSha256": "79c4b1a0b3ae13aa2420c8ce3e23f06b363cdb8580a0a1fc9c2b05fc0718a95e",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 396,
+      "characters": 772,
+      "ocrSha256": "b6e98904aa77a8facefe1749ca36d30c737d4e1aee509cda27923b8df2e38ea5",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 397,
+      "characters": 848,
+      "ocrSha256": "54794a83914cda0ee85deeb491e1b4484f53e832839320531bdfbb3e6b6a01be",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 398,
+      "characters": 484,
+      "ocrSha256": "94671177f9051b055226f9367926683669fe356bae8ab612e3c337151a5bb346",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 399,
+      "characters": 747,
+      "ocrSha256": "4cffac428ec6da0b56f7ca0abcd2222fa00aef56396b6495a1f1f640e058ebc4",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 400,
+      "characters": 772,
+      "ocrSha256": "d2c8ae208629b7bd337c3d55af96135fe1129acd12500c5c30a544260a58a73f",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 401,
+      "characters": 689,
+      "ocrSha256": "a28e1debaa4ec64f559df1715a98a0268920936b08a3f3bf46d9359b9ffc9c99",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 402,
+      "characters": 782,
+      "ocrSha256": "4693ae587af210ff3145c3801ed22a92eb64f98babd64e0fc4f0fd2f4f6c0ed2",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 403,
+      "characters": 827,
+      "ocrSha256": "aea82ab55aaaad7fa442c8390d78fcb98549027c768c5f1ab0b7d770e2e15f0b",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 404,
+      "characters": 674,
+      "ocrSha256": "fa3af8a5e8418b675c09f57cb33efa0a648a104abf1f2c577ce4a6b0714693ae",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 405,
+      "characters": 595,
+      "ocrSha256": "30e556b2d0d56e9bf121312360f1909f0b753c231b414d9e9b5782ec111be9e1",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 406,
+      "characters": 1579,
+      "ocrSha256": "ed2607754098e9c244f6e04864c43c3023ad314c0e856cc1f0836b55a679baba",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 407,
+      "characters": 533,
+      "ocrSha256": "c8397a435af894c73129b58c968dd13fb952dc955aa1681117003eecee686d59",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 408,
+      "characters": 1082,
+      "ocrSha256": "8de9fe9b8a77ba66cbafd7cf1d3ca8c3498b8d9e56b7574c194238243dd3521f",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 409,
+      "characters": 767,
+      "ocrSha256": "31bcd32d29350cead2db5f0391ecf545439f38c64ac929d103eaf3679fc6ab62",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 410,
+      "characters": 713,
+      "ocrSha256": "99c6c3907062824fa7bb7b82dc6c0a816d7addf2bb038447813124961fcff6c8",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 411,
+      "characters": 856,
+      "ocrSha256": "c0c16a3338c0ebfcb9b55127be7863957e3e198bf9d003d621860403cde106f9",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 412,
+      "characters": 703,
+      "ocrSha256": "ad389446f3f6170114f82abc30b2fdf7907f15819ff7f4fd320007244b30d853",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 413,
+      "characters": 328,
+      "ocrSha256": "037cb31a519f7bbbf8a2d7cde950149ed3f961d554808bb9c187be3a5e5e5fdc",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 414,
+      "characters": 496,
+      "ocrSha256": "8ca6023c19227604ed979473bc9cb1c3d1f7c7a069fb7d54b0e8adb6796978fc",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 415,
+      "characters": 415,
+      "ocrSha256": "ef49a1e9e6241eb01cec862c6f5df4ccec773f0579112cb0bfc8f4dec66697a8",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 416,
+      "characters": 390,
+      "ocrSha256": "8000c4ab887bc22e09ae043a1b1947d2461262c9fb5ab19b80bf691c2f84d7da",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 417,
+      "characters": 418,
+      "ocrSha256": "a4d1d092cd69057b414f940cfe657b374e1f95d096603cfe8c2170e8a669aa58",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 418,
+      "characters": 1650,
+      "ocrSha256": "245b9ac959955ab3590c6b632bee0a451873e6893e7affa81e04e222b1776b23",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 419,
+      "characters": 835,
+      "ocrSha256": "aea684a9cf4e6ef589b22ccbf1bf9d47b582d03f3c3de1fb42725f0fbb129cb3",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 420,
+      "characters": 672,
+      "ocrSha256": "49c3bb52559e666d3a7fd5a6adde85de551e0b9b647b1ff96989839acb228ef4",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 421,
+      "characters": 170,
+      "ocrSha256": "974bb2e38a10391293c0533435777aa9c36abefef27b9d3a744781115dc6488f",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 422,
+      "characters": 320,
+      "ocrSha256": "395338a42e6a4e78199d7a8279d2aa72aad63945540b0c2e71ac556b840a465a",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 423,
+      "characters": 378,
+      "ocrSha256": "6d93bded7e89053138afdeff72d23f9e0af51e468536590ab13dbe1ae45b5e35",
+      "topic": "Logique combinatoire",
+      "visualOverview": true
+    },
+    {
+      "page": 424,
+      "characters": 1642,
+      "ocrSha256": "8c405e19eea8e1beb2769e98c0c99ad130f5b6eee0e3fde7aa79aad261541914",
+      "topic": "Logique séquentielle",
+      "visualOverview": true
+    },
+    {
+      "page": 425,
+      "characters": 1198,
+      "ocrSha256": "e70440499362e8ecccb02a7fd5baae52d16315a415dc4b2a971ab0cbef0991f0",
+      "topic": "Logique séquentielle",
+      "visualOverview": true
+    },
+    {
+      "page": 426,
+      "characters": 1375,
+      "ocrSha256": "6354471ae6adc30ace30d5e9052b817a7c7da9b609eda85f1ed912e6248788cc",
+      "topic": "Logique séquentielle",
+      "visualOverview": true
+    },
+    {
+      "page": 427,
+      "characters": 1111,
+      "ocrSha256": "bcd641bb729e2c0e8bd13e74d996befd28de910045f7f383a89495cd34621d23",
+      "topic": "Logique séquentielle",
+      "visualOverview": true
+    },
+    {
+      "page": 428,
+      "characters": 1373,
+      "ocrSha256": "79a7911714472df83b71f004332514448830e0d1b07e3f8d8310151cf2a15fd2",
+      "topic": "Logique séquentielle",
+      "visualOverview": true
+    },
+    {
+      "page": 429,
+      "characters": 1128,
+      "ocrSha256": "ef9f52be4a4d3e9a31b58d6f26f1ffbf3730124c6ad918858fba41999a11a1e2",
+      "topic": "Logique séquentielle",
+      "visualOverview": true
+    },
+    {
+      "page": 430,
+      "characters": 808,
+      "ocrSha256": "80a23cc969b3bfa3f9e0c85defbf93ad5d5d431332fe12454030bf509359f6bb",
+      "topic": "Logique séquentielle",
+      "visualOverview": true
+    },
+    {
+      "page": 431,
+      "characters": 1361,
+      "ocrSha256": "aa6ded8206a0767a5164147f57bff518d35d22307ba9bbd73786711c5c9cb909",
+      "topic": "Logique séquentielle",
+      "visualOverview": true
+    },
+    {
+      "page": 432,
+      "characters": 486,
+      "ocrSha256": "ea5d34e8454697f0b0502a8b3eed64404888b4255643d1768894d9bfb1e9ea76",
+      "topic": "Logique séquentielle",
+      "visualOverview": true
+    },
+    {
+      "page": 433,
+      "characters": 884,
+      "ocrSha256": "2691ff203b6fa092f31c9fc8481a3aca1a1c4e4a35a0a7d73a3f4fd08ba33fb5",
+      "topic": "Logique séquentielle",
+      "visualOverview": true
+    },
+    {
+      "page": 434,
+      "characters": 935,
+      "ocrSha256": "04f8f622d4d04c3b02e38554472d757da2412812d2cf7dfb2026779ba3ba5a4d",
+      "topic": "Logique séquentielle",
+      "visualOverview": true
+    },
+    {
+      "page": 435,
+      "characters": 554,
+      "ocrSha256": "ee2af2cf9214583361216a99a0f5eb1ef5d1925ad1ff58181c3ed3bfa936e23e",
+      "topic": "Logique séquentielle",
+      "visualOverview": true
+    },
+    {
+      "page": 436,
+      "characters": 433,
+      "ocrSha256": "4e44268fda10d48289680e13a7d72a1786648500cb2dcd2a7dbb7e7a1ba32c91",
+      "topic": "Logique séquentielle",
+      "visualOverview": true
+    },
+    {
+      "page": 437,
+      "characters": 983,
+      "ocrSha256": "856b966a0a5db81f8b4d057e2f3ccd6c17d2bef49f9a6a5e596ac21af8dfb52c",
+      "topic": "Index et dépôt légal",
+      "visualOverview": true
+    },
+    {
+      "page": 438,
+      "characters": 1210,
+      "ocrSha256": "f3bbabd12bbdb2b630ace28ebf3ad8ad7b13fc3df21e9c3105edf4c067564381",
+      "topic": "Index et dépôt légal",
+      "visualOverview": true
+    },
+    {
+      "page": 439,
+      "characters": 1133,
+      "ocrSha256": "2548d37aec02a45a73d2401148952d3abb865993ec44862dc17700832571c7b8",
+      "topic": "Index et dépôt légal",
+      "visualOverview": true
+    },
+    {
+      "page": 440,
+      "characters": 977,
+      "ocrSha256": "f51dbdf44aac85ba74b0fcacd21fbceb74664403a81589925fec99c94803e3c0",
+      "topic": "Index et dépôt légal",
+      "visualOverview": true
+    },
+    {
+      "page": 441,
+      "characters": 656,
+      "ocrSha256": "2a4980ded34be43fdbf88a228d3fb308caf7da10eed0ce34a2fd609a7cd52056",
+      "topic": "Index et dépôt légal",
+      "visualOverview": true
+    },
+    {
+      "page": 442,
+      "characters": 1119,
+      "ocrSha256": "d23c1c6630c572562a91c96a34dfb09f86bce56e2c3a9b60721ad62bcd6a93c8",
+      "topic": "Index et dépôt légal",
+      "visualOverview": true
+    },
+    {
+      "page": 443,
+      "characters": 969,
+      "ocrSha256": "7ed35d8343f44149a40cc72282651a0ab78b1e2bf2140bff1deabe490841e54c",
+      "topic": "Index et dépôt légal",
+      "visualOverview": true
+    },
+    {
+      "page": 444,
+      "characters": 888,
+      "ocrSha256": "bf51e53d03b024235267b5838217e74ee68155fb2a2fe895fdcafe7ed7eae574",
+      "topic": "Index et dépôt légal",
+      "visualOverview": true
+    },
+    {
+      "page": 445,
+      "characters": 728,
+      "ocrSha256": "a294739a6084a97cca9ae568c11ff28956b888b535049304bbd179ff46338883",
+      "topic": "Index et dépôt légal",
+      "visualOverview": true
+    },
+    {
+      "page": 446,
+      "characters": 579,
+      "ocrSha256": "d116a14ea4de87b59558368d92d796b74a5d946eba6a8cf6c73514ddcbb6a26a",
+      "topic": "Index et dépôt légal",
+      "visualOverview": true
+    },
+    {
+      "page": 447,
+      "characters": 117,
+      "ocrSha256": "407bfe8708789f8e7f7ee7b7f91f205c2768a6cd1c001f0811eade7817042859",
+      "topic": "Index et dépôt légal",
+      "visualOverview": true
+    }
+  ]
+}

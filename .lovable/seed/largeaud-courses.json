@@ -1,0 +1,860 @@
+[
+  {
+    "slug": "largeaud-representations",
+    "title": "Lecture de schémas : choisir la bonne représentation",
+    "summary": "Relier représentation fonctionnelle, unifilaire, multifilaire et implantation sans confondre leurs informations.",
+    "level": "Intermédiaire",
+    "category": "installations",
+    "minutes": 25,
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Définir la question",
+        "paragraphs": [
+          "Un schéma de principe explique les relations électriques et le fonctionnement ; un plan d’implantation localise les éléments. Les distances graphiques d’un schéma de principe ne sont pas des longueurs de câble.",
+          "La représentation unifilaire résume un ensemble de conducteurs. La représentation multifilaire distingue leurs trajets électriques ; elle ne fournit pas automatiquement le chemin physique."
+        ]
+      },
+      {
+        "heading": "Retrouver un même appareil",
+        "paragraphs": [
+          "La bobine et les contacts d’un contacteur peuvent être dessinés à des endroits différents. Leur repère commun et les renvois permettent de reconstruire la fonction.",
+          "Une nomenclature relie le repère à la désignation ; une notice précise la référence exacte et les bornes disponibles."
+        ]
+      },
+      {
+        "heading": "Suivre un circuit",
+        "paragraphs": [
+          "Identifier alimentation, protection, commande et récepteur. Lire les connexions explicites plutôt que la seule proximité des symboles.",
+          "La distinction entre croisement et connexion doit être claire dans la convention du dossier ; un trait qui croise un autre ne suffit pas à démontrer une liaison."
+        ]
+      },
+      {
+        "heading": "Compléter le dossier",
+        "paragraphs": [
+          "Conserver la légende, les renvois, les bornes et la version du document. Un dessin lisible mais sans tension ou référence ne permet pas de préparer une intervention.",
+          "La vérification d’un schéma ne remplace ni la notice ni le contrôle de l’installation réelle."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Distance sur le dessin",
+        "statement": "Deux appareils sont éloignés de 8 cm sur un schéma de principe. Peut-on en déduire 8 m de câble ?",
+        "solution": [
+          "Non : sans plan à l’échelle ni cheminement, cette distance ne donne aucun métrage.",
+          "Demander le plan d’implantation et le parcours réel."
+        ]
+      },
+      {
+        "title": "Appareil dispersé",
+        "statement": "Une bobine K1 et un contact K1 sont sur deux folios. Sont-ils nécessairement deux appareils ?",
+        "solution": [
+          "Non : le repère commun peut désigner les parties d’un même appareil.",
+          "Vérifier les renvois et la nomenclature avant de conclure."
+        ]
+      }
+    ],
+    "references": [
+      "Hubert Largeaud, Le schéma électrique, Eyrolles, troisième édition revue et corrigée ; exemplaire fourni, dépôt légal février 1991, 447 pages PDF.",
+      "Repères de lecture : pages PDF 12–28, 34–42. Pagination du fichier, distincte des numéros imprimés."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une autorisation de travaux ; aucune manipulation sous tension n’est demandée.",
+      "Le livre possède un dépôt légal de février 1991 : ses anciennes normes, exceptions au conducteur de protection et tableaux de calibres ne sont pas transposés dans les calculs.",
+      "L’applicabilité en Côte d’Ivoire dépend du référentiel, du site et des notices actuelles ; une représentation logique ne prouve pas la sécurité électrique ou la sécurité machine."
+    ]
+  },
+  {
+    "slug": "largeaud-contacts-repos",
+    "title": "Contacts au repos : lire avant de simuler",
+    "summary": "Distinguer contact normalement ouvert, normalement fermé et état mécanique déclaré.",
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Fixer l’état de référence",
+        "paragraphs": [
+          "Dans la convention du livre, les bobines sont représentées désexcitées. Un contact normalement ouvert est ouvert dans cet état ; un contact normalement fermé y est fermé.",
+          "Pour un capteur, préciser la position mécanique, la pression ou la température de référence. Un état de procédé ne se devine pas à partir de la seule forme du contact."
+        ]
+      },
+      {
+        "heading": "Distinguer repère et fonction",
+        "paragraphs": [
+          "Les repères de contacts 13–14 et 21–22 sont des exemples usuels de fermeture et d’ouverture dans la convention étudiée ; ils restent à vérifier sur la notice de l’appareil exact.",
+          "Les bornes A1–A2 repèrent une bobine ; elles ne prouvent ni sa tension nominale ni une polarité universelle."
+        ]
+      },
+      {
+        "heading": "Faire une table d’états",
+        "paragraphs": [
+          "Lister état de la bobine, état du contact et alimentation du récepteur séparément. Une bobine excitée change ses contacts associés selon leur fonction.",
+          "Un contact fermé n’assure un courant que si le reste du chemin et l’alimentation le permettent."
+        ]
+      },
+      {
+        "heading": "Ne pas confondre sécurité et symbole",
+        "paragraphs": [
+          "Un contact dessiné fermé ne prouve pas son aptitude à une fonction de sécurité. Catégorie, surveillance et défauts doivent être étudiés avec les notices.",
+          "Les appareils bistables et les contacts actionnés demandent une indication complémentaire de leur état."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Bobine désexcitée",
+        "statement": "K1 est désexcité. Son contact NO alimente-t-il une lampe dans un circuit par ailleurs complet ?",
+        "solution": [
+          "Non : le contact NO est ouvert dans l’état de référence.",
+          "Son éventuelle fermeture exige l’excitation de K1, sans préjuger des défauts réels."
+        ]
+      },
+      {
+        "title": "Bornes de bobine",
+        "statement": "Un schéma donne seulement A1 et A2. Peut-on commander une bobine 230 V ?",
+        "solution": [
+          "Non : ces repères ne spécifient pas la tension nominale.",
+          "Vérifier référence, tension, fréquence ou polarité dans la notice."
+        ]
+      }
+    ],
+    "references": [
+      "Hubert Largeaud, Le schéma électrique, Eyrolles, troisième édition revue et corrigée ; exemplaire fourni, dépôt légal février 1991, 447 pages PDF.",
+      "Repères de lecture : pages PDF 35–47. Pagination du fichier, distincte des numéros imprimés."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une autorisation de travaux ; aucune manipulation sous tension n’est demandée.",
+      "Le livre possède un dépôt légal de février 1991 : ses anciennes normes, exceptions au conducteur de protection et tableaux de calibres ne sont pas transposés dans les calculs.",
+      "L’applicabilité en Côte d’Ivoire dépend du référentiel, du site et des notices actuelles ; une représentation logique ne prouve pas la sécurité électrique ou la sécurité machine."
+    ]
+  },
+  {
+    "slug": "largeaud-conducteurs-bornes",
+    "title": "Repérage : relier conducteur, appareil et borne",
+    "summary": "Construire une liste de liaisons intelligible à partir d’un schéma documenté.",
+    "level": "Intermédiaire",
+    "category": "installations",
+    "minutes": 25,
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Séparer les identifiants",
+        "paragraphs": [
+          "Le repère de l’appareil, le nom de la borne et l’identifiant du conducteur répondent à trois questions différentes. K1, A1 et W12 ne sont pas interchangeables.",
+          "Un bornier X1 doit être distingué de sa borne X1:3 ; l’identification évite de confondre plusieurs connexions d’un même ensemble."
+        ]
+      },
+      {
+        "heading": "Lire tenant et aboutissant",
+        "paragraphs": [
+          "Une liste de liaisons contient origine, borne de départ, destination, borne d’arrivée et rôle électrique. Le repérage indépendant d’un conducteur exige un tableau de correspondance.",
+          "Un repérage aux deux extrémités reste compréhensible après déconnexion ; aucune reconnexion ne se décide uniquement à partir d’une couleur."
+        ]
+      },
+      {
+        "heading": "Contrôler les informations",
+        "paragraphs": [
+          "Vérifier la concordance avec le schéma, les références et les notices. Des noms de bornes plausibles ne démontrent pas leur existence sur l’appareil exact.",
+          "Conserver les rôles L1, L2, L3, N et PE distincts. Un numéro de fil ne transforme pas le neutre en conducteur de protection."
+        ]
+      },
+      {
+        "heading": "Gérer une modification",
+        "paragraphs": [
+          "Mettre à jour simultanément liste des liaisons, schéma et repérage physique vérifié. Conserver la version antérieure pour comprendre l’évolution.",
+          "Le dossier sert à préparer une intervention hors tension selon la procédure applicable ; il n’autorise pas une manipulation."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Liaison documentée",
+        "statement": "La liaison W12 va de X1:3 à K1:A1. Quelles sont ses deux extrémités ?",
+        "solution": [
+          "Origine : borne 3 du bornier X1 ; destination : borne A1 de K1.",
+          "Le rôle électrique et la référence de K1 restent à vérifier."
+        ]
+      },
+      {
+        "title": "Repère incomplet",
+        "statement": "Une ligne indique seulement « X1 vers K1 ». Est-elle suffisante ?",
+        "solution": [
+          "Non : les bornes de départ et d’arrivée ne sont pas identifiées.",
+          "Compléter les extrémités et le rôle à partir du schéma et des notices."
+        ]
+      }
+    ],
+    "references": [
+      "Hubert Largeaud, Le schéma électrique, Eyrolles, troisième édition revue et corrigée ; exemplaire fourni, dépôt légal février 1991, 447 pages PDF.",
+      "Repères de lecture : pages PDF 37–50. Pagination du fichier, distincte des numéros imprimés."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une autorisation de travaux ; aucune manipulation sous tension n’est demandée.",
+      "Le livre possède un dépôt légal de février 1991 : ses anciennes normes, exceptions au conducteur de protection et tableaux de calibres ne sont pas transposés dans les calculs.",
+      "L’applicabilité en Côte d’Ivoire dépend du référentiel, du site et des notices actuelles ; une représentation logique ne prouve pas la sécurité électrique ou la sécurité machine."
+    ]
+  },
+  {
+    "slug": "largeaud-chauffage-allures",
+    "title": "Résistances chauffantes : comparer les allures",
+    "summary": "Calculer les effets d’un branchement série ou parallèle dans un modèle résistif déclaré.",
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Déclarer le modèle",
+        "paragraphs": [
+          "On suppose des résistances constantes, une tension efficace stable et des éléments prévus pour les tensions appliquées. La puissance dissipée est P = U²/R.",
+          "Un élément réel peut changer de résistance avec la température ; le modèle ne dimensionne pas la régulation thermique."
+        ]
+      },
+      {
+        "heading": "Deux éléments identiques",
+        "paragraphs": [
+          "Avec deux résistances R en série sous U, la résistance totale vaut 2R et la puissance totale U²/(2R). Chaque élément reçoit U/2 dans ce modèle.",
+          "En parallèle, chaque résistance reçoit U ; la puissance totale vaut 2U²/R. À tension identique, elle est quatre fois celle du montage série."
+        ]
+      },
+      {
+        "heading": "Éléments différents",
+        "paragraphs": [
+          "À tension égale, la résistance la plus faible dissipe le plus de puissance. En série, le même courant traverse les éléments et la tension se partage selon leur résistance.",
+          "Il faut distinguer puissance d’un élément et puissance totale avant de comparer les allures."
+        ]
+      },
+      {
+        "heading": "Contrôler les limites",
+        "paragraphs": [
+          "Le commutateur, les protections, les échauffements et les tensions nominales doivent être vérifiés séparément. La puissance calculée n’est pas une température obtenue.",
+          "Un thermostat de régulation ne remplace pas automatiquement un dispositif de limitation thermique indépendant."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Deux résistances fictives",
+        "statement": "Deux résistances de 100 Ω fonctionnent sous 200 V. Comparer la puissance totale en série et en parallèle.",
+        "solution": [
+          "Série : Rtotal = 200 Ω, Ptotal = 200²/200 = 200 W.",
+          "Parallèle : chaque élément dissipe 200²/100 = 400 W, soit 800 W au total."
+        ]
+      },
+      {
+        "title": "Résistances différentes",
+        "statement": "Deux éléments de 100 Ω et 200 Ω reçoivent chacun 200 V. Quel est le plus puissant ?",
+        "solution": [
+          "L’élément de 100 Ω dissipe 400 W ; celui de 200 Ω dissipe 200 W.",
+          "À tension égale, la résistance la plus faible dissipe la puissance la plus élevée."
+        ]
+      }
+    ],
+    "references": [
+      "Hubert Largeaud, Le schéma électrique, Eyrolles, troisième édition revue et corrigée ; exemplaire fourni, dépôt légal février 1991, 447 pages PDF.",
+      "Repères de lecture : pages PDF 112–115. Pagination du fichier, distincte des numéros imprimés."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une autorisation de travaux ; aucune manipulation sous tension n’est demandée.",
+      "Le livre possède un dépôt légal de février 1991 : ses anciennes normes, exceptions au conducteur de protection et tableaux de calibres ne sont pas transposés dans les calculs.",
+      "L’applicabilité en Côte d’Ivoire dépend du référentiel, du site et des notices actuelles ; une représentation logique ne prouve pas la sécurité électrique ou la sécurité machine."
+    ]
+  },
+  {
+    "slug": "largeaud-alimentation-commande",
+    "title": "Commande et puissance : alimentations et dépendances",
+    "summary": "Lire les sources d’énergie et ne pas assimiler séparation fonctionnelle et isolation électrique.",
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Séparer les fonctions",
+        "paragraphs": [
+          "La commande transmet les ordres ; la puissance alimente les récepteurs. La bobine et les contacts de puissance peuvent appartenir au même contacteur.",
+          "Contrairement à une généralisation du livre, cette séparation fonctionnelle ne prouve pas des sources indépendantes ou une isolation galvanique. Le schéma réel doit les démontrer."
+        ]
+      },
+      {
+        "heading": "Identifier la source",
+        "paragraphs": [
+          "Lire tension, nature alternative ou continue et protections de la commande. Un transformateur peut adapter une tension, mais une simple valeur basse ne démontre pas une TBTS conforme.",
+          "Une batterie peut maintenir la commande quand le secteur disparaît ; son autonomie et ses protections restent des données propres à l’installation."
+        ]
+      },
+      {
+        "heading": "Décrire la perte d’énergie",
+        "paragraphs": [
+          "Une commande secourue peut rester active alors que la puissance est absente. Inversement, une puissance disponible ne signifie pas que les organes de commande sont alimentés.",
+          "Écrire les états séparément pour chaque source et chaque récepteur, puis le comportement au retour de l’énergie."
+        ]
+      },
+      {
+        "heading": "Préparer le dossier",
+        "paragraphs": [
+          "Recenser toutes les sources, y compris externes et secourues. La coupure d’une source ne garantit pas l’absence de toutes les tensions.",
+          "Ne pas proposer de montage de chargeur de batterie à partir d’un schéma ancien ; utiliser une solution documentée."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Commande secourue",
+        "statement": "La batterie maintient la commande mais le secteur du moteur disparaît. Le moteur reste-t-il nécessairement alimenté ?",
+        "solution": [
+          "Non : la disponibilité de la commande ne prouve pas celle de la puissance.",
+          "Vérifier chaque source et son récepteur séparément."
+        ]
+      },
+      {
+        "title": "Séparation fonctionnelle",
+        "statement": "Le dessin présente deux zones « commande » et « puissance ». Cela prouve-t-il une isolation galvanique ?",
+        "solution": [
+          "Non : la disposition graphique n’établit pas l’isolation électrique.",
+          "Lire les liaisons et les caractéristiques des composants."
+        ]
+      }
+    ],
+    "references": [
+      "Hubert Largeaud, Le schéma électrique, Eyrolles, troisième édition revue et corrigée ; exemplaire fourni, dépôt légal février 1991, 447 pages PDF.",
+      "Repères de lecture : pages PDF 136–141. Pagination du fichier, distincte des numéros imprimés."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une autorisation de travaux ; aucune manipulation sous tension n’est demandée.",
+      "Le livre possède un dépôt légal de février 1991 : ses anciennes normes, exceptions au conducteur de protection et tableaux de calibres ne sont pas transposés dans les calculs.",
+      "L’applicabilité en Côte d’Ivoire dépend du référentiel, du site et des notices actuelles ; une représentation logique ne prouve pas la sécurité électrique ou la sécurité machine."
+    ]
+  },
+  {
+    "slug": "largeaud-signalisation-etat",
+    "title": "Signalisation : distinguer ordre, état et défaut",
+    "summary": "Interpréter les voyants et construire une description d’alarme sans fausse assurance.",
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Nommer ce qui est observé",
+        "paragraphs": [
+          "Un voyant raccordé à la commande d’une bobine indique une alimentation ou un ordre, pas nécessairement la rotation d’un moteur.",
+          "Un retour auxiliaire renseigne l’état de l’appareil auquel il est lié ; une information du procédé demande un capteur approprié."
+        ]
+      },
+      {
+        "heading": "Décrire la chaîne",
+        "paragraphs": [
+          "Identifier événement, contact de détection, traitement, voyant ou avertisseur. La source d’alimentation de la signalisation fait partie de la chaîne.",
+          "Un voyant éteint peut signifier état normal, perte d’alimentation, fil interrompu ou lampe défectueuse selon l’architecture."
+        ]
+      },
+      {
+        "heading": "Distinguer acquittement et disparition",
+        "paragraphs": [
+          "L’acquittement confirme la prise en compte d’une alarme ; il ne supprime pas nécessairement sa cause. Le retour à l’état normal doit être décrit séparément.",
+          "Une mémorisation conserve l’information après disparition de l’événement selon une règle explicite."
+        ]
+      },
+      {
+        "heading": "Vérifier la portée",
+        "paragraphs": [
+          "Décrire une couleur ou un texte ne garantit pas la conformité d’une signalisation. Les règles applicables, l’environnement et la notice déterminent le choix.",
+          "Une alarme pédagogique n’est pas un système de sécurité incendie ou une fonction de sécurité machine certifiée."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Voyant de bobine",
+        "statement": "Un voyant est alimenté en parallèle avec la bobine K1. Prouve-t-il que le moteur tourne ?",
+        "solution": [
+          "Non : il renseigne l’alimentation de la commande, pas la rotation réelle.",
+          "Un retour de procédé adapté serait nécessaire pour confirmer la rotation."
+        ]
+      },
+      {
+        "title": "Alarme acquittée",
+        "statement": "L’opérateur acquitte une alarme mais le capteur reste en défaut. La cause a-t-elle disparu ?",
+        "solution": [
+          "Non : acquittement et disparition du défaut sont deux événements distincts.",
+          "Conserver une indication adaptée à la règle d’alarme déclarée."
+        ]
+      }
+    ],
+    "references": [
+      "Hubert Largeaud, Le schéma électrique, Eyrolles, troisième édition revue et corrigée ; exemplaire fourni, dépôt légal février 1991, 447 pages PDF.",
+      "Repères de lecture : pages PDF 338–341. Pagination du fichier, distincte des numéros imprimés."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une autorisation de travaux ; aucune manipulation sous tension n’est demandée.",
+      "Le livre possède un dépôt légal de février 1991 : ses anciennes normes, exceptions au conducteur de protection et tableaux de calibres ne sont pas transposés dans les calculs.",
+      "L’applicabilité en Côte d’Ivoire dépend du référentiel, du site et des notices actuelles ; une représentation logique ne prouve pas la sécurité électrique ou la sécurité machine."
+    ]
+  },
+  {
+    "slug": "largeaud-karnaugh",
+    "title": "Logique combinatoire : tables de vérité et Karnaugh",
+    "summary": "Passer d’une règle d’autorisation à une équation sans perdre de cas d’entrée.",
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Définir les variables",
+        "paragraphs": [
+          "Une variable binaire vaut 0 ou 1 selon une convention déclarée. Une sortie combinatoire dépend des entrées présentes, sans mémoire d’un état antérieur.",
+          "Avec n entrées binaires indépendantes, la table de vérité contient 2^n combinaisons. Décrire le sens de chaque entrée avant l’équation."
+        ]
+      },
+      {
+        "heading": "Organiser le tableau",
+        "paragraphs": [
+          "Un tableau de Karnaugh réorganise la table de vérité. Dans l’ordre 00, 01, 11, 10, deux colonnes voisines ne changent qu’une variable.",
+          "Les bords opposés sont aussi adjacents. Un groupe rectangulaire contient un nombre de cases puissance de deux, sans englober une case contradictoire."
+        ]
+      },
+      {
+        "heading": "Simplifier et vérifier",
+        "paragraphs": [
+          "Regrouper les 1 permet d’écrire une somme de produits des variables qui restent constantes dans chaque groupe. Une case peut servir à plusieurs groupes.",
+          "Comparer la sortie simplifiée à la table complète ; une simplification algébrique ne démontre pas l’absence d’aléas de commutation."
+        ]
+      },
+      {
+        "heading": "Distinguer logique et sécurité",
+        "paragraphs": [
+          "Les délais, défauts de capteurs et caractéristiques des organes ne figurent pas dans une table binaire idéale. Une équation correcte n’est pas une validation de sécurité.",
+          "Ne pas classer une combinaison comme indifférente sans justification réelle : elle pourrait survenir en fonctionnement ou en défaut."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Autorisation fictive",
+        "statement": "La sortie vaut 1 seulement si A = 1 et B = 1. Donner les sorties pour 00, 01, 10, 11.",
+        "solution": [
+          "Les sorties sont respectivement 0, 0, 0, 1. L’équation est S = A ET B.",
+          "Les quatre combinaisons sont conservées, sans état indifférent inventé."
+        ]
+      },
+      {
+        "title": "Simplification fictive",
+        "statement": "S = (A ET B) OU (A ET NON B). Simplifier.",
+        "solution": [
+          "S = A ET (B OU NON B) = A.",
+          "Pour A = 0, S = 0 ; pour A = 1, S = 1 quelle que soit B."
+        ]
+      }
+    ],
+    "references": [
+      "Hubert Largeaud, Le schéma électrique, Eyrolles, troisième édition revue et corrigée ; exemplaire fourni, dépôt légal février 1991, 447 pages PDF.",
+      "Repères de lecture : pages PDF 390–394. Pagination du fichier, distincte des numéros imprimés."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une autorisation de travaux ; aucune manipulation sous tension n’est demandée.",
+      "Le livre possède un dépôt légal de février 1991 : ses anciennes normes, exceptions au conducteur de protection et tableaux de calibres ne sont pas transposés dans les calculs.",
+      "L’applicabilité en Côte d’Ivoire dépend du référentiel, du site et des notices actuelles ; une représentation logique ne prouve pas la sécurité électrique ou la sécurité machine."
+    ]
+  },
+  {
+    "slug": "largeaud-lecture-historique",
+    "title": "Schémas anciens : apprendre sans transposer les prescriptions",
+    "summary": "Repérer les conventions historiques et les points qui exigent une vérification actuelle.",
+    "level": "Intermédiaire",
+    "category": "installations",
+    "minutes": 25,
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Identifier l’édition",
+        "paragraphs": [
+          "L’exemplaire porte un dépôt légal de février 1991 et utilise des références normatives de son époque. La mention « en vigueur » est à lire dans ce contexte historique.",
+          "La qualité pédagogique d’un schéma de principe ne garantit pas l’actualité de son tableau de protection."
+        ]
+      },
+      {
+        "heading": "Écarter les exceptions anciennes",
+        "paragraphs": [
+          "Le livre présente des exceptions au conducteur de protection dans certains locaux secs. Elles ne sont pas enseignées ici comme une solution à reproduire.",
+          "Les généralisations sur les sections identiques, les limites de récepteurs et les calibres doivent être confrontées au référentiel actuel, au mode de pose et au matériel réel."
+        ]
+      },
+      {
+        "heading": "Lire le neutre et le PE",
+        "paragraphs": [
+          "Neutre, phase et conducteur de protection ont des fonctions différentes. Une règle de protection du neutre ne se résume pas à une phrase isolée sur son interruption.",
+          "La coupure, le sectionnement et la continuité du conducteur de protection demandent une étude explicite selon le réseau et les appareils."
+        ]
+      },
+      {
+        "heading": "Utiliser les deux sources",
+        "paragraphs": [
+          "Le guide Schneider 2019 est lui aussi daté et limité au résidentiel. Il ne transforme pas le livre ancien en référentiel actuel.",
+          "Retenir les principes de lecture et documenter les vérifications nécessaires, sans modifier automatiquement les calculatrices ni conclure à la conformité."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Exception au PE",
+        "statement": "Un livre de 1991 autorise un circuit sans PE dans un local sec. Peut-on la proposer comme prescription actuelle ?",
+        "solution": [
+          "Non : cette exception historique ne constitue pas une prescription actuelle vérifiée.",
+          "Examiner le référentiel applicable et l’installation avec un professionnel qualifié."
+        ]
+      },
+      {
+        "title": "Calibre isolé",
+        "statement": "Un tableau ancien donne un calibre pour une section. Cela suffit-il pour choisir un câble industriel ?",
+        "solution": [
+          "Non : mode de pose, température, groupement, chute de tension et court-circuit restent notamment à vérifier.",
+          "Le tableau ancien ne remplace pas les sources applicables et les notices."
+        ]
+      }
+    ],
+    "references": [
+      "Hubert Largeaud, Le schéma électrique, Eyrolles, troisième édition revue et corrigée ; exemplaire fourni, dépôt légal février 1991, 447 pages PDF.",
+      "Repères de lecture : pages PDF 54–58, 447. Pagination du fichier, distincte des numéros imprimés."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une autorisation de travaux ; aucune manipulation sous tension n’est demandée.",
+      "Le livre possède un dépôt légal de février 1991 : ses anciennes normes, exceptions au conducteur de protection et tableaux de calibres ne sont pas transposés dans les calculs.",
+      "L’applicabilité en Côte d’Ivoire dépend du référentiel, du site et des notices actuelles ; une représentation logique ne prouve pas la sécurité électrique ou la sécurité machine."
+    ]
+  },
+  {
+    "slug": "largeaud-auto-maintien",
+    "title": "Auto-maintien : arrêt prioritaire et retour d’énergie",
+    "summary": "Suivre la mémoire d’une commande à boutons poussoirs dans un modèle logique explicitement défini.",
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Définir la commande",
+        "paragraphs": [
+          "Dans le montage étudié, le bouton marche NO est en parallèle avec un contact NO de K1 ; le bouton arrêt NF est en série avec cet ensemble.",
+          "L’appui marche excite K1 ; son contact maintient ensuite la commande quand marche est relâché."
+        ]
+      },
+      {
+        "heading": "Lire la priorité",
+        "paragraphs": [
+          "Si marche et arrêt sont actionnés ensemble, l’ouverture du contact arrêt interrompt la chaîne. C’est une priorité à l’arrêt dans ce modèle.",
+          "Le livre montre aussi un montage à marche prioritaire ; il ne faut pas déduire la priorité des seuls noms des boutons."
+        ]
+      },
+      {
+        "heading": "Étudier la coupure et le retour",
+        "paragraphs": [
+          "Avec un contacteur monostable non secouru, la perte d’alimentation fait retomber la bobine et ouvre l’auto-maintien.",
+          "Au retour, si marche est relâché et sans autre ordre maintenu, la bobine reste désexcitée. Un bouton maintenu, une commande distante ou une mémoire différente change cette conclusion."
+        ]
+      },
+      {
+        "heading": "Préciser la limite",
+        "paragraphs": [
+          "Le modèle suppose des contacts fonctionnels et ne traite pas leur soudure. Une chaîne d’arrêt fonctionnelle n’est pas automatiquement un arrêt d’urgence.",
+          "Pour plusieurs postes dans ce montage, les marches sont en parallèle et les arrêts en série ; cette description ne suffit pas à valider une sécurité machine."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Deux appuis simultanés",
+        "statement": "Dans le montage arrêt prioritaire décrit, marche et arrêt sont appuyés simultanément. K1 peut-il rester excité ?",
+        "solution": [
+          "Non : le contact arrêt ouvert coupe la chaîne de commande dans ce modèle.",
+          "Cette priorité ne démontre pas une fonction de sécurité certifiée."
+        ]
+      },
+      {
+        "title": "Retour de la source",
+        "statement": "K1 monostable retombe lors d’une coupure. Au retour, marche est relâché et aucun autre ordre n’existe. Que se passe-t-il ?",
+        "solution": [
+          "K1 reste désexcité : son contact d’auto-maintien est ouvert et marche ne le shunte pas.",
+          "Cette conclusion dépend des hypothèses, notamment de l’absence d’ordre maintenu."
+        ]
+      }
+    ],
+    "references": [
+      "Hubert Largeaud, Le schéma électrique, Eyrolles, troisième édition revue et corrigée ; exemplaire fourni, dépôt légal février 1991, 447 pages PDF.",
+      "Repères de lecture : pages PDF 172–178. Pagination du fichier, distincte des numéros imprimés."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une autorisation de travaux ; aucune manipulation sous tension n’est demandée.",
+      "Le livre possède un dépôt légal de février 1991 : ses anciennes normes, exceptions au conducteur de protection et tableaux de calibres ne sont pas transposés dans les calculs.",
+      "L’applicabilité en Côte d’Ivoire dépend du référentiel, du site et des notices actuelles ; une représentation logique ne prouve pas la sécurité électrique ou la sécurité machine."
+    ]
+  },
+  {
+    "slug": "largeaud-temporisations",
+    "title": "Temporisations : lire une chronologie déclarée",
+    "summary": "Identifier retard à l’enclenchement, retard au déclenchement et impulsion sans supposer une notice.",
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Identifier l’événement",
+        "paragraphs": [
+          "Un retard à l’enclenchement commence lorsque l’ordre devient actif. Dans le modèle déclaré, la sortie change après le délai si cet ordre est resté actif.",
+          "Un retard au déclenchement commence à la disparition de l’ordre. La sortie peut rester active pendant le délai si le dispositif et son alimentation le permettent."
+        ]
+      },
+      {
+        "heading": "Tracer les instants",
+        "paragraphs": [
+          "Écrire origine du temps, changement d’entrée, début et fin du délai, puis changement de sortie. Ne pas confondre valeur de temporisation et temps de réponse réel.",
+          "Un contact impulsionnel produit une fermeture brève liée à un événement ; il ne se comporte pas comme un contact maintenu."
+        ]
+      },
+      {
+        "heading": "Déclarer le réarmement",
+        "paragraphs": [
+          "Préciser ce qui arrive si l’ordre disparaît avant la fin du délai. Le modèle pédagogique non rémanent remet le compteur à zéro, mais d’autres fonctions existent.",
+          "Les relais modernes peuvent offrir plusieurs fonctions et réglages ; l’affirmation ancienne imposant toujours deux relais pour deux délais n’est pas une règle générale."
+        ]
+      },
+      {
+        "heading": "Distinguer réglage et sécurité",
+        "paragraphs": [
+          "Les délais d’un relais et les temps nécessaires à un procédé sont différents. Une temporisation seule ne prouve pas qu’un mouvement est achevé.",
+          "L’alimentation, les tolérances et les défauts demandent la notice exacte. Les chronologies du cours ne sont pas une commande de machine prête à utiliser."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Retard fictif",
+        "statement": "Une entrée devient active à t = 2 s et reste active. Un retard non rémanent à l’enclenchement vaut 3 s. Quand la sortie s’active-t-elle ?",
+        "solution": [
+          "La sortie s’active à t = 2 + 3 = 5 s dans le modèle déclaré.",
+          "Cela ne comprend pas les tolérances et temps de réponse de matériel réel."
+        ]
+      },
+      {
+        "title": "Ordre trop bref",
+        "statement": "L’entrée du même modèle s’active à 2 s puis disparaît à 4 s. La sortie s’active-t-elle ?",
+        "solution": [
+          "Non : l’ordre n’est resté actif que 2 s, moins que le délai de 3 s.",
+          "Le modèle non rémanent annule ce délai ; une autre fonction demanderait une autre notice."
+        ]
+      }
+    ],
+    "references": [
+      "Hubert Largeaud, Le schéma électrique, Eyrolles, troisième édition revue et corrigée ; exemplaire fourni, dépôt légal février 1991, 447 pages PDF.",
+      "Repères de lecture : pages PDF 161–166. Pagination du fichier, distincte des numéros imprimés."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une autorisation de travaux ; aucune manipulation sous tension n’est demandée.",
+      "Le livre possède un dépôt légal de février 1991 : ses anciennes normes, exceptions au conducteur de protection et tableaux de calibres ne sont pas transposés dans les calculs.",
+      "L’applicabilité en Côte d’Ivoire dépend du référentiel, du site et des notices actuelles ; une représentation logique ne prouve pas la sécurité électrique ou la sécurité machine."
+    ]
+  },
+  {
+    "slug": "largeaud-interverrouillage",
+    "title": "Interverrouillages : logique et limites physiques",
+    "summary": "Comprendre le verrouillage croisé sans assimiler une équation à une prévention garantie.",
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Identifier les états interdits",
+        "paragraphs": [
+          "Dans un inverseur de sens, la fermeture simultanée des contacteurs peut créer un court-circuit selon le câblage de puissance.",
+          "Décrire clairement quels états sont interdits et pourquoi, avant de choisir les moyens de prévention."
+        ]
+      },
+      {
+        "heading": "Lire le verrouillage croisé",
+        "paragraphs": [
+          "Un contact NF de K2 dans la chaîne de K1 empêche son excitation quand K2 est déjà actif dans le modèle. Un contact NF de K1 joue le rôle réciproque.",
+          "Les renvois doivent relier chaque contact à son appareil, pas seulement à une position graphique."
+        ]
+      },
+      {
+        "heading": "Ne pas ignorer la simultanéité",
+        "paragraphs": [
+          "À l’arrêt, les deux contacts NF peuvent être fermés. Des demandes simultanées et les temps de réponse ne sont pas résolus par une simple table d’états stables.",
+          "Le verrouillage mécanique et la logique de priorité doivent être vérifiés avec l’ensemble constructeur et les conditions réelles."
+        ]
+      },
+      {
+        "heading": "Traiter les défauts",
+        "paragraphs": [
+          "Un contact collé ou un retour incorrect n’est pas un état idéal de l’équation. Il faut étudier les défaillances et les dispositifs adaptés au risque.",
+          "Une inversion nécessite aussi une étude moteur, charge et arrêt ; le cours n’autorise pas une inversion immédiate sous charge."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Sens déjà actif",
+        "statement": "K2 est actif et son contact NF de verrouillage est ouvert. Un ordre K1 arrive. Quel est l’effet dans le modèle ?",
+        "solution": [
+          "La chaîne de K1 est interrompue par le contact NF de K2.",
+          "Le résultat suppose un contact fonctionnel et une liaison correcte."
+        ]
+      },
+      {
+        "title": "Demandes simultanées",
+        "statement": "Les deux contacteurs sont au repos et reçoivent deux demandes simultanées. Le seul verrouillage électrique garantit-il l’absence de fermeture simultanée ?",
+        "solution": [
+          "Non : une table d’états stables ne traite pas les temps de réponse et la simultanéité.",
+          "Vérifier priorité, verrouillage mécanique et ensemble documenté selon le risque."
+        ]
+      }
+    ],
+    "references": [
+      "Hubert Largeaud, Le schéma électrique, Eyrolles, troisième édition revue et corrigée ; exemplaire fourni, dépôt légal février 1991, 447 pages PDF.",
+      "Repères de lecture : pages PDF 180–184. Pagination du fichier, distincte des numéros imprimés."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une autorisation de travaux ; aucune manipulation sous tension n’est demandée.",
+      "Le livre possède un dépôt légal de février 1991 : ses anciennes normes, exceptions au conducteur de protection et tableaux de calibres ne sont pas transposés dans les calculs.",
+      "L’applicabilité en Côte d’Ivoire dépend du référentiel, du site et des notices actuelles ; une représentation logique ne prouve pas la sécurité électrique ou la sécurité machine."
+    ]
+  },
+  {
+    "slug": "largeaud-sequences-capteurs",
+    "title": "Séquences : temps, capteurs et états explicites",
+    "summary": "Construire un récit de fonctionnement sans confondre délai écoulé et action terminée.",
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Définir les étapes",
+        "paragraphs": [
+          "Une séquence décrit des états, des actions et des conditions de transition. Un ordre moteur n’est pas une confirmation de déplacement.",
+          "Un passage basé sur le temps suppose un comportement du procédé ; un capteur peut fournir une condition de fin, avec ses propres limites."
+        ]
+      },
+      {
+        "heading": "Écrire une mémoire déclarée",
+        "paragraphs": [
+          "Dans un remplissage fictif, le niveau bas demande le départ, le niveau haut l’arrêt. Entre les deux, l’état précédent est conservé.",
+          "Préciser le comportement initial et la priorité si deux capteurs donnent une information contradictoire ; ne pas improviser une règle à partir d’un dessin."
+        ]
+      },
+      {
+        "heading": "Traiter les divergences de source",
+        "paragraphs": [
+          "Le livre donne, pour les deux pompes, un résumé de vidange puis une description de remplissage avec des seuils inversés. Cette contradiction empêche d’en reprendre une commande telle quelle.",
+          "Avant une étude, faire préciser le procédé réel, le sens du débit, les capteurs et les priorités. Les exercices de ce cours utilisent une règle indépendante et explicite."
+        ]
+      },
+      {
+        "heading": "Garder les limites du modèle",
+        "paragraphs": [
+          "Les fins de course, délais, capteurs bloqués et pertes d’énergie demandent une analyse des risques et des notices.",
+          "Un exemple de portail ou de perceuse ancien ne constitue pas un équipement de sécurité machine complet ; il sert uniquement à lire une séquence."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Mémoire de remplissage fictive",
+        "statement": "La règle est : départ au niveau bas, arrêt au niveau haut, conservation entre les deux. La pompe est active et le niveau est entre les seuils. Quel est l’état ?",
+        "solution": [
+          "La pompe reste active selon la mémoire déclarée.",
+          "Elle s’arrête à la condition niveau haut, hors défauts non modélisés."
+        ]
+      },
+      {
+        "title": "Temps et position",
+        "statement": "Une temporisation de 5 s s’achève mais le capteur de fin de mouvement ne confirme rien. Peut-on affirmer que le mouvement est terminé ?",
+        "solution": [
+          "Non : délai écoulé et position confirmée sont des informations différentes.",
+          "La transition doit respecter la règle définie et le traitement prévu des défauts."
+        ]
+      }
+    ],
+    "references": [
+      "Hubert Largeaud, Le schéma électrique, Eyrolles, troisième édition revue et corrigée ; exemplaire fourni, dépôt légal février 1991, 447 pages PDF.",
+      "Repères de lecture : pages PDF 134–135, 175–176, 304–317. Pagination du fichier, distincte des numéros imprimés."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une autorisation de travaux ; aucune manipulation sous tension n’est demandée.",
+      "Le livre possède un dépôt légal de février 1991 : ses anciennes normes, exceptions au conducteur de protection et tableaux de calibres ne sont pas transposés dans les calculs.",
+      "L’applicabilité en Côte d’Ivoire dépend du référentiel, du site et des notices actuelles ; une représentation logique ne prouve pas la sécurité électrique ou la sécurité machine."
+    ]
+  },
+  {
+    "slug": "largeaud-diagnostic-documente",
+    "title": "Diagnostic : du symptôme aux hypothèses vérifiables",
+    "summary": "Organiser la lecture d’un schéma et la traçabilité sans enseigner les méthodes dangereuses du livre.",
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 25,
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Décrire sans conclure trop tôt",
+        "paragraphs": [
+          "« Le moteur ne tourne pas » est un symptôme, pas une cause. Une absence de commande, une perte de puissance ou un problème mécanique sont des hypothèses différentes.",
+          "Identifier le circuit concerné et les informations observées, puis distinguer faits et suppositions."
+        ]
+      },
+      {
+        "heading": "Lire la chaîne utile",
+        "paragraphs": [
+          "Retrouver qui donne l’ordre, par où il passe et quel organe le reçoit. La liste des appareils et des liaisons limite la recherche aux circuits concernés.",
+          "La version du dossier et sa concordance avec le matériel doivent être vérifiées avant de lui faire confiance."
+        ]
+      },
+      {
+        "heading": "Préparer une vérification sûre",
+        "paragraphs": [
+          "Les contrôles électriques réels exigent qualification, procédure, équipements adaptés et maîtrise des sources d’énergie. Le cours ne prescrit aucune manipulation sous tension.",
+          "Les méthodes anciennes utilisant une lampe à la place d’une protection ou un testeur néon sont écartées ; elles ne deviennent pas des instructions d’intervention."
+        ]
+      },
+      {
+        "heading": "Clore avec des preuves",
+        "paragraphs": [
+          "Après intervention autorisée, documenter cause vérifiée, action, essais et version du schéma. Une disparition momentanée du symptôme ne prouve pas une réparation définitive.",
+          "Un défaut intermittent demande des observations horodatées ; l’absence de défaut lors d’un contrôle ne démontre pas son absence permanente."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Symptôme et cause",
+        "statement": "Le moteur ne tourne pas. Peut-on annoncer que sa bobine est coupée ?",
+        "solution": [
+          "Non : le symptôme ne permet pas d’identifier cette cause à lui seul.",
+          "Établir les hypothèses et les vérifications à préparer selon une procédure sûre."
+        ]
+      },
+      {
+        "title": "Défaut intermittent",
+        "statement": "Le défaut disparaît pendant le contrôle. Peut-on clôturer comme réparé sans action ni essai documenté ?",
+        "solution": [
+          "Non : la disparition temporaire n’est pas une preuve de réparation.",
+          "Conserver observations, conditions d’apparition et essais documentés."
+        ]
+      }
+    ],
+    "references": [
+      "Hubert Largeaud, Le schéma électrique, Eyrolles, troisième édition revue et corrigée ; exemplaire fourni, dépôt légal février 1991, 447 pages PDF.",
+      "Repères de lecture : pages PDF 321–327. Pagination du fichier, distincte des numéros imprimés."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale, pas un plan de câblage ni une autorisation de travaux ; aucune manipulation sous tension n’est demandée.",
+      "Le livre possède un dépôt légal de février 1991 : ses anciennes normes, exceptions au conducteur de protection et tableaux de calibres ne sont pas transposés dans les calculs.",
+      "L’applicabilité en Côte d’Ivoire dépend du référentiel, du site et des notices actuelles ; une représentation logique ne prouve pas la sécurité électrique ou la sécurité machine."
+    ]
+  }
+]

@@ -1,5 +1,10 @@
 # Roadmap
 
+## Lot Le schéma électrique terminé
+- [x] 447 pages reconnues, index de chaque page et dix-neuf planches examinés ; passages utilisés relus. Couverture documentaire, pas certification de chaque dessin. Prescriptions anciennes, contradictions des pompes et méthodes dangereuses de dépannage explicitement écartées.
+- [x] Treize cours gratuits et vingt-six exercices originaux ajoutés ; empreinte des 64 cours antérieurs inchangée. Catalogue : 77 cours, 69 gratuits et 8 PRO.
+- [x] Treize cours, vingt-six corrections, recherche, exercices, téléphone et rechargement vérifiés dans le navigateur sans erreur inattendue. Tests de structure, publication et couverture conservés.
+
 ## Lots terminés et vérifiés
 - [x] Schémas : distribution uni/multifilaire, groupes différentiels, repères et liaisons ; modèles direct/inversion/étoile-triangle/variateur ; éditeur libre de composants/bornes/liaisons explicites, coordonnées et coudes. Suppressions cohérentes, incompatibilités N/PE/phases, SVG et téléphone vérifiés.
 - [x] Implantation : plan rectangulaire, 30 zones, murs et cheminements déclarés par points d’un même départ ; longueurs géométriques horizontales, rencontres/points absents/hors zone signalés. Pas de longueur de câble réelle ni de validation de passage déduite.
@@ -8,7 +13,7 @@
 - [x] Dessins PDF : instantanés des vues actuelles aux nouveaux enregistrements/mises à jour, validation de SVG autonome, planches bornées sans déformation, préparation puis téléchargement prêt, PDF global. Vues libre/coffret/distribution/variateur, capture et réouverture isolées vérifiées ; anciens rapports sans dessin conservés.
 - [x] Générateur : recensement, bilan/câbles, schéma uni mono/tri, coffret, quantitatif/composition/métrés d’achat, accessoires et devis modifiable ; absence de données et invalidation explicites, refus réel FREE conservé ; propositions PRO vérifiées avec réponses isolées.
 - [x] AIDE : guides publics et accès contextuel, recherche et FAQ ; nouveaux schémas libres associés.
-- [x] Formation : 64 cours publiés (56 gratuits, 8 approfondis PRO), 19 anciens cours/liens conservés. Textes PRO séparés des aperçus, vérification serveur et RLS ; refus réel FREE et correction complète isolée vérifiés.
+- [x] Formation : 77 cours publiés (69 gratuits, 8 approfondis PRO), anciens cours/liens conservés. Textes PRO séparés des aperçus, vérification serveur et RLS ; refus réel FREE et correction complète isolée vérifiés.
 - [x] Documents fournis : dix synthèses originales gratuites, vingt exercices corrigés et dix illustrations fonctionnelles originales à partir des quatre PDF. Sujets : arc/coupure, fusibles, bilames, contacteurs, lecture du guide Legrand, énergie/pilotage, foudre, architecture réseau, plan de protection et qualité/continuité. Références/pagination/éditions et limites explicites ; aucune diffusion des PDF, figures ou tables protégées. Les passages utilisés sont dans les 50 premières pages pour les documents longs ; le guide Legrand de 23 pages a été analysé entièrement. Dix cours, corrections, recherche, rechargement et téléphone vérifiés.
 - [x] Quiz : 140 questions gratuites et illimitées, quatre niveaux × trois thèmes disposant chacun d’au moins dix questions ; dix diagrammes et dix questions à réponses multiples. Ensemble exact noté sans crédit partiel, scores autoritaires Cloud et anciens résultats préservés ; deux parties réelles 10/10, score falsifié recalculé, corrections réouvertes et téléphone vérifiés. Seules les tentatives créées par les tests ont été supprimées.
 - [x] Matériels : 67 fiches, 29 anciennes FREE conservées dont 3 références Schneider officielles et 38 guides de familles PRO/accessoires. Aperçus publics, détails isolés protégés serveur/RLS, pagination/recherche/filtres, refus réel FREE et téléphone vérifiés ; aucune dimension, prix ou photographie exacts inventés.
@@ -30,5 +35,5 @@
 - [ ] Photos exactes et figures fabricant : attendent des fichiers avec droits de réutilisation ou une licence explicite. Les PDF fournis sont utilisés comme références de lecture, pas redistribués.
 - [ ] Étude d’exécution physique : chemins 3D, épaisseurs/ouvertures, serrages, sécurité machine, commande externe variateur et références exactes demandent notices/configurations réelles ; aucune donnée ou validation inventée.
 - [ ] Exhaustivité technique du générateur : minima d’usage, court-circuit, sélectivité/filiation, harmoniques, neutre, CEM et contraintes d’installation demandent référentiel applicable, données de site et tableaux constructeur exacts.
-- [ ] Autres livres : pages au-delà de 50 du Schéma électrique (447 pages) et des autres livres antérieurs non couverts par ce lot restent à examiner ; catalogue de références exactes et documentation locale à compléter. TECSUP et Machines électriques ne sont plus dans cette dépendance.
+- [ ] Autres livres antérieurs non couverts par les lots de lecture : pages au-delà de 50 à examiner ; catalogue de références exactes et documentation locale à compléter. Le schéma électrique, TECSUP et Machines électriques ne sont plus dans cette dépendance.
 - [ ] Paiements Wave/Orange Money, app installable/hors connexion : hors du document d’enrichissement actuel, pas de paiement simulé.
