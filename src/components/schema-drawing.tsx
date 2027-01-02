@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { schemaTopology, schemaCircuitPhases, schemaCircuitNeutral, schemaCircuitPoles, type Conductor, type SchemaValues } from '@/lib/calc/schema';
+import { schemaTopology, schemaCircuitPhases, schemaCircuitNeutral, schemaCircuitPoles, schemaWiringSchedule, type Conductor, type SchemaValues } from '@/lib/calc/schema';
 
 // Conductor identification is deliberately independent from the UI theme.
 const COLORS: Record<Conductor, string> = { L1: '#874322', L2: '#202938', L3: '#737373', N: '#176bd1', PE: '#288447' };
@@ -7,12 +7,15 @@ export const SchemaDrawing = forwardRef<SVGSVGElement, { values: SchemaValues; m
   const { phases, groups } = schemaTopology(v);
   const width = Math.max(1020, ...groups.map(g => v.circuits.filter(c => (c.differentialId ?? 'ID0') === g.id).length * 240 + 400));
   const height = 170 + groups.length * 540 + 60;
+  const schedule = schemaWiringSchedule(v);
+  const hasLabels = schedule.some(w => v.terminalLabels?.[w.from]?.trim() || v.terminalLabels?.[w.to]?.trim());
+  const exportedHeight = height + (hasLabels ? 140 + schedule.length * 70 : 0);
   const conductors: Conductor[] = multi ? [...phases, 'N'] : ['L1'];
   const trunkX = (c: Conductor) => 55 + conductors.indexOf(c) * 22;
   const wire = (points: string, c: Conductor) => <polyline points={points} fill="none" stroke={COLORS[c]} strokeWidth={2} strokeDasharray={c === 'PE' ? '7 3' : undefined} />;
   const pole = (x: number, y: number, c: Conductor) => <g stroke={COLORS[c]} strokeWidth={2} fill="none"><line x1={x} y1={y} x2={x} y2={y + 15} /><line x1={x} y1={y + 15} x2={x - 9} y2={y + 31} /><line x1={x} y1={y + 31} x2={x} y2={y + 44} /></g>;
-  return <svg ref={ref} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label={multi ? 'Schéma multifilaire du tableau' : 'Schéma unifilaire du tableau'} fontFamily="sans-serif" fontSize={12} fill="#0f1b46">
-    <rect width={width} height={height} fill="white" />
+  return <svg ref={ref} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${exportedHeight}`} width={width} height={exportedHeight} role="img" aria-label={multi ? 'Schéma multifilaire du tableau' : 'Schéma unifilaire du tableau'} fontFamily="sans-serif" fontSize={12} fill="#0f1b46">
+    <rect width={width} height={exportedHeight} fill="white" />
     <text x={25} y={25} fontSize={16} fontWeight="bold">XYNERGIX CI · {multi ? 'Schéma multifilaire' : 'Schéma unifilaire'}</text>
     <text x={25} y={46}>Distribution pédagogique · caractéristiques saisies · à vérifier avant réalisation</text>
     {conductors.map(c => <g key={c}><text x={trunkX(c)} y={70} textAnchor="middle" fill={COLORS[c]}>{multi ? c : v.system === 'tri' ? 'L1/L2/L3 + N' : 'L + N'}</text>{wire(`${trunkX(c)},73 ${trunkX(c)},80`, c)}{pole(trunkX(c), 80, c)}{wire(`${trunkX(c)},124 ${trunkX(c)},${height - 80}`, c)}</g>)}
@@ -72,5 +75,16 @@ export const SchemaDrawing = forwardRef<SVGSVGElement, { values: SchemaValues; m
     })}
     <text x={25} y={height - 35}>L : phase · N : neutre bleu · PE : protection vert, tirets de repérage (vert/jaune sur chantier)</text>
     <text x={25} y={height - 15}>Point = jonction · croisement sans point = absence de jonction · neutres aval non interconnectés</text>
+    {hasLabels && <g>
+      <text x={25} y={height + 25} fontSize={16} fontWeight="bold">Repérage des liaisons · saisies utilisateur non vérifiées</text>
+      <text x={25} y={height + 46}>Notice : {(v.terminalReference?.trim() || 'à renseigner').slice(0, 100)}</text>
+      <text x={25} y={height + 64}>{v.terminalReference?.trim().slice(100)}</text>
+      <text x={25} y={height + 84}>Points logiques conservés pour les bornes non renseignées · aucun plan d’exécution physique</text>
+      {schedule.map((w, i) => <g key={w.id} data-connection={w.id}>
+        <text x={25} y={height + 110 + i * 70}>{w.id} · {w.documented ? 'deux repères saisis' : 'incomplet'}</text>
+        <text x={25} y={height + 128 + i * 70}>De : {w.fromLabel}</text>
+        <text x={25} y={height + 146 + i * 70}>Vers : {w.toLabel}</text>
+      </g>)}
+    </g>}
   </svg>;
 });

@@ -14,7 +14,7 @@ import { setPendingCoffretDraft, takePendingCoffretDraft } from '@/lib/pending-c
 import { powerBalance } from "@/lib/calc/power-balance";
 import { fuseK3, selectProtection } from "@/lib/calc/protection";
 import { tempFactor } from "@/lib/calc/tables";
-import { DEFAULT_SCHEMA, schemaConnectionId, schemaEndpointLabel, schemaTopology, schemaCircuitPhases, schemaCircuitPoles, schemaDifferentials, removeSchemaDifferential, schemaReport } from "@/lib/calc/schema";
+import { DEFAULT_SCHEMA, schemaConnectionId, schemaEndpointLabel, schemaTopology, schemaCircuitPhases, schemaCircuitPoles, schemaDifferentials, removeSchemaDifferential, schemaReport, schemaWiringSchedule } from "@/lib/calc/schema";
 import { generatorCableComposition } from '@/lib/calc/generator-composition';
 import { EMPTY_GENERATOR_CABLE_COMPOSITION } from '@/lib/generator-input';
 import { generatorCableTakeoff } from '@/lib/calc/generator-takeoff';
@@ -148,6 +148,43 @@ describe("implantation des coffrets", () => {
 });
 
 describe("raccordements des schémas", () => {
+  it('conserve les anciens schémas sans repères inventés ni mutation', () => {
+    const old = structuredClone(DEFAULT_SCHEMA);
+    const rows = schemaWiringSchedule(old);
+    expect(rows).toHaveLength(22);
+    expect(rows.every(w => !w.documented)).toBe(true);
+    expect(rows[0]?.fromLabel).toBe('Alimentation · L1');
+    expect(schemaReport(old).steps).toHaveLength(1);
+    expect(old).toEqual(DEFAULT_SCHEMA);
+  });
+  it('partage un libellé de point sans modifier les connexions', () => {
+    const v = {...DEFAULT_SCHEMA, terminalLabels:{'bus:ID0:N':' N aval selon notice ','Q1:in:N':' N entrée Q1 '}};
+    const rows = schemaWiringSchedule(v);
+    expect(rows.filter(w => w.from === 'bus:ID0:N').map(w => w.fromLabel)).toEqual(['N aval selon notice','N aval selon notice','N aval selon notice']);
+    expect(rows.find(w => w.to === 'Q1:in:N')?.documented).toBe(true);
+    expect(schemaTopology(v)).toEqual(schemaTopology(DEFAULT_SCHEMA));
+  });
+  it('conserve les saisies au retrait et à la réorganisation, sans les transférer à un autre groupe', () => {
+    const v = {...DEFAULT_SCHEMA, terminalLabels:{'bus:ID0:N':'N groupe 0','charge:Q1:PE':'Terre récepteur'}};
+    const removed = {...v,circuits:v.circuits.map(c => c.id==='Q1'?{...c,connected:{...c.connected,pe:false}}:c)};
+    expect(schemaWiringSchedule(removed).some(w => w.to==='charge:Q1:PE')).toBe(false);
+    expect(schemaWiringSchedule({...removed,circuits:v.circuits}).find(w => w.to==='charge:Q1:PE')?.toLabel).toBe('Terre récepteur');
+    expect(schemaWiringSchedule({...v,circuits:[...v.circuits].reverse()}).find(w => w.to==='charge:Q1:PE')?.toLabel).toBe('Terre récepteur');
+    const moved = {...v,differentials:[...schemaDifferentials(v),{id:'ID1',rating:'63',sensitivity:'30',type:'A',reference:''}],circuits:v.circuits.map(c => ({...c,differentialId:'ID1'}))};
+    expect(schemaWiringSchedule(moved).find(w => w.to==='Q1:in:N')?.fromLabel).toBe('Bus aval ID1 · N');
+  });
+  it('ne documente pas une valeur blanche et borne la taille des repères', () => {
+    expect(schemaWiringSchedule({...DEFAULT_SCHEMA,terminalLabels:{'source:L1':' ','Q0:in:L1':'entrée'}})[0]?.documented).toBe(false);
+    expect(() => schemaWiringSchedule({...DEFAULT_SCHEMA,terminalLabels:{'source:L1':'x'.repeat(61)}})).toThrow('60 caractères');
+    expect(() => schemaWiringSchedule({...DEFAULT_SCHEMA,terminalReference:'x'.repeat(201)})).toThrow('200 caractères');
+  });
+  it('reprend seulement les liaisons actives dans le rapport documenté', () => {
+    const v = {...DEFAULT_SCHEMA,terminalLabels:{'charge:Q1:PE':'Terre utilisateur'},terminalReference:'Notice utilisateur'};
+    expect(schemaReport(v).steps.find(s => s.title==='Liaison PE|bus:PE|charge:Q1:PE')).toMatchObject({formula:'Bus PE commun → Terre utilisateur',detail:expect.stringContaining('Notice utilisateur')});
+    const removed = {...v,terminalLabels:{...v.terminalLabels,'source:L1':'Source atelier'},circuits:v.circuits.map(c => c.id==='Q1'?{...c,connected:{...c.connected,pe:false}}:c)};
+    expect(schemaReport(removed).steps.filter(s => s.title.startsWith('Liaison '))).toHaveLength(21);
+    expect(schemaReport(removed).steps.some(s => s.title==='Liaison PE|bus:PE|charge:Q1:PE')).toBe(false);
+  });
   it('conserve les identifiants logiques après réorganisation et retrait du PE', () => {
     const original = schemaTopology(DEFAULT_SCHEMA).wires.map(schemaConnectionId);
     const reordered = schemaTopology({...DEFAULT_SCHEMA,circuits:[...DEFAULT_SCHEMA.circuits].reverse()}).wires.map(schemaConnectionId);

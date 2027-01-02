@@ -15,6 +15,8 @@ export interface SchemaValues {
   system: 'mono' | 'tri'; general: string; rcd: string; rcdRating: string;
   rcdType: string; reference: string; circuits: SchemaCircuit[];
   differentials?: SchemaDifferential[];
+  terminalLabels?: Record<string, string>;
+  terminalReference?: string;
 }
 export const DEFAULT_SCHEMA: SchemaValues = {
   system: 'mono', general: '63', rcd: '30', rcdRating: '63', rcdType: 'A', reference: '',
@@ -36,6 +38,16 @@ export function schemaEndpointLabel(point: string) {
   if (device === 'charge') return `Récepteur ${role} · ${conductor}`;
   if (device === 'bus') return role === 'PE' ? 'Bus PE commun' : `Bus aval ${role} · ${conductor}`;
   return `${device} · ${role === 'in' ? 'entrée' : 'sortie'} logique · ${conductor}`;
+}
+/** User documentation never defines or changes an electrical connection. */
+export function schemaWiringSchedule(v: SchemaValues) {
+  if (Object.values(v.terminalLabels ?? {}).some(label => typeof label !== 'string' || label.length > 60)) throw new CalcError('Repères de bornes : 60 caractères maximum.');
+  if ((v.terminalReference ?? '').length > 200) throw new CalcError('Notice de repérage : 200 caractères maximum.');
+  return schemaTopology(v).wires.map(w => {
+    const fromLabel = v.terminalLabels?.[w.from]?.trim() ?? '';
+    const toLabel = v.terminalLabels?.[w.to]?.trim() ?? '';
+    return { ...w, id: schemaConnectionId(w), fromLabel: fromLabel || schemaEndpointLabel(w.from), toLabel: toLabel || schemaEndpointLabel(w.to), documented: Boolean(fromLabel && toLabel) };
+  });
 }
 /** Missing fields retain the original 1P+N representation for saved drawings. */
 export function schemaCircuitPhases(c: SchemaCircuit): Conductor[] { return c.supply === 'tri' ? ['L1', 'L2', 'L3'] : [c.phase]; }
@@ -100,11 +112,13 @@ export function schemaTopology(v: SchemaValues) {
 }
 export function schemaReport(v: SchemaValues): ReportBody {
   const t = schemaTopology(v);
+  const schedule = schemaWiringSchedule(v);
+  const hasLabels = schedule.some(w => v.terminalLabels?.[w.from]?.trim() || v.terminalLabels?.[w.to]?.trim());
   return {
     summary: [{ label: 'Départs représentés', value: String(v.circuits.length) }, { label: 'Groupes différentiels', value: String(t.groups.length) }, { label: 'Alimentation', value: v.system === 'mono' ? 'Monophasée · L1 + N + PE' : 'Triphasée · L1 + L2 + L3 + N + PE' }],
     checks: [{ label: 'Raccordements déclarés', status: t.issues.length ? 'warn' : 'info', detail: t.issues.join(' ') || 'Les conducteurs déclarés sont raccordés dans la représentation.' },
       { label: 'Étude électrique', status: 'warn', detail: 'Calibres, sections, différentiel et régime de neutre à vérifier. Ce dessin ne valide ni la coordination ni la conformité.' }],
-    steps: [{ title: 'Topologie des conducteurs', formula: 'Phase et N : arrivée → Q0 → différentiel affecté → départ → récepteur ; PE : borne de terre → récepteur', detail: 'Les bus de phase et de neutre en aval de chaque différentiel sont distincts. Aucune jonction N–PE n’est créée. Un croisement sans point de jonction ne représente pas une connexion. Décocher un raccordement retire la liaison correspondante.' }],
+    steps: [{ title: 'Topologie des conducteurs', formula: 'Phase et N : arrivée → Q0 → différentiel affecté → départ → récepteur ; PE : borne de terre → récepteur', detail: 'Les bus de phase et de neutre en aval de chaque différentiel sont distincts. Aucune jonction N–PE n’est créée. Un croisement sans point de jonction ne représente pas une connexion. Décocher un raccordement retire la liaison correspondante.' }, ...(hasLabels ? schedule.map(w => ({ title: `Liaison ${w.id}`, formula: `${w.fromLabel} → ${w.toLabel}`, detail: `${w.documented ? 'Deux repères saisis, non vérifiés.' : 'Repérage incomplet : points logiques pour les valeurs absentes.'} Notice de repérage : ${v.terminalReference?.trim() || 'à renseigner'}. Aucun cheminement, serrage ou raccordement physique validé.` })) : [])],
     table: { head: ['Repère / différentiel', 'Circuit / équipement', 'Conducteurs actifs', 'Calibre', 'Section', 'Référence'], rows: v.circuits.map(c => [`${c.id} / ${c.differentialId ?? 'ID0'}`, `${c.name}${c.equipment ? ` / ${c.equipment}` : ''}`, [...schemaCircuitPhases(c), ...(schemaCircuitNeutral(c) ? ['N'] : [])].join(' + '), `${c.rating} A`, `${c.section} mm²`, c.reference || 'À renseigner']) },
     hypotheses: ['Architecture représentée avec neutre et PE séparés ; PEN et régimes nécessitant un autre raccordement non modélisés.', 'Q0 et les différentiels coupent les conducteurs actifs ; départs en 1P+N, 3P ou 3P+N suivant déclaration. En triphasé, les trois phases sont raccordées ou retirées ensemble. Neutre non dimensionné, charges déséquilibrées et harmoniques à étudier.', ...t.groups.map(g => `Différentiel ${g.id} : ${g.rating} A, ${g.sensitivity} mA, type ${g.type} ; notice : ${g.reference || 'à renseigner'}. Choix de l’utilisateur, sans recommandation automatique.`)],
     limits: ['Schéma pédagogique de distribution : pas un plan d’exécution ni une certification.', 'Les symboles sont simplifiés ; aucune conformité à un catalogue de symboles normalisés n’est revendiquée.', 'Commande industrielle, implantation et édition libre de composants à traiter dans des lots ultérieurs.'],

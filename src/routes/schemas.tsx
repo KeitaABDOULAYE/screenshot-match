@@ -120,7 +120,7 @@ function Page() {
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm">{(['phase', 'neutral', 'pe'] as const).map(key => <label key={key} className="flex items-center gap-2"><input type="checkbox" disabled={key === 'neutral' && c.neutralRequired === false} checked={c.connected[key]} onChange={e => patch(c.id, { connected: { ...c.connected, [key]: e.target.checked } })} />{key === 'phase' ? c.supply === 'tri' ? 'Trois phases raccordées' : 'Phase raccordée' : key === 'neutral' ? 'Neutre raccordé' : 'PE raccordé'} {c.id}</label>)}<label className="flex items-center gap-2"><input type="checkbox" checked={c.peRequired} onChange={e => patch(c.id, { peRequired: e.target.checked })} />PE requis {c.id}</label></div>
       </li>)}</ul>
     </Panel>
-    {report && <SchemaConnections values={values} filter={filter} />}
+    {report && <SchemaConnections values={values} filter={filter} onChange={setValues} />}
     {report && <ReportView report={report} />}
     {dialog && report && isPro && <SaveDialog kind="schema" inputs={values} report={report} onClose={() => setDialog(false)} />}
   </div>;
