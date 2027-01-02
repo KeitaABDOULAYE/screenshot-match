@@ -12,6 +12,7 @@ export const CALCS = [
 export type CalcKind = (typeof CALCS)[number]["kind"];
 
 export function calcMeta(kind: string) {
+  if (kind === "generateur") return { kind: "generateur", path: "/generateur", title: "Proposition d’installation", description: "Besoins par pièce et bilan prévisionnel." } as const;
   if (kind === "schema-industriel") return { kind: "schema-industriel", path: "/schemas-industriels", title: "Commande et puissance · démarrage direct", description: "Moteur triphasé et auto-maintien." } as const;
   if (kind === "schema") return { kind: "schema", path: "/schemas", title: "Schéma de distribution électrique", description: "Conducteurs et départs modifiables." } as const;
   if (kind === "coffret") return { kind: "coffret", path: "/coffrets", title: "Vue de face du coffret", description: "Implantation sur rails DIN." } as const;

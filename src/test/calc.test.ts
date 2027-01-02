@@ -5,6 +5,8 @@ import { autoArrange, EMPTY_COFFRET, inspectCoffret } from "@/lib/calc/coffret";
 import { earthResistance, maxEarthResistance } from "@/lib/calc/earthing";
 import { luminaireCount } from "@/lib/calc/lighting";
 import { motorCurrent } from "@/lib/calc/motor";
+import { generateInstallation, generatorReport } from "@/lib/calc/generator";
+import { EMPTY_GENERATOR, type GeneratorInput } from "@/lib/generator-input";
 import { powerBalance } from "@/lib/calc/power-balance";
 import { fuseK3, selectProtection } from "@/lib/calc/protection";
 import { tempFactor } from "@/lib/calc/tables";
@@ -310,5 +312,48 @@ describe("devis modifiables", () => {
     expect(() => quoteTotals({ ...EMPTY_QUOTE, lines: [{ ...line, unitPrice: -1 }] })).toThrow('montant');
     expect(() => quoteTotals({ ...EMPTY_QUOTE, lines: [line, line] })).toThrow('uniques');
     expect(() => quoteTotals({ ...EMPTY_QUOTE, labor: NaN })).toThrow('montant');
+  });
+});
+
+describe('générateur traçable', () => {
+  const base: GeneratorInput = { ...EMPTY_GENERATOR, surface: 40, levels: 1, voltage: 230, ks: 0.8, earthing: 'TT', rooms: [{ id: 'r', name: 'Bureau', usage: 'Travail', surface: 40 }], equipment: [{ id: 'e', roomId: 'r', name: 'Éclairage prévu', type: 'Éclairage', quantity: 4, power: 0.02, cosphi: 1, ku: 1, supply: 'mono', price: null }] };
+  it('reprend les quantités saisies et le bilan existant sans minimum arbitraire', () => {
+    const g = generateInstallation(base);
+    expect(g.circuits).toHaveLength(1);
+    expect(g.circuits[0]).toMatchObject({ id: 'C1', equipmentId: 'e', quantity: 4, installed: 0.08, room: 'Bureau', conductors: 'L + N + PE selon classe du matériel' });
+    expect(g.balance?.p).toBeCloseTo(0.064);
+    expect(g.balance?.current).toBeCloseTo(64 / 230);
+    expect(g.missing).toEqual([]);
+  });
+  it('ne remplace pas les données manquantes et ne publie pas un bilan partiel', () => {
+    const g = generateInstallation({ ...base, equipment: [{ ...base.equipment[0]!, power: null }] });
+    expect(g.balance).toBeNull();
+    expect(g.missing).toContain('Puissance absorbée de Éclairage prévu');
+    expect(generatorReport({ ...base, ks: null }).summary.find(x => x.label === 'Puissance installée')?.value).toBe('Non calculée · données manquantes');
+    expect(generateInstallation({ ...base, equipment: [] }).balance).toBeNull();
+  });
+  it('met à jour les besoins et le bilan après modification, sans toucher les entrées', () => {
+    const before = structuredClone(base);
+    const g = generateInstallation({ ...base, equipment: [{ ...base.equipment[0]!, quantity: 8 }] });
+    expect(g.balance?.installed).toBeCloseTo(0.16);
+    expect(base).toEqual(before);
+  });
+  it('distingue un prix manquant de zéro et arrondit le sous-total par groupe', () => {
+    expect(generateInstallation(base)).toMatchObject({ missingPrices: 1, materialSubtotal: 0 });
+    expect(generateInstallation({ ...base, equipment: [{ ...base.equipment[0]!, price: 0 }] })).toMatchObject({ missingPrices: 0, materialSubtotal: 0 });
+    expect(generateInstallation({ ...base, equipment: [{ ...base.equipment[0]!, quantity: 3, price: 2.5 }] }).materialSubtotal).toBe(8);
+  });
+  it('refuse équipements orphelins, doublons, puissances négatives et triphasé sur monophasé', () => {
+    expect(() => generateInstallation({ ...base, equipment: [{ ...base.equipment[0]!, roomId: 'absente' }] })).toThrow('pièce absente');
+    expect(() => generateInstallation({ ...base, rooms: [...base.rooms, ...base.rooms] })).toThrow('uniques');
+    expect(() => generateInstallation({ ...base, equipment: [{ ...base.equipment[0]!, power: -1 }] })).toThrow('valeurs');
+    expect(() => generateInstallation({ ...base, equipment: [{ ...base.equipment[0]!, supply: 'tri' }] })).toThrow('monophasé');
+  });
+  it('signale les surfaces incohérentes et ne déduit pas de connexion neutre-terre', () => {
+    const r = generatorReport({ ...base, surface: 20, earthing: 'TN-C' });
+    expect(r.checks.some(c => c.label === 'Surfaces')).toBe(true);
+    expect(r.checks.find(c => c.label === 'Neutre et terre')?.detail).toContain('aucune liaison N-PE');
+    expect(r.checks.find(c => c.label === 'Câbles, protections et coffret')?.detail).toContain('Aucune section');
+    expect(calcMeta('generateur')?.path).toBe('/generateur');
   });
 });

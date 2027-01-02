@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BibliothequeRouteImport } from './routes/bibliotheque'
 import { Route as CalculatricesRouteImport } from './routes/calculatrices'
 import { Route as CoffretsRouteImport } from './routes/coffrets'
+import { Route as GenerateurRouteImport } from './routes/generateur'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SchemasRouteImport } from './routes/schemas'
 import { Route as SchemasIndustrielsRouteImport } from './routes/schemas-industriels'
@@ -71,6 +72,11 @@ const CalculatricesRoute = CalculatricesRouteImport.update({
 const CoffretsRoute = CoffretsRouteImport.update({
   id: '/coffrets',
   path: '/coffrets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GenerateurRoute = GenerateurRouteImport.update({
+  id: '/generateur',
+  path: '/generateur',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -197,6 +203,7 @@ export interface FileRoutesByFullPath {
   '/bibliotheque': typeof BibliothequeRoute
   '/calculatrices': typeof CalculatricesRoute
   '/coffrets': typeof CoffretsRoute
+  '/generateur': typeof GenerateurRoute
   '/reset-password': typeof ResetPasswordRoute
   '/schemas': typeof SchemasRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
@@ -227,6 +234,7 @@ export interface FileRoutesByTo {
   '/bibliotheque': typeof BibliothequeRoute
   '/calculatrices': typeof CalculatricesRoute
   '/coffrets': typeof CoffretsRoute
+  '/generateur': typeof GenerateurRoute
   '/reset-password': typeof ResetPasswordRoute
   '/schemas': typeof SchemasRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
@@ -259,6 +267,7 @@ export interface FileRoutesById {
   '/bibliotheque': typeof BibliothequeRoute
   '/calculatrices': typeof CalculatricesRoute
   '/coffrets': typeof CoffretsRoute
+  '/generateur': typeof GenerateurRoute
   '/reset-password': typeof ResetPasswordRoute
   '/schemas': typeof SchemasRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
@@ -291,6 +300,7 @@ export interface FileRouteTypes {
     | '/bibliotheque'
     | '/calculatrices'
     | '/coffrets'
+    | '/generateur'
     | '/reset-password'
     | '/schemas'
     | '/schemas-industriels'
@@ -321,6 +331,7 @@ export interface FileRouteTypes {
     | '/bibliotheque'
     | '/calculatrices'
     | '/coffrets'
+    | '/generateur'
     | '/reset-password'
     | '/schemas'
     | '/schemas-industriels'
@@ -352,6 +363,7 @@ export interface FileRouteTypes {
     | '/bibliotheque'
     | '/calculatrices'
     | '/coffrets'
+    | '/generateur'
     | '/reset-password'
     | '/schemas'
     | '/schemas-industriels'
@@ -384,6 +396,7 @@ export interface RootRouteChildren {
   BibliothequeRoute: typeof BibliothequeRoute
   CalculatricesRoute: typeof CalculatricesRoute
   CoffretsRoute: typeof CoffretsRoute
+  GenerateurRoute: typeof GenerateurRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SchemasRoute: typeof SchemasRoute
   SchemasIndustrielsRoute: typeof SchemasIndustrielsRoute
@@ -453,6 +466,13 @@ declare module '@tanstack/react-router' {
       path: '/coffrets'
       fullPath: '/coffrets'
       preLoaderRoute: typeof CoffretsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/generateur': {
+      id: '/generateur'
+      path: '/generateur'
+      fullPath: '/generateur'
+      preLoaderRoute: typeof GenerateurRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -637,6 +657,7 @@ const rootRouteChildren: RootRouteChildren = {
   BibliothequeRoute: BibliothequeRoute,
   CalculatricesRoute: CalculatricesRoute,
   CoffretsRoute: CoffretsRoute,
+  GenerateurRoute: GenerateurRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SchemasRoute: SchemasRoute,
   SchemasIndustrielsRoute: SchemasIndustrielsRoute,

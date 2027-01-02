@@ -20,6 +20,7 @@ function Page() {
         description="Chaque module affiche ses hypothèses, ses formules, ses unités et ses limites. Monophasé et triphasé."
       />
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <li><Link to="/generateur" className="flex h-full flex-col rounded-xl border border-primary/30 bg-card p-5 shadow-card"><span className="text-xs font-semibold text-cyan-deep">XYNERGIX CI PRO · PREMIER LOT</span><h2 className="mt-2 text-lg font-semibold">Générateur d’installation</h2><p className="mt-1 flex-1 text-sm text-muted-foreground">Pièces, équipements, départs de travail et bilan documenté. Aucun choix arbitraire de matériel.</p><span className="mt-4 text-sm font-semibold text-primary">Ouvrir le générateur</span></Link></li>
         {CALCS.map((c, i) => (
           <li key={c.kind}>
             <Link to={c.path} className="group flex h-full flex-col rounded-xl border bg-card p-5 shadow-card transition-colors hover:border-primary">

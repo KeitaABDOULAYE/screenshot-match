@@ -11,6 +11,7 @@ import { useAuth, useSubscription } from "@/hooks/use-auth";
 const NAV = [
   { to: "/", label: "Accueil", icon: Home, exact: true },
   { to: "/dimensionnement", label: "Dimensionnement", icon: Ruler, exact: false },
+  { to: "/generateur", label: "Générateur · PRO", icon: CircuitBoard, exact: false },
   { to: "/projets", label: "Projets et historique", icon: FolderKanban, exact: false },
   { to: "/calculatrices", label: "Calculatrices", icon: Calculator, exact: false },
   { to: "/schemas", label: "Schémas électriques", icon: CircuitBoard, exact: false },
