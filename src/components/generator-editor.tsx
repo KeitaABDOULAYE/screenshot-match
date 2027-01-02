@@ -7,6 +7,7 @@ import { EMPTY_GENERATOR_CABLE } from '@/lib/generator-input';
 import { MATERIAL_LABELS, INSULATION_LABELS, METHOD_LABELS } from '@/lib/calc/tables';
 import { GeneratorCablePurchase } from '@/components/generator-cable-purchase';
 import { GeneratorDistribution } from '@/components/generator-distribution';
+import { GeneratorBudgetEditor } from '@/components/generator-budget-editor';
 import { GeneratorCoffretEditor } from '@/components/generator-coffret-editor';
 
 export function GeneratorEditor({ value: v, onChange, disabled }: { value: GeneratorInput; onChange: (v: GeneratorInput) => void; disabled: boolean }) {
@@ -55,5 +56,6 @@ export function GeneratorEditor({ value: v, onChange, disabled }: { value: Gener
     </Panel>
     <GeneratorDistribution value={v} onChange={onChange} />
     <GeneratorCoffretEditor value={v} onChange={onChange} />
+    <GeneratorBudgetEditor value={v} onChange={onChange} />
   </fieldset>;
 }

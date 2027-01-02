@@ -13,6 +13,9 @@ export function generatorQuoteProposal(v: GeneratorInput): GeneratorQuoteProposa
   const coffret = generatorCoffretProposal(v);
   const issues: string[] = [];
   const lines: QuoteLine[] = [];
+  const b = v.budget;
+  if (b && (new Set(b.prices.map(p => p.key)).size !== b.prices.length || new Set(b.extras.map(e => e.id)).size !== b.extras.length))
+    return { values: null, issues: ['Prix ou articles complémentaires dupliqués : corrigez les identifiants avant de chiffrer. Aucun montant arbitrairement retenu.'] };
   for (const c of g.circuits) {
     lines.push({ id: `equipment:${c.equipmentId}`, designation: `${c.room} · ${c.name}`, unit: 'u', quantity: c.quantity, unitPrice: c.price });
     if (c.sizing.status === 'sized' && c.cable?.length != null) {
@@ -35,10 +38,25 @@ export function generatorQuoteProposal(v: GeneratorInput): GeneratorQuoteProposa
     lines.push({ id: 'enclosure', designation: `Enveloppe seule · ${c.enclosure} · ${c.rows} rangée(s) × ${c.perRow} modules · ${v.coffret!.reference}`, unit: 'u', quantity: 1, unitPrice: null });
     issues.push(...coffret.issues);
   } else issues.push('Enveloppe non reprise : le coffret proposé n’est pas préparé.');
+  if (b) {
+    for (const p of b.prices) {
+      const line = lines.find(l => l.id === p.key);
+      if (!line || !['general', 'enclosure'].includes(p.key) && !p.key.startsWith('diff:') && !p.key.startsWith('protection:')) {
+        issues.push(`Prix ${p.key} non repris : appareil absent du quantitatif ou clé non prise en charge.`);
+        continue;
+      }
+      line.unitPrice = p.price;
+      if (p.price !== null) issues.push(`Source du prix ${line.designation} : ${p.reference || 'à préciser'}.`);
+    }
+    for (const e of b.extras) {
+      lines.push({ id: `extra:${e.id}`, designation: e.designation, unit: e.unit, quantity: e.quantity, unitPrice: e.price });
+      issues.push(`Complément ${e.designation || 'à nommer'} : source ${e.reference || 'à préciser'} ; article à étudier, non ajouté automatiquement aux schémas/coffrets.`);
+    }
+  }
   issues.push('Quantitatif prévisionnel : métré simple = un parcours par départ, sans multiplication par le nombre de récepteurs. Métré documenté = (parcours + surplus d’achat par câble) × nombre de câbles identiques déclaré ; ne modifie pas le dimensionnement électrique. Composition des câbles, neutre/PE, métrés, chutes, accessoires, borniers, peignes, terre, commandes et autres matériels à vérifier et compléter.');
   if (!lines.length) return { values: null, issues: ['Ajoutez au moins un équipement avant de préparer le devis.', ...issues] };
   if (lines.length > 200) return { values: null, issues: ['Le quantitatif dépasse les 200 lignes du devis ; aucun article n’a été supprimé. Scindez l’étude en plusieurs propositions.', ...issues] };
-  const values: QuoteValues = { ...EMPTY_QUOTE, lines, observations: `Source : générateur d’installation · ${v.building}.\n${issues.join('\n')}\nPrix fournisseurs, main-d’œuvre, frais et conditions commerciales à renseigner. Aucun budget complet ni validation technique automatique.` };
+  const values: QuoteValues = { ...EMPTY_QUOTE, lines, labor: b?.labor ?? null, fees: b?.fees ?? null, observations: `Source : générateur d’installation · ${v.building}.\n${issues.join('\n')}\n${b?.observations ? `Observations du chiffrage : ${b.observations}\n` : ''}Prix fournisseurs, main-d’œuvre, frais et conditions commerciales à vérifier et compléter. Aucun budget complet ni validation technique automatique.` };
   quoteTotals(values);
   return { values, issues };
 }

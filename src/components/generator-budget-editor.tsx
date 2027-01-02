@@ -1,0 +1,31 @@
+import { Panel } from '@/components/app-shell';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { EMPTY_GENERATOR_BUDGET, type GeneratorInput } from '@/lib/generator-input';
+import { generatorBudgetTargets } from '@/lib/generator-budget';
+
+export function GeneratorBudgetEditor({ value: v, onChange }: { value: GeneratorInput; onChange: (v: GeneratorInput) => void }) {
+  const b = v.budget;
+  const targets = generatorBudgetTargets(v);
+  const amount = (label: string, n: number | null, change: (n: number | null) => void) => <Label className="block space-y-2"><span>{label}</span><Input aria-label={label} type="number" min={0} max={1e9} step="any" value={n ?? ''} onChange={e => change(e.target.value === '' ? null : Number(e.target.value))} /></Label>;
+  return <Panel><h2 className="font-semibold">Chiffrage complémentaire</h2><p className="my-3 text-sm text-muted-foreground">Prix fournisseurs, articles complémentaires et forfaits en FCFA, sans catalogue de prix ni taxe automatique. Équipements et câbles gardent les prix de leurs champs dédiés. Les prix d’appareils ne sont comptés que si ces appareils sont effectivement repris au quantitatif.</p>
+    {!b ? <Button type="button" variant="outline" onClick={() => onChange({ ...v, budget: structuredClone(EMPTY_GENERATOR_BUDGET) })}>Préparer le chiffrage complémentaire</Button> : <div className="space-y-4">
+      <h3 className="font-semibold">Prix des appareils déclarés ({targets.length})</h3><p className="text-xs text-muted-foreground">Prix liés à l’appareil d’origine, pas à son ordre. Après modification des caractéristiques ou notices, revérifiez le prix et sa source. Retirez les prix obsolètes avant de générer.</p>
+      {targets.map(t => { const price = b.prices.find(p => p.key === t.key) ?? { key: t.key, price: null, reference: '' }; const patch = (p: Partial<typeof price>) => onChange({ ...v, budget: { ...b, prices: [...b.prices.filter(x => x.key !== t.key), { ...price, ...p }] } }); return <div key={t.key} className="rounded-lg border p-4"><h4 className="mb-3 text-sm font-semibold">{t.label}</h4><div className="grid gap-3 sm:grid-cols-2">{amount(`Prix ${t.label} (FCFA)`, price.price, n => patch({ price: n }))}<Label className="block space-y-2"><span>Source du prix {t.label}</span><Input aria-label={`Source du prix ${t.label}`} maxLength={160} value={price.reference} onChange={e => patch({ reference: e.target.value })} /></Label></div></div>; })}
+      {b.prices.some(p => !targets.some(t => t.key === p.key)) && <div role="status" className="rounded-lg bg-warning-soft p-3 text-sm"><p>Des prix ne correspondent plus aux appareils déclarés. Ils ne seront pas additionnés.</p><Button type="button" variant="outline" className="mt-3" onClick={() => onChange({ ...v, budget: { ...b, prices: b.prices.filter(p => targets.some(t => t.key === p.key)) } })}>Retirer les prix obsolètes</Button></div>}
+      <div className="flex flex-wrap justify-between gap-3"><h3 className="font-semibold">Articles complémentaires ({b.extras.length})</h3><Button type="button" variant="outline" disabled={b.extras.length >= 100} onClick={() => onChange({ ...v, budget: { ...b, extras: [...b.extras, { id: crypto.randomUUID(), designation: '', unit: 'u', quantity: 1, price: null, reference: '' }] } })}>Ajouter un article complémentaire</Button></div>
+      <p className="text-xs text-muted-foreground">Borniers, accessoires, terre ou commandes : ajoutez seulement les matériels réellement étudiés. Un article chiffré ne sera pas ajouté automatiquement au schéma ou au coffret.</p>
+      {b.extras.map((e, i) => { const patch = (p: Partial<typeof e>) => onChange({ ...v, budget: { ...b, extras: b.extras.map(x => x.id === e.id ? { ...x, ...p } : x) } }); return <div key={e.id} className="rounded-lg border p-4"><div className="mb-3 flex flex-wrap justify-between gap-2"><h4 className="text-sm font-semibold">Complément {i + 1}</h4><Button type="button" variant="ghost" onClick={() => onChange({ ...v, budget: { ...b, extras: b.extras.filter(x => x.id !== e.id) } })}>Supprimer le complément {i + 1}</Button></div><div className="grid gap-3 sm:grid-cols-2">
+        <Label className="block space-y-2"><span>Désignation du complément {i + 1}</span><Input aria-label={`Désignation du complément ${i + 1}`} maxLength={300} value={e.designation} onChange={x => patch({ designation: x.target.value })} /></Label>
+        <Label className="block space-y-2"><span>Quantité du complément {i + 1}</span><Input aria-label={`Quantité du complément ${i + 1}`} type="number" min={0.001} max={1e6} step="any" value={e.quantity} onChange={x => patch({ quantity: x.target.value === '' ? 0 : Number(x.target.value) })} /></Label>
+        <Label className="block space-y-2"><span>Unité du complément {i + 1}</span><Input aria-label={`Unité du complément ${i + 1}`} maxLength={12} value={e.unit} onChange={x => patch({ unit: x.target.value })} /></Label>
+        {amount(`Prix unitaire du complément ${i + 1} (FCFA)`, e.price, price => patch({ price }))}
+        <Label className="block space-y-2 sm:col-span-2"><span>Source du complément {i + 1}</span><Input aria-label={`Source du complément ${i + 1}`} maxLength={160} value={e.reference} onChange={x => patch({ reference: x.target.value })} /></Label>
+      </div></div>; })}
+      <div className="grid gap-3 sm:grid-cols-2">{amount('Main-d’œuvre prévisionnelle (FCFA)', b.labor, labor => onChange({ ...v, budget: { ...b, labor } }))}{amount('Frais prévisionnels (FCFA)', b.fees, fees => onChange({ ...v, budget: { ...b, fees } }))}<Label className="block space-y-2 sm:col-span-2"><span>Observations du chiffrage</span><Textarea aria-label="Observations du chiffrage" maxLength={1000} value={b.observations} onChange={e => onChange({ ...v, budget: { ...b, observations: e.target.value } })} /></Label></div>
+      <p className="text-xs text-muted-foreground">Vide = non renseigné ; 0 = montant nul déclaré. Totaux arrondis au franc par ligne et par forfait. Un chiffrage complet des articles listés ne prouve pas que tous les matériels nécessaires ont été étudiés.</p>
+    </div>}
+  </Panel>;
+}

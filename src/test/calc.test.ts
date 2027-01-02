@@ -17,6 +17,7 @@ import { tempFactor } from "@/lib/calc/tables";
 import { DEFAULT_SCHEMA, schemaTopology, schemaDifferentials, removeSchemaDifferential, schemaReport } from "@/lib/calc/schema";
 import { generatorCableTakeoff } from '@/lib/calc/generator-takeoff';
 import { generatorInputSchema, EMPTY_GENERATOR_CABLE_PURCHASE } from '@/lib/generator-input';
+import { generatorBudgetTargets } from '@/lib/generator-budget';
 import { generatorQuoteProposal } from '@/lib/calc/generator-quote';
 import { setPendingQuoteDraft, takePendingQuoteDraft } from '@/lib/pending-calc';
 import { EMPTY_QUOTE, quoteTotals } from "@/lib/calc/devis";
@@ -620,6 +621,57 @@ describe('quantitatif issu du générateur', () => {
     const v = generatorQuoteProposal({ ...base, equipment: [{ ...base.equipment[0]!, cable: { ...base.equipment[0]!.cable!, length: 20.125 }, cablePurchase: { ...purchase, count: 3, extraLength: 0.125, price: 12.3 } }] }).values!;
     const line = v.lines.find(l => l.id === 'cable:e')!; expect(line.quantity).toBe(60.75);
     expect(quoteTotals(v).amounts[v.lines.indexOf(line)]).toBe(747);
+  });
+
+  const budget: NonNullable<GeneratorInput['budget']> = { prices: [{ key: 'general', price: 1000, reference: 'Fournisseur Q0' }, { key: 'diff:ID0', price: 500, reference: 'Fournisseur ID0' }, { key: 'protection:e', price: 250, reference: 'Fournisseur Q1' }, { key: 'enclosure', price: 2000, reference: 'Fournisseur enveloppe' }], extras: [{ id: 'accessory', designation: 'Accessoire déclaré', unit: 'u', quantity: 2, price: 12.5, reference: 'Notice accessoire' }], labor: 1000.4, fees: 500.6, observations: 'Conditions utilisateur' };
+  const budgetBase: GeneratorInput = { ...base, equipment: [{ ...base.equipment[0]!, cablePurchase: purchase }], budget };
+  it('additionne prix d’appareils, compléments et forfaits via les totaux existants', () => {
+    const v = generatorQuoteProposal(budgetBase).values!;
+    expect(v.lines).toHaveLength(7); expect(quoteTotals(v)).toMatchObject({ material: 12295, total: 13796, complete: true });
+    expect(v.labor).toBe(1000.4); expect(v.fees).toBe(500.6); expect(v.lines.find(l => l.id === 'extra:accessory')).toMatchObject({ quantity: 2, unitPrice: 12.5 });
+    expect(v.observations).toContain('Conditions utilisateur'); expect(v.observations).toContain('Fournisseur Q0'); expect(v.observations).toContain('non ajouté automatiquement');
+  });
+  it('distingue prix nuls et absents sans accorder un forfait gratuit implicite', () => {
+    const zero = { ...budget, prices: budget.prices.map(p => ({ ...p, price: 0 })), labor: 0, fees: 0 };
+    expect(quoteTotals(generatorQuoteProposal({ ...budgetBase, budget: zero }).values!).complete).toBe(true);
+    const missing = { ...zero, labor: null, prices: zero.prices.map(p => p.key === 'general' ? { ...p, price: null } : p) };
+    const t = quoteTotals(generatorQuoteProposal({ ...budgetBase, budget: missing }).values!); expect(t.complete).toBe(false); expect(t.missing).toContain('Main-d’œuvre');
+  });
+  it('ne réaffecte pas les prix de protections après réorganisation ou retrait d’un équipement', () => {
+    const equipment = [budgetBase.equipment[0]!, { ...budgetBase.equipment[0]!, id: 'other', name: 'Autre' }];
+    const v = generatorQuoteProposal({ ...budgetBase, equipment: [...equipment].reverse(), budget: { ...budget, prices: [...budget.prices, { key: 'protection:other', price: 900, reference: 'Autre fournisseur' }] } }).values!;
+    expect(v.lines.find(l => l.id === 'protection:e')?.unitPrice).toBe(250); expect(v.lines.find(l => l.id === 'protection:other')?.unitPrice).toBe(900);
+    const removed = generatorQuoteProposal({ ...budgetBase, equipment: [equipment[1]!] });
+    expect(removed.values?.lines.find(l => l.id === 'protection:other')?.unitPrice).toBeNull(); expect(removed.issues.join(' ')).toContain('Prix protection:e non repris');
+  });
+  it('ne compte pas un prix d’appareil absent et ne permet pas d’écraser les prix dédiés des équipements/câbles', () => {
+    const p = generatorQuoteProposal({ ...budgetBase, distribution: { ...budgetBase.distribution!, general: null }, budget: { ...budget, prices: [...budget.prices, { key: 'equipment:e', price: 999999, reference: '' }, { key: 'cable:e', price: 999999, reference: '' }] } });
+    expect(p.values?.lines.find(l => l.id === 'equipment:e')?.unitPrice).toBe(1000.4); expect(p.values?.lines.find(l => l.id === 'cable:e')?.unitPrice).toBe(100.4);
+    expect(p.issues.join(' ')).toContain('Prix general non repris'); expect(quoteTotals(p.values!).material).toBe(8545);
+  });
+  it('bloque les doublons de prix ou compléments au lieu de retenir un montant arbitraire', () => {
+    expect(generatorQuoteProposal({ ...budgetBase, budget: { ...budget, prices: [...budget.prices, budget.prices[0]!] } }).values).toBeNull();
+    expect(generatorQuoteProposal({ ...budgetBase, budget: { ...budget, extras: [...budget.extras, budget.extras[0]!] } }).issues.join(' ')).toContain('dupliqués');
+  });
+  it('ne tronque pas les articles lorsque le quantitatif dépasse 200 lignes', () => {
+    const equipment = Array.from({ length: 100 }, (_, i) => ({ ...base.equipment[0]!, id: `e${i}` }));
+    const p = generatorQuoteProposal({ ...base, equipment, budget: { ...budget, extras: Array.from({ length: 100 }, (_, i) => ({ ...budget.extras[0]!, id: `a${i}` })) } });
+    expect(p.values).toBeNull(); expect(p.issues.join(' ')).toContain('aucun article n’a été supprimé');
+  });
+  it('garde un complément sans désignation ou prix comme chiffrage incomplet et valide les limites', () => {
+    const v = generatorQuoteProposal({ ...budgetBase, budget: { ...budget, extras: [{ ...budget.extras[0]!, designation: '', price: null }] } }).values!;
+    expect(quoteTotals(v).complete).toBe(false);
+    for (const patch of [{ labor: -1 }, { fees: 1000000001 }, { extras: [{ ...budget.extras[0]!, quantity: 0 }] }, { prices: [{ ...budget.prices[0]!, price: -1 }] }]) expect(generatorInputSchema.safeParse({ ...budgetBase, budget: { ...budget, ...patch } }).success).toBe(false);
+  });
+  it('conserve les anciens prix absents et transfère le chiffrage complet sans toucher aux dessins ni entrées', () => {
+    const before = structuredClone(budgetBase); const p = generatorQuoteProposal(budgetBase); expect(p.values).not.toBeNull(); setPendingQuoteDraft(p.values!);
+    p.values!.labor = 999; expect(takePendingQuoteDraft()?.labor).toBe(1000.4); expect(budgetBase).toEqual(before);
+    expect(generatorSchemaProposal(budgetBase).values).toEqual(generatorSchemaProposal(base).values); expect(generatorCoffretProposal(budgetBase).values).toEqual(generatorCoffretProposal(base).values);
+    expect(generatorQuoteProposal(base).values?.lines.find(l => l.id === 'general')?.unitPrice).toBeNull();
+  });
+  it('génère des cibles de prix liées aux appareils déclarés sans indices interchangeables', () => {
+    expect(generatorBudgetTargets(base).map(t => t.key)).toEqual(['general', 'diff:ID0', 'protection:e', 'enclosure']);
+    expect(generatorBudgetTargets({ ...base, equipment: [{ ...base.equipment[0]!, id: 'other' }] }).some(t => t.key === 'protection:e')).toBe(false);
   });
 
 });

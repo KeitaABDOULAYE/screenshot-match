@@ -38,6 +38,12 @@ export const generatorCoffretSchema = z.object({
 export const EMPTY_GENERATOR_COFFRET: z.infer<typeof generatorCoffretSchema> = {
   enclosure: null, rows: null, perRow: null, reserve: null, reference: '', devices: [],
 };
+export const generatorBudgetSchema = z.object({
+  prices: z.array(z.object({ key: z.string().min(1).max(160), price: z.number().min(0).max(1e9).nullable(), reference: z.string().trim().max(160) })).max(110),
+  extras: z.array(z.object({ id: text.min(1), designation: z.string().trim().max(300), unit: z.string().trim().max(12), quantity: positive, price: z.number().min(0).max(1e9).nullable(), reference: z.string().trim().max(160) })).max(100),
+  labor: z.number().min(0).max(1e9).nullable(), fees: z.number().min(0).max(1e9).nullable(), observations: z.string().max(1000),
+});
+export const EMPTY_GENERATOR_BUDGET: z.infer<typeof generatorBudgetSchema> = { prices: [], extras: [], labor: null, fees: null, observations: '' };
 export const generatorInputSchema = z.object({
   building: z.enum(["Logement", "Villa", "Appartement", "Bureau", "Commerce", "Atelier", "Usine", "Autre"]),
   surface: positive.nullable(), levels: z.number().int().min(1).max(100).nullable(),
@@ -46,6 +52,7 @@ export const generatorInputSchema = z.object({
   ks: z.number().positive().max(1).nullable(), conditions: z.string().max(2000),
   distribution: generatorDistributionSchema.optional(),
   coffret: generatorCoffretSchema.optional(),
+  budget: generatorBudgetSchema.optional(),
   rooms: z.array(z.object({ id: text.min(1), name: text.min(1), usage: text, surface: positive.nullable() })).min(1).max(30),
   equipment: z.array(z.object({
     id: text.min(1), roomId: text.min(1), name: text.min(1),
