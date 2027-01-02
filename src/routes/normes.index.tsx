@@ -12,7 +12,7 @@ export const Route = createFileRoute("/normes/")({
   validateSearch: z.object({ q: z.string().optional(), cat: z.string().optional(), page: z.number().optional() }),
   loaderDeps: ({ search }) => normalizeStandardFilters(search),
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(standardsQuery(deps)),
-  head: () => seo("Bibliothèque des normes", "Références NF C 15-100 et IEC : domaines, éditions et résumés pédagogiques sourcés pour les installations, protections et tableaux."),
+  head: () => seo("Bibliothèque des normes", "Références NF C 15-100, NF C 13-100/200 et IEC : basse tension, HTA, foudre, appareillage industriel et tableaux, avec sources officielles."),
   component: Page, errorComponent: RouteError, notFoundComponent: RouteNotFound,
 });
 function Page() {

@@ -3,7 +3,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageHeader, Panel } from "@/components/app-shell";
 import { RouteError, RouteNotFound } from "@/components/route-states";
 import { Button } from "@/components/ui/button";
-import { standardQuery } from "@/lib/standards";
+import { relatedStandards, standardQuery } from "@/lib/standards";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/normes/$slug")({
@@ -19,6 +19,7 @@ function Page() {
   const { slug } = Route.useParams();
   const { data: s } = useSuspenseQuery(standardQuery(slug));
   if (!s) return <RouteNotFound />;
+  const related = relatedStandards(s.slug);
   return <div>
     <Button variant="outline" className="mb-6" asChild><Link to="/normes">Toutes les normes</Link></Button>
     <PageHeader eyebrow="Fiche fondamentale · FREE" title={s.designation} description={s.title} />
@@ -26,6 +27,8 @@ function Page() {
     <div className="grid gap-5 md:grid-cols-2"><Panel><h2 className="font-semibold">Domaine d’application</h2><p className="mt-3 text-sm">{s.scope}</p><h2 className="mt-5 font-semibold">Objectif</h2><p className="mt-3 text-sm">{s.objective}</p></Panel><Panel><h2 className="font-semibold">Notions à connaître</h2><ul className="mt-3 list-disc space-y-3 pl-5 text-sm">{s.notions.map((n) => <li key={n}>{n}</li>)}</ul></Panel></div>
     <Panel className="mt-5"><h2 className="font-semibold">Limites et applicabilité</h2><p className="mt-3 text-sm">{s.limits}</p><p className="mt-3 text-sm text-muted-foreground">Cette fiche est un résumé pédagogique de la notice officielle, pas le texte normatif. Elle ne valide ni une installation ni sa conformité et ne crée aucune obligation réglementaire locale.</p></Panel>
     {s.category === "tableaux" && <Button className="mt-5" variant="outline" asChild><Link to="/coffrets">Ouvrir la vue de face des coffrets</Link></Button>}
-    {s.category === "protections" && <Button className="mt-5" variant="outline" asChild><Link to="/dimensionnement/protections">Ouvrir le calcul des protections</Link></Button>}
+    {related.length > 0 && <Panel className="mt-5"><h2 className="font-semibold">Références à consulter ensemble</h2><p className="mt-2 text-sm text-muted-foreground">Des domaines complémentaires ou distincts, pas des normes interchangeables.</p><nav aria-label="Références liées" className="mt-3 flex flex-wrap gap-2">{related.map((r) => <Button key={r.slug} variant="outline" asChild><Link to="/normes/$slug" params={{ slug: r.slug }}>Consulter {r.label}</Link></Button>)}</nav></Panel>}
+    {["iec-60898-1", "iec-61008-1", "iec-61009-1", "iec-60947-2"].includes(s.slug) && <Button className="mt-5" variant="outline" asChild><Link to="/dimensionnement/protections">Ouvrir le calcul des protections</Link></Button>}
+    {s.slug === "iec-60947-4-1" && <Button className="mt-5" variant="outline" asChild><Link to="/schemas-industriels">Ouvrir le démarrage direct</Link></Button>}
   </div>;
 }
