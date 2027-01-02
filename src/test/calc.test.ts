@@ -10,7 +10,7 @@ import { fuseK3, selectProtection } from "@/lib/calc/protection";
 import { tempFactor } from "@/lib/calc/tables";
 import { DEFAULT_SCHEMA, schemaTopology, schemaDifferentials, removeSchemaDifferential, schemaReport } from "@/lib/calc/schema";
 import { EMPTY_QUOTE, quoteTotals } from "@/lib/calc/devis";
-import { DEFAULT_INDUSTRIAL, INDUSTRIAL_CONNECTIONS, industrialTopology, industrialReport } from "@/lib/calc/industrial";
+import { DEFAULT_INDUSTRIAL, INDUSTRIAL_CONNECTIONS, industrialTopology, industrialReport, industrialWiringSchedule } from "@/lib/calc/industrial";
 import { calcMeta } from "@/lib/calc";
 import { stepEvidence } from "@/lib/project-workflow";
 import { voltageDrop } from "@/lib/calc/voltage-drop";
@@ -249,6 +249,39 @@ describe("commande et puissance industrielle", () => {
   it("associe le nouveau schéma aux documents de l’étape 6 et à la réouverture", () => {
     expect(calcMeta('schema-industriel')?.path).toBe('/schemas-industriels');
     expect(stepEvidence(5, [{ id: 'industrial1', kind: 'schema-industriel', updated_at: '2027-01-02' }])).toBe('industrial1:2027-01-02');
+  });
+});
+
+describe("repérage industriel borne à borne", () => {
+  it("conserve les identifiants des fils après retrait et rétablissement des liaisons", () => {
+    const original = industrialWiringSchedule(DEFAULT_INDUSTRIAL);
+    const changed = industrialWiringSchedule({ ...DEFAULT_INDUSTRIAL, connections: { ...DEFAULT_INDUSTRIAL.connections, powerL1: false } });
+    expect(original[0]?.wireRef).toBe('W01');
+    expect(changed[0]?.wireRef).toBe('W05');
+    expect(changed).toEqual(original.filter(w => w.connection !== 'powerL1'));
+    expect(new Set(original.map(w => w.wireRef)).size).toBe(original.length);
+  });
+  it("utilise les repères saisis sans changer les connexions ni les anciens schémas", () => {
+    const original = structuredClone(DEFAULT_INDUSTRIAL);
+    const v = { ...original, terminalLabels: { 'source:L1': ' Source atelier L1 ', 'Q1:in:L1': ' Q1 borne selon notice ' } };
+    const wire = industrialWiringSchedule(v)[0];
+    expect(wire).toMatchObject({ from: 'source:L1', to: 'Q1:in:L1', fromLabel: 'Source atelier L1', toLabel: 'Q1 borne selon notice', documented: true });
+    expect(industrialTopology(v).wires).toEqual(industrialTopology(original).wires);
+    expect(original).toEqual(DEFAULT_INDUSTRIAL);
+  });
+  it("signale les bornes non documentées et inclut uniquement les fils actifs dans le rapport", () => {
+    const v = { ...DEFAULT_INDUSTRIAL, terminalLabels: { 'source:L1': 'Départ réel' }, connections: { ...DEFAULT_INDUSTRIAL.connections, hold: false } };
+    expect(industrialWiringSchedule(v)[0]?.documented).toBe(false);
+    const report = industrialReport(v);
+    expect(report.steps.find(s => s.title === 'Liaison W01 · L1')?.formula).toBe('Départ réel → Q1:in:L1');
+    expect(report.steps.filter(s => s.title.startsWith('Liaison '))).toHaveLength(20);
+    expect(report.steps.some(s => s.title.startsWith('Liaison W19'))).toBe(false);
+  });
+  it("reste utilisable sans fil actif et refuse un repère trop long", () => {
+    const connections = Object.fromEntries(INDUSTRIAL_CONNECTIONS.map(c => [c.key, false])) as typeof DEFAULT_INDUSTRIAL.connections;
+    expect(industrialWiringSchedule({ ...DEFAULT_INDUSTRIAL, connections })).toEqual([]);
+    expect(industrialTopology({ ...DEFAULT_INDUSTRIAL, connections }).terminals).toContain('KM1:A1');
+    expect(() => industrialReport({ ...DEFAULT_INDUSTRIAL, terminalLabels: { 'KM1:A1': 'x'.repeat(61) } })).toThrow('60 caractères');
   });
 });
 
