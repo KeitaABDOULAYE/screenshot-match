@@ -20,6 +20,7 @@ import { Route as GenerateurRouteImport } from './routes/generateur'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SchemasRouteImport } from './routes/schemas'
 import { Route as SchemasIndustrielsRouteImport } from './routes/schemas-industriels'
+import { Route as SchemasInversionRouteImport } from './routes/schemas-inversion'
 import { Route as AuthenticatedCompteRouteImport } from './routes/_authenticated/compte'
 import { Route as AuthenticatedDevisGenerateurRouteImport } from './routes/_authenticated/devis-generateur'
 import { Route as DimensionnementIndexRouteImport } from './routes/dimensionnement.index'
@@ -93,6 +94,11 @@ const SchemasRoute = SchemasRouteImport.update({
 const SchemasIndustrielsRoute = SchemasIndustrielsRouteImport.update({
   id: '/schemas-industriels',
   path: '/schemas-industriels',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchemasInversionRoute = SchemasInversionRouteImport.update({
+  id: '/schemas-inversion',
+  path: '/schemas-inversion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedCompteRoute = AuthenticatedCompteRouteImport.update({
@@ -214,6 +220,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/schemas': typeof SchemasRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
+  '/schemas-inversion': typeof SchemasInversionRoute
   '/compte': typeof AuthenticatedCompteRoute
   '/devis-generateur': typeof AuthenticatedDevisGenerateurRoute
   '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
@@ -246,6 +253,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/schemas': typeof SchemasRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
+  '/schemas-inversion': typeof SchemasInversionRoute
   '/compte': typeof AuthenticatedCompteRoute
   '/devis-generateur': typeof AuthenticatedDevisGenerateurRoute
   '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
@@ -280,6 +288,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/schemas': typeof SchemasRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
+  '/schemas-inversion': typeof SchemasInversionRoute
   '/_authenticated/compte': typeof AuthenticatedCompteRoute
   '/_authenticated/devis-generateur': typeof AuthenticatedDevisGenerateurRoute
   '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
@@ -314,6 +323,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/schemas'
     | '/schemas-industriels'
+    | '/schemas-inversion'
     | '/compte'
     | '/devis-generateur'
     | '/dimensionnement/bilan-puissance'
@@ -346,6 +356,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/schemas'
     | '/schemas-industriels'
+    | '/schemas-inversion'
     | '/compte'
     | '/devis-generateur'
     | '/dimensionnement/bilan-puissance'
@@ -379,6 +390,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/schemas'
     | '/schemas-industriels'
+    | '/schemas-inversion'
     | '/_authenticated/compte'
     | '/_authenticated/devis-generateur'
     | '/dimensionnement/bilan-puissance'
@@ -413,6 +425,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SchemasRoute: typeof SchemasRoute
   SchemasIndustrielsRoute: typeof SchemasIndustrielsRoute
+  SchemasInversionRoute: typeof SchemasInversionRoute
   DimensionnementBilanPuissanceRoute: typeof DimensionnementBilanPuissanceRoute
   DimensionnementCablesRoute: typeof DimensionnementCablesRoute
   DimensionnementChuteTensionRoute: typeof DimensionnementChuteTensionRoute
@@ -507,6 +520,13 @@ declare module '@tanstack/react-router' {
       path: '/schemas-industriels'
       fullPath: '/schemas-industriels'
       preLoaderRoute: typeof SchemasIndustrielsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schemas-inversion': {
+      id: '/schemas-inversion'
+      path: '/schemas-inversion'
+      fullPath: '/schemas-inversion'
+      preLoaderRoute: typeof SchemasInversionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/compte': {
@@ -683,6 +703,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SchemasRoute: SchemasRoute,
   SchemasIndustrielsRoute: SchemasIndustrielsRoute,
+  SchemasInversionRoute: SchemasInversionRoute,
   DimensionnementBilanPuissanceRoute: DimensionnementBilanPuissanceRoute,
   DimensionnementCablesRoute: DimensionnementCablesRoute,
   DimensionnementChuteTensionRoute: DimensionnementChuteTensionRoute,

@@ -24,6 +24,7 @@ import { generatorQuoteProposal } from '@/lib/calc/generator-quote';
 import { setPendingQuoteDraft, takePendingQuoteDraft } from '@/lib/pending-calc';
 import { EMPTY_QUOTE, quoteTotals } from "@/lib/calc/devis";
 import { DEFAULT_INDUSTRIAL, INDUSTRIAL_CONNECTIONS, industrialTopology, industrialReport, industrialWiringSchedule } from "@/lib/calc/industrial";
+import { DEFAULT_REVERSING, REVERSING_CONNECTIONS, reversingTopology, reversingReport, reversingWiringSchedule } from '@/lib/calc/reversing';
 import { calcMeta } from "@/lib/calc";
 import { stepEvidence } from "@/lib/project-workflow";
 import { voltageDrop } from "@/lib/calc/voltage-drop";
@@ -850,4 +851,76 @@ describe('quantitatif issu du générateur', () => {
     expect(generatorBudgetTargets({ ...base, equipment: [{ ...base.equipment[0]!, id: 'other' }] }).some(t => t.key === 'protection:e')).toBe(false);
   });
 
+});
+
+describe('inversion de sens industrielle', () => {
+  it('conserve le sens 1 et permute L1/L3 seulement dans le chemin KM2', () => {
+    const wires = reversingTopology(DEFAULT_REVERSING).wires;
+    for (const phase of ['L1', 'L2', 'L3']) expect(wires.find(w => w.from === `KM1:out:${phase}`)?.to).toBe(`jonction:${phase}`);
+    expect(wires.find(w => w.from === 'KM2:out:L1')?.to).toBe('jonction:L3');
+    expect(wires.find(w => w.from === 'KM2:out:L2')?.to).toBe('jonction:L2');
+    expect(wires.find(w => w.from === 'KM2:out:L3')?.to).toBe('jonction:L1');
+    expect(wires.filter(w => w.from.startsWith('F1:out:'))).toHaveLength(3);
+  });
+  it('met le NF opposé en série avec chaque bobine sans relier la puissance à la commande', () => {
+    const wires = reversingTopology(DEFAULT_REVERSING).wires;
+    expect(wires.find(w => w.from === 'branche1:aval')?.to).toBe('KM2:NF:in');
+    expect(wires.find(w => w.from === 'KM2:NF:out')?.to).toBe('KM1:A1');
+    expect(wires.find(w => w.from === 'branche2:aval')?.to).toBe('KM1:NF:in');
+    expect(wires.find(w => w.from === 'KM1:NF:out')?.to).toBe('KM2:A1');
+    expect(wires.some(w => w.conductor === 'C' && (w.from.includes(':out:L') || w.to.includes(':in:L')))).toBe(false);
+  });
+  it('sépare PE et retours des deux bobines', () => {
+    const wires = reversingTopology(DEFAULT_REVERSING).wires;
+    expect(wires.filter(w => w.conductor === 'PE').map(w => [w.from, w.to])).toEqual([['terre:PE', 'M1:PE']]);
+    expect(wires.filter(w => w.conductor === 'R').map(w => [w.from, w.to])).toEqual([['KM1:A2', 'commande:retour'], ['KM2:A2', 'commande:retour']]);
+    expect(wires.some(w => w.to.endsWith(':N'))).toBe(false);
+  });
+  it('retire chaque groupe sans renuméroter les autres fils ni modifier le modèle direct', () => {
+    const initial = structuredClone(DEFAULT_INDUSTRIAL);
+    const all = reversingTopology(DEFAULT_REVERSING).wires;
+    for (const c of REVERSING_CONNECTIONS) {
+      const changed = reversingTopology({ ...DEFAULT_REVERSING, connections: { ...DEFAULT_REVERSING.connections, [c.key]: false } });
+      expect(changed.wires).toEqual(all.filter(w => w.connection !== c.key));
+      expect(changed.missing.map(m => m.key)).toEqual([c.key]);
+    }
+    expect(new Set(all.map(w => w.wireRef)).size).toBe(all.length);
+    expect(DEFAULT_INDUSTRIAL).toEqual(initial);
+  });
+  it('signale le retrait de verrouillage comme défaut sans valider la mécanique', () => {
+    const report = reversingReport({ ...DEFAULT_REVERSING, connections: { ...DEFAULT_REVERSING.connections, lock1: false } });
+    expect(report.checks.find(c => c.label === 'Verrouillages électriques croisés')?.status).toBe('fail');
+    expect(report.checks.find(c => c.label === 'Verrouillage mécanique')?.detail).toContain('non documenté');
+    const declared = reversingReport({ ...DEFAULT_REVERSING, mechanicalInterlock: true, interlockReference: 'Notice utilisateur' });
+    expect(declared.checks.find(c => c.label === 'Verrouillage mécanique')?.status).toBe('warn');
+    expect(declared.checks.find(c => c.label === 'Verrouillage mécanique')?.detail).toContain('ce n’est pas une validation');
+    expect(reversingReport({ ...DEFAULT_REVERSING, mechanicalInterlock: true }).checks.find(c => c.label === 'Verrouillage mécanique')?.detail).toContain('non documenté');
+  });
+  it('conserve le courant théorique et refuse les entrées invalides', () => {
+    expect(reversingReport(DEFAULT_REVERSING).summary.find(s => s.label === 'Courant théorique à pleine charge')).toEqual({ label: 'Courant théorique à pleine charge', value: '14,47 A' });
+    expect(() => reversingReport({ ...DEFAULT_REVERSING, voltage: 0 })).toThrow('Tension');
+    expect(() => reversingReport({ ...DEFAULT_REVERSING, commandType: 'bad' as 'dc' })).toThrow('commande');
+    expect(() => reversingReport({ ...DEFAULT_REVERSING, eta: 101 })).toThrow('Rendement');
+    expect(reversingReport(DEFAULT_REVERSING).checks.find(c => c.label === 'Changement de sens et sécurité')?.detail).toContain('immobilisation');
+  });
+  it('nomme les bornes sans changer les connexions et limite les repères', () => {
+    const v = { ...DEFAULT_REVERSING, terminalLabels: { 'KM2:NF:out': 'KM2 auxiliaire NF sortie', 'KM1:A1': 'KM1 bobine entrée' } };
+    const wire = reversingWiringSchedule(v).find(w => w.from === 'KM2:NF:out');
+    expect(wire?.toLabel).toBe('KM1 bobine entrée');
+    expect(wire?.documented).toBe(true);
+    expect(reversingTopology(v).wires).toEqual(reversingTopology(DEFAULT_REVERSING).wires);
+    expect(() => reversingReport({ ...v, terminalLabels: { 'KM2:NF:out': 'x'.repeat(61) } })).toThrow('60 caractères');
+  });
+  it('conserve les bornes même quand aucun fil n’est déclaré', () => {
+    const connections = { ...DEFAULT_REVERSING.connections };
+    for (const c of REVERSING_CONNECTIONS) connections[c.key] = false;
+    expect(reversingWiringSchedule({ ...DEFAULT_REVERSING, connections })).toEqual([]);
+    expect(reversingTopology({ ...DEFAULT_REVERSING, connections }).terminals).toContain('KM2:A1');
+    expect(reversingReport({ ...DEFAULT_REVERSING, connections }).summary.find(s => s.label === 'Liaisons retirées')?.value).toBe('16');
+  });
+  it('identifie le nouveau schéma dans les projets sans remplacer le démarrage direct', () => {
+    expect(calcMeta('schema-inversion')?.path).toBe('/schemas-inversion');
+    expect(calcMeta('schema-industriel')?.path).toBe('/schemas-industriels');
+    expect(stepEvidence(5, [{ id: 'reverse1', kind: 'schema-inversion', updated_at: '2027-01-02' }])).toBe('reverse1:2027-01-02');
+  });
 });
