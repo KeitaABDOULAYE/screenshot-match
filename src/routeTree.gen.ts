@@ -18,6 +18,7 @@ import { Route as CalculatricesRouteImport } from './routes/calculatrices'
 import { Route as CoffretsRouteImport } from './routes/coffrets'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SchemasRouteImport } from './routes/schemas'
+import { Route as SchemasIndustrielsRouteImport } from './routes/schemas-industriels'
 import { Route as AuthenticatedCompteRouteImport } from './routes/_authenticated/compte'
 import { Route as DimensionnementIndexRouteImport } from './routes/dimensionnement.index'
 import { Route as DimensionnementBilanPuissanceRouteImport } from './routes/dimensionnement.bilan-puissance'
@@ -78,6 +79,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const SchemasRoute = SchemasRouteImport.update({
   id: '/schemas',
   path: '/schemas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchemasIndustrielsRoute = SchemasIndustrielsRouteImport.update({
+  id: '/schemas-industriels',
+  path: '/schemas-industriels',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedCompteRoute = AuthenticatedCompteRouteImport.update({
@@ -181,6 +187,7 @@ export interface FileRoutesByFullPath {
   '/coffrets': typeof CoffretsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/schemas': typeof SchemasRoute
+  '/schemas-industriels': typeof SchemasIndustrielsRoute
   '/compte': typeof AuthenticatedCompteRoute
   '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
   '/dimensionnement/cables': typeof DimensionnementCablesRoute
@@ -208,6 +215,7 @@ export interface FileRoutesByTo {
   '/coffrets': typeof CoffretsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/schemas': typeof SchemasRoute
+  '/schemas-industriels': typeof SchemasIndustrielsRoute
   '/compte': typeof AuthenticatedCompteRoute
   '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
   '/dimensionnement/cables': typeof DimensionnementCablesRoute
@@ -237,6 +245,7 @@ export interface FileRoutesById {
   '/coffrets': typeof CoffretsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/schemas': typeof SchemasRoute
+  '/schemas-industriels': typeof SchemasIndustrielsRoute
   '/_authenticated/compte': typeof AuthenticatedCompteRoute
   '/dimensionnement/bilan-puissance': typeof DimensionnementBilanPuissanceRoute
   '/dimensionnement/cables': typeof DimensionnementCablesRoute
@@ -266,6 +275,7 @@ export interface FileRouteTypes {
     | '/coffrets'
     | '/reset-password'
     | '/schemas'
+    | '/schemas-industriels'
     | '/compte'
     | '/dimensionnement/bilan-puissance'
     | '/dimensionnement/cables'
@@ -293,6 +303,7 @@ export interface FileRouteTypes {
     | '/coffrets'
     | '/reset-password'
     | '/schemas'
+    | '/schemas-industriels'
     | '/compte'
     | '/dimensionnement/bilan-puissance'
     | '/dimensionnement/cables'
@@ -321,6 +332,7 @@ export interface FileRouteTypes {
     | '/coffrets'
     | '/reset-password'
     | '/schemas'
+    | '/schemas-industriels'
     | '/_authenticated/compte'
     | '/dimensionnement/bilan-puissance'
     | '/dimensionnement/cables'
@@ -350,6 +362,7 @@ export interface RootRouteChildren {
   CoffretsRoute: typeof CoffretsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SchemasRoute: typeof SchemasRoute
+  SchemasIndustrielsRoute: typeof SchemasIndustrielsRoute
   DimensionnementBilanPuissanceRoute: typeof DimensionnementBilanPuissanceRoute
   DimensionnementCablesRoute: typeof DimensionnementCablesRoute
   DimensionnementChuteTensionRoute: typeof DimensionnementChuteTensionRoute
@@ -428,6 +441,13 @@ declare module '@tanstack/react-router' {
       path: '/schemas'
       fullPath: '/schemas'
       preLoaderRoute: typeof SchemasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schemas-industriels': {
+      id: '/schemas-industriels'
+      path: '/schemas-industriels'
+      fullPath: '/schemas-industriels'
+      preLoaderRoute: typeof SchemasIndustrielsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/compte': {
@@ -579,6 +599,7 @@ const rootRouteChildren: RootRouteChildren = {
   CoffretsRoute: CoffretsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SchemasRoute: SchemasRoute,
+  SchemasIndustrielsRoute: SchemasIndustrielsRoute,
   DimensionnementBilanPuissanceRoute: DimensionnementBilanPuissanceRoute,
   DimensionnementCablesRoute: DimensionnementCablesRoute,
   DimensionnementChuteTensionRoute: DimensionnementChuteTensionRoute,

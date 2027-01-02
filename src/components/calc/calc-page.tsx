@@ -46,7 +46,7 @@ function echoInputs<T extends object>(fields: FieldDef<T>[], values: T): ReportL
     });
 }
 
-export function CalcPage<T extends object>({ def, extra }: { def: CalcDef<T>; extra?: (values: T, update: (next: T) => void) => ReactNode }) {
+export function CalcPage<T extends object>({ def, extra, visualization }: { def: CalcDef<T>; extra?: (values: T, update: (next: T) => void) => ReactNode; visualization?: (values: T, update: (next: T) => void) => ReactNode }) {
   const [values, setValues] = useState<T>(def.defaults);
   const [editing, setEditing] = useState<PendingCalc | null>(null);
   const [dialog, setDialog] = useState(false);
@@ -113,6 +113,7 @@ export function CalcPage<T extends object>({ def, extra }: { def: CalcDef<T>; ex
         </div>
       )}
 
+      {visualization && <div className="mb-6 min-w-0">{visualization(values, update)}</div>}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <Panel className="h-fit">
           <div className="mb-4 flex items-center justify-between">

@@ -10,6 +10,9 @@ import { fuseK3, selectProtection } from "@/lib/calc/protection";
 import { tempFactor } from "@/lib/calc/tables";
 import { DEFAULT_SCHEMA, schemaTopology, schemaDifferentials, removeSchemaDifferential, schemaReport } from "@/lib/calc/schema";
 import { EMPTY_QUOTE, quoteTotals } from "@/lib/calc/devis";
+import { DEFAULT_INDUSTRIAL, INDUSTRIAL_CONNECTIONS, industrialTopology, industrialReport } from "@/lib/calc/industrial";
+import { calcMeta } from "@/lib/calc";
+import { stepEvidence } from "@/lib/project-workflow";
 import { voltageDrop } from "@/lib/calc/voltage-drop";
 import { isProActive, PRO_PRICE_FCFA, TRIAL_DAYS } from "@/lib/plan";
 
@@ -201,6 +204,51 @@ describe("groupes différentiels", () => {
     expect(report.table?.rows[1]?.[0]).toBe('Q2 / ID1');
     expect(report.hypotheses.join(' ')).toContain('ID1 : 40 A, 300 mA, type AC');
     expect(report.hypotheses.join(' ')).toContain('Notice 1');
+  });
+});
+
+describe("commande et puissance industrielle", () => {
+  it("sépare la commande, les trois phases et le PE sans raccorder leurs retours", () => {
+    const { wires, missing } = industrialTopology(DEFAULT_INDUSTRIAL);
+    expect(missing).toEqual([]);
+    expect(wires.filter(w => ['L1', 'L2', 'L3'].includes(w.conductor))).toHaveLength(12);
+    expect(wires.filter(w => w.conductor === 'PE')).toEqual([expect.objectContaining({ from: 'terre:PE', to: 'M1:PE' })]);
+    expect(wires.filter(w => w.conductor === 'C' || w.conductor === 'R').every(w => !w.from.startsWith('source:L') && !w.to.startsWith('M1:') && !w.from.includes('PE') && !w.to.includes('PE'))).toBe(true);
+    expect(wires.some(w => w.to === 'M1:N')).toBe(false);
+  });
+  it("place marche et auto-maintien entre les mêmes jonctions mais via des contacts distincts", () => {
+    const { wires } = industrialTopology(DEFAULT_INDUSTRIAL);
+    expect(wires).toContainEqual(expect.objectContaining({ from: 'jonction:amont', to: 'S1:in' }));
+    expect(wires).toContainEqual(expect.objectContaining({ from: 'jonction:amont', to: 'KM1:aux:in' }));
+    expect(wires.filter(w => w.to === 'jonction:aval').map(w => w.from).sort()).toEqual(['KM1:aux:out', 'S1:out']);
+    expect(wires.some(w => w.from === 'jonction:amont' && w.to === 'jonction:aval')).toBe(false);
+  });
+  it("retire chaque liaison décochée du graphe et la signale sans toucher aux autres", () => {
+    for (const c of INDUSTRIAL_CONNECTIONS) {
+      const result = industrialTopology({ ...DEFAULT_INDUSTRIAL, connections: { ...DEFAULT_INDUSTRIAL.connections, [c.key]: false } });
+      expect(result.wires.some(w => w.connection === c.key)).toBe(false);
+      expect(result.wires).toEqual(industrialTopology(DEFAULT_INDUSTRIAL).wires.filter(w => w.connection !== c.key));
+      expect(result.missing).toEqual([c]);
+    }
+  });
+  it("calcule le courant avec les valeurs saisies et signale les notices absentes", () => {
+    const report = industrialReport(DEFAULT_INDUSTRIAL);
+    expect(report.summary.find(s => s.label === 'Courant théorique à pleine charge')?.value).toBe('14,47 A');
+    expect(report.checks.find(c => c.label === 'Documentation des appareils')?.detail).toContain('Q1, KM1, F1');
+    const updated = industrialReport({ ...DEFAULT_INDUSTRIAL, power: 15, protection: 'Q1 notice', contactor: 'KM1 notice', thermal: 'F1 notice', reference: 'Étude utilisateur' });
+    expect(updated.summary.find(s => s.label === 'Courant théorique à pleine charge')?.value).toBe('28,94 A');
+    expect(updated.references).toEqual(['Étude utilisateur']);
+    expect(updated.checks.find(c => c.label === 'Documentation des appareils')?.status).toBe('warn');
+  });
+  it("refuse les tensions, rendement et facteur de puissance invalides", () => {
+    expect(() => industrialReport({ ...DEFAULT_INDUSTRIAL, voltage: 0 })).toThrow('Tension');
+    expect(() => industrialReport({ ...DEFAULT_INDUSTRIAL, commandVoltage: NaN })).toThrow('commande');
+    expect(() => industrialReport({ ...DEFAULT_INDUSTRIAL, eta: 101 })).toThrow('Rendement');
+    expect(() => industrialReport({ ...DEFAULT_INDUSTRIAL, cosphi: 0 })).toThrow('Facteur');
+  });
+  it("associe le nouveau schéma aux documents de l’étape 6 et à la réouverture", () => {
+    expect(calcMeta('schema-industriel')?.path).toBe('/schemas-industriels');
+    expect(stepEvidence(5, [{ id: 'industrial1', kind: 'schema-industriel', updated_at: '2027-01-02' }])).toBe('industrial1:2027-01-02');
   });
 });
 

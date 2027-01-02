@@ -8,7 +8,7 @@ export const PROJECT_STEPS = [
   { title: 'Bilan de puissance', detail: 'Puissances installées et appelées, coefficients ku/ks et courant d’emploi.', kinds: ['bilan-puissance'] },
   { title: 'Conception de l’installation', detail: 'Organisation des circuits, architecture de distribution et répartition des phases.', kinds: ['schema'] },
   { title: 'Dimensionnement', detail: 'Câbles, protections, chutes de tension, éclairage, moteurs et mise à la terre.', kinds: ['cables', 'protections', 'chute-tension', 'terre', 'eclairage', 'moteurs'] },
-  { title: 'Réalisation des schémas', detail: 'Schémas de distribution et implantation des appareils dans les coffrets.', kinds: ['schema', 'coffret'] },
+  { title: 'Réalisation des schémas', detail: 'Schémas de distribution, commande/puissance industrielle et implantation des appareils dans les coffrets.', kinds: ['schema', 'schema-industriel', 'coffret'] },
   { title: 'Quantitatif et matériel', detail: 'Matériels, câbles, accessoires, quantités et références techniques à vérifier.', kinds: ['devis'] },
   { title: 'Devis', detail: 'Prix fournisseurs, main-d’œuvre, frais et conditions commerciales.', kinds: ['devis'] },
   { title: 'Vérifications finales', detail: 'Relisez les résultats et hypothèses, identifiez les données manquantes et consignez votre vérification humaine.', kinds: ['*'] },
