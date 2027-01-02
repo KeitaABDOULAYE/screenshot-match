@@ -18,15 +18,15 @@ import { takePendingCalc, type PendingCalc } from "@/lib/pending-calc";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/generateur")({
-  head: () => seo("Générateur d’installation", "XYNERGIX CI PRO : recensement par pièce, départs prévisionnels et bilan de puissance documenté, sans choix arbitraire de matériel."),
+  head: () => seo("Générateur d’installation", "XYNERGIX CI PRO : besoins par pièce, bilan et pré-dimensionnement des câbles par départ avec données de pose, formules et limites documentées."),
   component: Page,
 });
 function Page() {
   const { user } = useAuth();
   const { isPro, loading } = useSubscription();
   return <div>
-    <PageHeader eyebrow="Conception · XYNERGIX CI PRO" title="Générateur d’installation" description="Premier lot : décrire les pièces et équipements, préparer les départs de travail et calculer le bilan à partir des données réelles." />
-    <Panel className="mb-5"><h2 className="font-semibold">Une proposition à vérifier, sans choix arbitraire</h2><p className="mt-2 text-sm text-muted-foreground">Aucun nombre minimum de prises, puissance recommandée, section, calibre ou prix inventé. Les données manquantes sont signalées et le bilan n’est calculé que si les données de puissance sont complètes. Schémas, coffrets et dimensionnement automatique seront raccordés dans les lots suivants.</p></Panel>
+    <PageHeader eyebrow="Conception · XYNERGIX CI PRO" title="Générateur d’installation" description="Décrire les pièces et équipements, préparer les départs de travail, calculer le bilan et pré-dimensionner les câbles avec vos données de pose." />
+    <Panel className="mb-5"><h2 className="font-semibold">Une proposition à vérifier, sans choix arbitraire</h2><p className="mt-2 text-sm text-muted-foreground">Aucun nombre minimum de prises, puissance recommandée ou prix inventé. Les données manquantes sont signalées : bilan complet uniquement avec toutes les puissances ; section et calibre indicatifs uniquement avec les données de pose du départ. Les câbles réutilisent le calcul existant, à pleine charge, dans le domaine TT/TN-S. Schémas, coffrets et budget complet restent les lots suivants.</p></Panel>
     {loading ? <p role="status">Vérification de l’accès…</p> : isPro && user ? <Workspace key={user.id} /> : <Panel><h2 className="font-semibold">Réservé à XYNERGIX CI PRO</h2><p className="mt-2 text-sm text-muted-foreground">Le générateur et l’enregistrement dans les projets nécessitent un accès PRO actif ou la période d’essai. Les calculs existants restent gratuits. La génération vérifie aussi vos droits côté Lovable Cloud.</p><div className="mt-4 flex flex-wrap gap-3"><Button asChild><Link to={user ? '/abonnement' : '/auth'}>{user ? 'Découvrir l’abonnement PRO' : 'Se connecter'}</Link></Button><Button variant="outline" asChild><Link to="/dimensionnement">Ouvrir les calculs gratuits</Link></Button></div></Panel>}
   </div>;
 }

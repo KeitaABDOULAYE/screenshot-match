@@ -3,6 +3,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Panel } from "@/components/app-shell";
 import type { GeneratorInput } from "@/lib/generator-input";
+import { EMPTY_GENERATOR_CABLE } from '@/lib/generator-input';
+import { MATERIAL_LABELS, INSULATION_LABELS, METHOD_LABELS } from '@/lib/calc/tables';
 
 export function GeneratorEditor({ value: v, onChange, disabled }: { value: GeneratorInput; onChange: (v: GeneratorInput) => void; disabled: boolean }) {
   const number = (label: string, value: number | null, change: (n: number | null) => void, step: string = 'any') => <Label className="block space-y-2"><span>{label}</span><Input aria-label={label} type="number" step={step} value={value ?? ''} onChange={e => change(e.target.value === '' ? null : Number(e.target.value))} /></Label>;
@@ -37,7 +39,16 @@ export function GeneratorEditor({ value: v, onChange, disabled }: { value: Gener
         {number(`ku du groupe ${i + 1}`, e.ku, ku => edit({ ku }))}
         {select(`Alimentation du groupe ${i + 1}`, e.supply === 'mono' ? 'Monophasé' : 'Triphasé', ['Monophasé','Triphasé'], s => edit({ supply: s === 'Monophasé' ? 'mono' : 'tri' }))}
         {number(`Prix unitaire du groupe ${i + 1} (FCFA)`, e.price, price => edit({ price }))}
-      </div><Button type="button" variant="ghost" className="mt-3" onClick={() => onChange({ ...v, equipment: v.equipment.filter(x => x.id !== e.id) })}>Supprimer le groupe {i + 1}</Button></div>; })}
+      </div><details className="mt-4 rounded-lg border"><summary className="cursor-pointer p-3 text-sm font-semibold">Pré-dimensionnement du câble · groupe {i + 1}</summary><div className="space-y-4 border-t p-3"><p className="text-sm text-muted-foreground">Renseignez les données réelles de pose. Aucun choix par défaut : un champ absent bloque ce départ seulement. Pleine charge sans réduction ku/ks ; calibre indicatif, minima d’usage et court-circuit à vérifier. Domaine TT/TN-S.</p><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {number(`Longueur du câble ${i + 1} (m)`, e.cable?.length ?? null, length => edit({ cable: { ...EMPTY_GENERATOR_CABLE, ...e.cable, length } }))}
+        {number(`Température de pose ${i + 1} (°C)`, e.cable?.ambient ?? null, ambient => edit({ cable: { ...EMPTY_GENERATOR_CABLE, ...e.cable, ambient } }))}
+        {number(`Circuits groupés ${i + 1}`, e.cable?.grouped ?? null, grouped => edit({ cable: { ...EMPTY_GENERATOR_CABLE, ...e.cable, grouped } }), '1')}
+        {number(`Chute admise du départ ${i + 1} (%)`, e.cable?.maxDropPct ?? null, maxDropPct => edit({ cable: { ...EMPTY_GENERATOR_CABLE, ...e.cable, maxDropPct } }))}
+        <Label className="block space-y-2"><span>Matériau du câble {i + 1}</span><select aria-label={`Matériau du câble ${i + 1}`} className="field-select" value={e.cable?.material ?? ''} onChange={x => edit({ cable: { ...EMPTY_GENERATOR_CABLE, ...e.cable, material: x.target.value === '' ? null : x.target.value as 'cu' | 'al' } })}><option value="">À préciser</option>{Object.entries(MATERIAL_LABELS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></Label>
+        <Label className="block space-y-2"><span>Isolant du câble {i + 1}</span><select aria-label={`Isolant du câble ${i + 1}`} className="field-select" value={e.cable?.insulation ?? ''} onChange={x => edit({ cable: { ...EMPTY_GENERATOR_CABLE, ...e.cable, insulation: x.target.value === '' ? null : x.target.value as 'pvc' | 'pr' } })}><option value="">À préciser</option>{Object.entries(INSULATION_LABELS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></Label>
+        <Label className="block space-y-2 sm:col-span-2"><span>Mode de pose du câble {i + 1}</span><select aria-label={`Mode de pose du câble ${i + 1}`} className="field-select" value={e.cable?.method ?? ''} onChange={x => edit({ cable: { ...EMPTY_GENERATOR_CABLE, ...e.cable, method: x.target.value === '' ? null : x.target.value as 'B' | 'C' | 'E' | 'D' } })}><option value="">À préciser</option>{Object.entries(METHOD_LABELS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></Label>
+        <Label className="block space-y-2 sm:col-span-2"><span>Source des données de pose {i + 1}</span><Input aria-label={`Source des données de pose ${i + 1}`} maxLength={500} value={e.cable?.reference ?? ''} onChange={x => edit({ cable: { ...EMPTY_GENERATOR_CABLE, ...e.cable, reference: x.target.value } })} /></Label>
+      </div><p className="text-xs text-muted-foreground">Température du sol en pose enterrée. Chute du départ seul : tenir compte de l’amont. Tables du module câbles existant à contrôler avec les notices et les référentiels applicables ; une source saisie n’est pas vérifiée automatiquement.</p></div></details><Button type="button" variant="ghost" className="mt-3" onClick={() => onChange({ ...v, equipment: v.equipment.filter(x => x.id !== e.id) })}>Supprimer le groupe {i + 1}</Button></div>; })}
     </Panel>
   </fieldset>;
 }

@@ -357,3 +357,55 @@ describe('générateur traçable', () => {
     expect(calcMeta('generateur')?.path).toBe('/generateur');
   });
 });
+
+describe('pré-dimensionnement des départs du générateur', () => {
+  const base: GeneratorInput = { ...EMPTY_GENERATOR, voltage: 230, ks: 0.2, earthing: 'TT', rooms: [{ id: 'r', name: 'Atelier', usage: '', surface: null }], equipment: [{ id: 'e', roomId: 'r', name: 'Charge', type: 'Équipement', quantity: 2, power: 1.15, cosphi: 1, ku: 0.1, supply: 'mono', price: null, cable: { length: 20, material: 'cu', insulation: 'pvc', method: 'B', ambient: 30, grouped: 1, maxDropPct: 3, reference: 'Relevé utilisateur' } }] };
+  it('réutilise le module câble à pleine charge sans réduire par ku ou ks', () => {
+    const s = generateInstallation(base).circuits[0]!.sizing;
+    expect(s.status).toBe('sized');
+    if (s.status !== 'sized') throw new Error('Dimensionnement attendu');
+    expect(s.current).toBeCloseTo(10);
+    expect(s.result).toEqual(sizeCable({ system: 'mono', voltage: 230, current: 10, cosphi: 1, length: 20, material: 'cu', insulation: 'pvc', method: 'B', ambient: 30, grouped: 1, maxDropPct: 3 }));
+    expect(s.result.section).toBe(1.5);
+    expect(s.result.In).toBe(10);
+  });
+  it('ne remplit aucune donnée de pose absente et conserve les anciens enregistrements', () => {
+    const { cable, ...e } = base.equipment[0]!;
+    expect(generateInstallation({ ...base, equipment: [e] }).circuits[0]!.sizing.status).toBe('pending');
+    for (const key of ['length', 'material', 'insulation', 'method', 'ambient', 'grouped', 'maxDropPct'] as const) {
+      expect(generateInstallation({ ...base, equipment: [{ ...e, cable: { ...cable!, [key]: null } }] }).circuits[0]!.sizing.status).toBe('pending');
+    }
+    expect(generateInstallation({ ...base, equipment: [{ ...e, cable: { ...cable!, reference: '' } }] }).circuits[0]!.sizing.detail).toContain('référence');
+  });
+  it('convertit la tension entre phases pour le départ monophasé, sans la convertir pour le triphasé', () => {
+    const mono = generateInstallation({ ...base, system: 'tri', voltage: 400 }).circuits[0]!.sizing;
+    const tri = generateInstallation({ ...base, system: 'tri', voltage: 400, equipment: [{ ...base.equipment[0]!, supply: 'tri' }] }).circuits[0]!.sizing;
+    expect(mono.status).toBe('sized'); expect(tri.status).toBe('sized');
+    if (mono.status !== 'sized' || tri.status !== 'sized') throw new Error('Dimensionnement attendu');
+    expect(mono.voltage).toBeCloseTo(400 / Math.sqrt(3)); expect(mono.current).toBeCloseTo(2300 / (400 / Math.sqrt(3)));
+    expect(tri.voltage).toBe(400); expect(tri.current).toBeCloseTo(2300 / (400 * Math.sqrt(3)));
+  });
+  it('isole un départ hors domaine et refuse les régimes non couverts', () => {
+    const g = generateInstallation({ ...base, equipment: [...base.equipment, { ...base.equipment[0]!, id: 'tooLarge', power: 1000 }] });
+    expect(g.circuits[0]!.sizing.status).toBe('sized'); expect(g.circuits[1]!.sizing.status).toBe('blocked');
+    for (const earthing of ['IT', 'TN-C', 'À préciser'] as const) expect(generateInstallation({ ...base, earthing }).circuits[0]!.sizing.status).toBe('blocked');
+    expect(generateInstallation({ ...base, earthing: 'TN-S' }).circuits[0]!.sizing.status).toBe('sized');
+  });
+  it('signale température inadmissible et champs hors limites sans masquer une erreur', () => {
+    const e = base.equipment[0]!;
+    expect(generateInstallation({ ...base, equipment: [{ ...e, cable: { ...e.cable!, ambient: 70 } }] }).circuits[0]!.sizing.status).toBe('blocked');
+    for (const patch of [{ grouped: 10 }, { grouped: 1.5 }, { length: 0 }, { maxDropPct: 0 }, { ambient: -11 }]) expect(() => generateInstallation({ ...base, equipment: [{ ...e, cable: { ...e.cable!, ...patch } }] })).toThrow('valeurs');
+  });
+  it('met à jour les sections après changement de longueur et documente les limites', () => {
+    const before = structuredClone(base);
+    const short = generateInstallation(base).circuits[0]!.sizing;
+    const long = generateInstallation({ ...base, equipment: [{ ...base.equipment[0]!, cable: { ...base.equipment[0]!.cable!, length: 100 } }] }).circuits[0]!.sizing;
+    if (short.status !== 'sized' || long.status !== 'sized') throw new Error('Dimensionnement attendu');
+    expect(long.result.section).toBeGreaterThan(short.result.section);
+    expect(base).toEqual(before);
+    const report = generatorReport(base);
+    expect(report.steps.find(s => s.title === 'Câble C1 · Charge')?.detail).toContain('Relevé utilisateur');
+    expect(report.limits.join(' ')).toContain('minima d’usage');
+    expect(report.hypotheses.join(' ')).toContain('sans réduction par ku ou ks');
+  });
+});
