@@ -4,10 +4,12 @@ import { ArrowDown, ArrowUp, Download, Plus, Save, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
 import { toast } from 'sonner';
+import { z } from 'zod';
 import { PageHeader, Panel } from '@/components/app-shell';
 import { SaveDialog } from '@/components/calc/calc-page';
 import { ReportView } from '@/components/calc/report-view';
 import { SchemaDrawing } from '@/components/schema-drawing';
+import { SchemaConnections } from '@/components/schema-connections';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useSubscription } from '@/hooks/use-auth';
@@ -21,11 +23,14 @@ import { takePendingCalc, takePendingSchemaDraft, type PendingCalc } from '@/lib
 import { seo } from '@/lib/seo';
 
 export const Route = createFileRoute('/schemas')({
-  head: () => seo('Schémas électriques', 'Composez une distribution unifilaire ou multifilaire avec conducteurs distincts, repères, caractéristiques et raccordements modifiables.'),
+  validateSearch: z.object({ fil: z.string().optional() }),
+  head: () => seo('Schémas électriques', 'Composez une distribution unifilaire ou multifilaire et contrôlez la liste des liaisons, avec phases, neutres et PE distincts.'),
   component: Page,
 });
 const RATING_OPTIONS = RATINGS.filter(r => r <= 125).map(String);
 function Page() {
+  const requestedFilter = Route.useSearch().fil ?? '';
+  const filter = ['L1','L2','L3','N','PE'].includes(requestedFilter) ? requestedFilter : '';
   const [values, setValues] = useState<SchemaValues>(DEFAULT_SCHEMA);
   const [multi, setMulti] = useState(false);
   const [ready, setReady] = useState(false);
@@ -115,6 +120,7 @@ function Page() {
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm">{(['phase', 'neutral', 'pe'] as const).map(key => <label key={key} className="flex items-center gap-2"><input type="checkbox" disabled={key === 'neutral' && c.neutralRequired === false} checked={c.connected[key]} onChange={e => patch(c.id, { connected: { ...c.connected, [key]: e.target.checked } })} />{key === 'phase' ? c.supply === 'tri' ? 'Trois phases raccordées' : 'Phase raccordée' : key === 'neutral' ? 'Neutre raccordé' : 'PE raccordé'} {c.id}</label>)}<label className="flex items-center gap-2"><input type="checkbox" checked={c.peRequired} onChange={e => patch(c.id, { peRequired: e.target.checked })} />PE requis {c.id}</label></div>
       </li>)}</ul>
     </Panel>
+    {report && <SchemaConnections values={values} filter={filter} />}
     {report && <ReportView report={report} />}
     {dialog && report && isPro && <SaveDialog kind="schema" inputs={values} report={report} onClose={() => setDialog(false)} />}
   </div>;

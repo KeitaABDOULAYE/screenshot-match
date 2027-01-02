@@ -26,6 +26,17 @@ export const DEFAULT_SCHEMA: SchemaValues = {
   })),
 };
 export interface SchemaWire { from: string; to: string; conductor: Conductor }
+/** Logical connection identifier, not a manufacturer's terminal or physical wire number. */
+export function schemaConnectionId(w: SchemaWire) { return `${w.conductor}|${w.from}|${w.to}`; }
+export function schemaEndpointLabel(point: string) {
+  const parts = point.split(':');
+  const [device, role, conductor] = parts;
+  if (device === 'source') return `Alimentation · ${role}`;
+  if (device === 'terre') return 'Borne de terre · PE';
+  if (device === 'charge') return `Récepteur ${role} · ${conductor}`;
+  if (device === 'bus') return role === 'PE' ? 'Bus PE commun' : `Bus aval ${role} · ${conductor}`;
+  return `${device} · ${role === 'in' ? 'entrée' : 'sortie'} logique · ${conductor}`;
+}
 /** Missing fields retain the original 1P+N representation for saved drawings. */
 export function schemaCircuitPhases(c: SchemaCircuit): Conductor[] { return c.supply === 'tri' ? ['L1', 'L2', 'L3'] : [c.phase]; }
 export function schemaCircuitNeutral(c: SchemaCircuit) { return c.neutralRequired !== false; }

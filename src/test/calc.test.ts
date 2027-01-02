@@ -14,7 +14,7 @@ import { setPendingCoffretDraft, takePendingCoffretDraft } from '@/lib/pending-c
 import { powerBalance } from "@/lib/calc/power-balance";
 import { fuseK3, selectProtection } from "@/lib/calc/protection";
 import { tempFactor } from "@/lib/calc/tables";
-import { DEFAULT_SCHEMA, schemaTopology, schemaCircuitPhases, schemaCircuitPoles, schemaDifferentials, removeSchemaDifferential, schemaReport } from "@/lib/calc/schema";
+import { DEFAULT_SCHEMA, schemaConnectionId, schemaEndpointLabel, schemaTopology, schemaCircuitPhases, schemaCircuitPoles, schemaDifferentials, removeSchemaDifferential, schemaReport } from "@/lib/calc/schema";
 import { generatorCableComposition } from '@/lib/calc/generator-composition';
 import { EMPTY_GENERATOR_CABLE_COMPOSITION } from '@/lib/generator-input';
 import { generatorCableTakeoff } from '@/lib/calc/generator-takeoff';
@@ -148,6 +148,30 @@ describe("implantation des coffrets", () => {
 });
 
 describe("raccordements des schémas", () => {
+  it('conserve les identifiants logiques après réorganisation et retrait du PE', () => {
+    const original = schemaTopology(DEFAULT_SCHEMA).wires.map(schemaConnectionId);
+    const reordered = schemaTopology({...DEFAULT_SCHEMA,circuits:[...DEFAULT_SCHEMA.circuits].reverse()}).wires.map(schemaConnectionId);
+    expect([...reordered].sort()).toEqual([...original].sort());
+    const changed = schemaTopology({...DEFAULT_SCHEMA,circuits:DEFAULT_SCHEMA.circuits.map(c=>c.id==='Q1'?{...c,connected:{...c.connected,pe:false}}:c)}).wires.map(schemaConnectionId);
+    expect(changed).toEqual(original.filter(id=>id!=='PE|bus:PE|charge:Q1:PE'));
+    expect(new Set(original).size).toBe(original.length);
+  });
+  it('change seulement les liaisons amont du départ réaffecté à un autre groupe', () => {
+    const groups = [...schemaDifferentials(DEFAULT_SCHEMA),{id:'ID1',rating:'63',sensitivity:'30',type:'A',reference:''}];
+    const values = {...DEFAULT_SCHEMA,differentials:groups};
+    const before = schemaTopology(values).wires.map(schemaConnectionId);
+    const after = schemaTopology({...values,circuits:values.circuits.map(c=>c.id==='Q1'?{...c,differentialId:'ID1'}:c)}).wires.map(schemaConnectionId);
+    expect(after.filter(id=>!before.includes(id))).toEqual(['L1|bus:ID1:L1|Q1:in:L1','N|bus:ID1:N|Q1:in:N']);
+    expect(before.filter(id=>!after.includes(id))).toEqual(['L1|bus:ID0:L1|Q1:in:L1','N|bus:ID0:N|Q1:in:N']);
+    expect(after).toContain('PE|bus:PE|charge:Q1:PE');
+  });
+  it('désigne des points logiques distincts sans inventer des bornes constructeur', () => {
+    expect(schemaEndpointLabel('ID1:in:N')).toBe('ID1 · entrée logique · N');
+    expect(schemaEndpointLabel('Q1:out:L3')).toBe('Q1 · sortie logique · L3');
+    expect(schemaEndpointLabel('bus:ID1:N')).toBe('Bus aval ID1 · N');
+    expect(schemaEndpointLabel('bus:PE')).toBe('Bus PE commun');
+    expect(schemaEndpointLabel('charge:Q1:PE')).toBe('Récepteur Q1 · PE');
+  });
   it("sépare le neutre et la terre et ne fait jamais passer PE dans les protections", () => {
     const { wires, issues } = schemaTopology(DEFAULT_SCHEMA);
     expect(issues).toEqual([]);
