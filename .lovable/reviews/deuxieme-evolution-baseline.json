@@ -1,0 +1,56 @@
+{
+  "date": "2027-01-02",
+  "source": "XYNERGIX_CI_2em_EVOLUTION.docx",
+  "sourcePages": 9,
+  "applicationChanges": false,
+  "migrations": [],
+  "tests": {
+    "files": 25,
+    "passed": 393
+  },
+  "tables": {
+    "projects": {
+      "count": 1,
+      "fingerprint": "751878273cefe007b988600c80f88519"
+    },
+    "calculations": {
+      "count": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "quiz_attempts": {
+      "count": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "course_library": {
+      "count": 93,
+      "fingerprint": "8905a0325366dd2dfc3fdbd82edf604f"
+    },
+    "material_library": {
+      "count": 67,
+      "fingerprint": "f5ec952ecffe9da3e33f8316bf638023"
+    },
+    "standards_library": {
+      "count": 19,
+      "fingerprint": "472326801fb3b75c8c939310e4a1f54e"
+    },
+    "quiz_questions": {
+      "count": 172,
+      "fingerprint": "0f0f48e70ab3bbf14b480c50cb1844e8"
+    }
+  },
+  "openDecisions": [
+    "Validation du bilan avant changements applicatifs"
+  ],
+  "verificationLimits": [
+    "Compte disponible sans PRO actif",
+    "Aucun test d’écriture métier",
+    "Pas de scan sécurité profond disponible",
+    "Réglages fournisseurs de connexion non vérifiés"
+  ],
+  "accessDecision": {
+    "drawing2d": "FREE",
+    "view3d": "FREE",
+    "planPersistence": "PRO",
+    "agenda": "FREE_AUTHENTICATED"
+  }
+}

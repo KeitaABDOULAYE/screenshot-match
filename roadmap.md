@@ -1,5 +1,14 @@
 # Roadmap
 
+## Deuxième évolution — audit préalable
+- [x] Lire les neuf pages du nouveau document ; mémoriser les contraintes sans modifier les modules existants.
+- [x] Auditer architecture, pages, éditeurs, Cloud/RLS, comptes, FREE/PRO, échanges et PDF ; bilan dans .lovable/reviews/deuxieme-evolution-audit.md.
+- [x] Établir l’état de référence : 393 tests réussis, parcours publics et connectés, téléphone et empreintes des données inchangées.
+- [x] Accès choisis : dessin 2D et 3D gratuits, sauvegarde/reprise des plans PRO, agenda gratuit avec compte ; anciens droits inchangés.
+- [ ] Validation du bilan préalable par le propriétaire avant les modifications applicatives.
+- [ ] Vérifications réelles d’écriture/reprise/export PRO : attendent un compte autorisé avec accès PRO actif.
+- La séquence de réalisation et les dix modules sont décrits dans le bilan ; aucun nouveau module livré pendant l’audit.
+
 ## Lots de clôture réalisés et vérifiés
 - [x] Comparaison de deux à quatre fiches : sélection conservée entre recherches, retrait/vidage et invalidation vérifiés. Refus serveur réel malgré interface PRO isolée ; contenu comparé et téléphone avec réponses isolées, pas de droit réel actif.
 - [x] Référentiel choisi : série NF C 15-100 révisée 2024 ; identifier cette référence dans les propositions, sans déduire de prescriptions non vérifiées ni d’application réglementaire locale automatique.
