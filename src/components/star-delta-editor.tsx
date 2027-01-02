@@ -11,7 +11,7 @@ const COLORS: Record<StarDeltaWire['conductor'], string> = { L1: '#874322', L2: 
 function SymbolDrawing({ symbol: s }: { symbol: StarDeltaSymbol }) {
   const { x, y } = s;
   return <g data-device={s.id} stroke="#0f1b46" strokeWidth={2} fill="none">
-    <title>{s.id} · {s.type === 'winding' ? 'Enroulement interne, pas un fil externe' : 'Symbole simplifié au repos'}</title>
+    <title>{`${s.id} · ${s.type === 'winding' ? 'Enroulement interne, pas un fil externe' : 'Symbole simplifié au repos'}`}</title>
     {s.type === 'no' || s.type === 'nf' ? <><line x1={x} y1={y} x2={x} y2={y + 15} /><circle cx={x} cy={y + 15} r={2.5} /><line x1={x} y1={y + 15} x2={s.type === 'nf' ? x : x - 12} y2={y + 35} /><circle cx={x} cy={y + 35} r={2.5} /><line x1={x} y1={y + 35} x2={x} y2={y + 50} /></> : s.type === 'winding' ? <><line x1={x} y1={y} x2={x} y2={y + 25} /><path d={`M${x} ${y + 25} c-25,0 -25,25 0,25 c-25,0 -25,25 0,25 c-25,0 -25,25 0,25 c-25,0 -25,25 0,25`} /><line x1={x} y1={y + 125} x2={x} y2={y + 170} /></> : <><rect x={x - (s.type === 'coil' ? 25 : 10)} y={y} width={s.type === 'coil' ? 50 : 20} height={50} fill="white" /><path d={s.type === 'coil' ? `M${x - 22} ${y + 47} L${x + 22} ${y + 3}` : `M${x - 5} ${y + 3} v20 h10 v22`} /></>}
     {s.label && <text x={x + (s.type === 'coil' ? 30 : 18)} y={y + 20} fontSize={12} fill="#0f1b46" stroke="none">{s.label}</text>}
     {s.type === 'coil' && <><text x={x - 45} y={y} fontSize={11} fill="#0f1b46" stroke="none">A1</text><text x={x - 45} y={y + 55} fontSize={11} fill="#0f1b46" stroke="none">A2</text></>}

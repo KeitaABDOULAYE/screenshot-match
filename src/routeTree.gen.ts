@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AbonnementRouteImport } from './routes/abonnement'
+import { Route as AideRouteImport } from './routes/aide'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BibliothequeRouteImport } from './routes/bibliotheque'
 import { Route as CalculatricesRouteImport } from './routes/calculatrices'
@@ -56,6 +57,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AbonnementRoute = AbonnementRouteImport.update({
   id: '/abonnement',
   path: '/abonnement',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AideRoute = AideRouteImport.update({
+  id: '/aide',
+  path: '/aide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -224,6 +230,7 @@ const AuthenticatedProjetsIdDevisRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/abonnement': typeof AbonnementRoute
+  '/aide': typeof AideRoute
   '/auth': typeof AuthRoute
   '/bibliotheque': typeof BibliothequeRoute
   '/calculatrices': typeof CalculatricesRoute
@@ -259,6 +266,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/abonnement': typeof AbonnementRoute
+  '/aide': typeof AideRoute
   '/auth': typeof AuthRoute
   '/bibliotheque': typeof BibliothequeRoute
   '/calculatrices': typeof CalculatricesRoute
@@ -296,6 +304,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/abonnement': typeof AbonnementRoute
+  '/aide': typeof AideRoute
   '/auth': typeof AuthRoute
   '/bibliotheque': typeof BibliothequeRoute
   '/calculatrices': typeof CalculatricesRoute
@@ -333,6 +342,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/abonnement'
+    | '/aide'
     | '/auth'
     | '/bibliotheque'
     | '/calculatrices'
@@ -368,6 +378,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/abonnement'
+    | '/aide'
     | '/auth'
     | '/bibliotheque'
     | '/calculatrices'
@@ -404,6 +415,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/abonnement'
+    | '/aide'
     | '/auth'
     | '/bibliotheque'
     | '/calculatrices'
@@ -441,6 +453,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AbonnementRoute: typeof AbonnementRoute
+  AideRoute: typeof AideRoute
   AuthRoute: typeof AuthRoute
   BibliothequeRoute: typeof BibliothequeRoute
   CalculatricesRoute: typeof CalculatricesRoute
@@ -490,6 +503,13 @@ declare module '@tanstack/react-router' {
       path: '/abonnement'
       fullPath: '/abonnement'
       preLoaderRoute: typeof AbonnementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aide': {
+      id: '/aide'
+      path: '/aide'
+      fullPath: '/aide'
+      preLoaderRoute: typeof AideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -735,6 +755,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AbonnementRoute: AbonnementRoute,
+  AideRoute: AideRoute,
   AuthRoute: AuthRoute,
   BibliothequeRoute: BibliothequeRoute,
   CalculatricesRoute: CalculatricesRoute,

@@ -1,12 +1,13 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import {
-  BookOpen, Calculator, CircuitBoard, Crown, FolderKanban, GraduationCap, Home, Menu, Ruler, UserRound,
+  BookOpen, Calculator, CircuitBoard, Crown, FolderKanban, GraduationCap, Home, Menu, Ruler, UserRound, CircleHelp,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { Logo } from "@/components/logo";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useAuth, useSubscription } from "@/hooks/use-auth";
+import { helpTopicForPath } from "@/lib/help-context";
 
 const NAV = [
   { to: "/", label: "Accueil", icon: Home, exact: true },
@@ -17,6 +18,7 @@ const NAV = [
   { to: "/schemas", label: "Schémas électriques", icon: CircuitBoard, exact: false },
   { to: "/bibliotheque", label: "Bibliothèque", icon: BookOpen, exact: false },
   { to: "/formation", label: "Cours et formations", icon: GraduationCap, exact: false },
+  { to: "/aide", label: "AIDE", icon: CircleHelp, exact: false },
   { to: "/abonnement", label: "Abonnement PRO", icon: Crown, exact: false },
 ] as const;
 
@@ -59,6 +61,8 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const helpTopic = helpTopicForPath(pathname);
   return (
     <div className="min-h-screen lg:pl-64">
       <aside className="fixed inset-y-0 left-0 hidden w-64 lg:block">
@@ -78,7 +82,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           </SheetContent>
         </Sheet>
       </header>
-      <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
+      <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        {helpTopic && <div className="mb-4 flex justify-end"><Link to="/aide" search={{ sujet: helpTopic }} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md border bg-card px-3 py-2 text-sm font-medium text-primary hover:bg-accent"><CircleHelp className="size-4" /> Aide sur cet écran <span className="sr-only">(nouvel onglet)</span></Link></div>}
+        {children}
+      </main>
     </div>
   );
 }
