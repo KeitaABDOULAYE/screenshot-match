@@ -35,6 +35,6 @@ function Page() {
     </section>
     <div id="limites" className="mt-6 scroll-mt-6"><Panel><h2 className="text-lg font-semibold">Limites et références</h2><ul className="mt-3 list-disc space-y-2 pl-5 text-sm">{course.limits.map(l => <li key={l}>{l}</li>)}</ul><h3 className="mt-4 font-semibold">Repères de lecture</h3><ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-muted-foreground">{course.references.map(r => <li key={r}>{r}</li>)}</ul><p className="mt-3 text-sm">Aucune certification ni autorisation de travaux n’est délivrée par ce cours.</p><Link to="/normes" className="mt-3 inline-flex text-sm font-semibold text-primary hover:underline">Consulter les normes et leurs sources</Link></Panel></div>
     <div className="mt-6 flex flex-wrap gap-3">{course.tool && <Button asChild><Link to={course.tool.path}>{course.tool.label} <ArrowRight /></Link></Button>}<Button variant="outline" asChild><Link to="/formation/quiz" search={{ theme:courseQuizTheme(course.slug) || undefined }}>Tester mes connaissances · 10 questions</Link></Button></div>
-    <p className="mt-3 text-xs text-muted-foreground">Le quiz porte sur le thème du cours, avec les deux niveaux gratuits mélangés : il ne se limite pas à cette leçon.</p>
+    <p className="mt-3 text-xs text-muted-foreground">Le quiz porte sur le thème du cours, avec les niveaux gratuits disponibles mélangés : il ne se limite pas à cette leçon.</p>
   </article>;
 }

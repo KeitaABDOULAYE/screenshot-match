@@ -96,6 +96,46 @@ export type Database = {
         }
         Relationships: []
       }
+      material_library: {
+        Row: {
+          category: string
+          name: string
+          published: boolean
+          scope: string
+          search_document: unknown
+          slug: string
+          sources: NonNullable<Json>
+          specs: string[]
+          technical_search: string
+          usage: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          name: string
+          published?: boolean
+          scope?: string
+          search_document?: never
+          slug: string
+          sources?: NonNullable<Json>
+          specs: string[]
+          technical_search?: string
+          usage: string
+        }
+        Update: {
+          category?: string
+          name?: string
+          published?: boolean
+          scope?: string
+          search_document?: never
+          slug?: string
+          sources?: NonNullable<Json>
+          specs?: string[]
+          technical_search?: string
+          usage?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string

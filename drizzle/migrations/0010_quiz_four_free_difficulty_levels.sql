@@ -1,0 +1,1 @@
+ALTER TABLE public.quiz_questions DROP CONSTRAINT quiz_questions_level_check; ALTER TABLE public.quiz_questions ADD CONSTRAINT quiz_questions_level_check CHECK (level IN ('debutant','intermediaire','avance','professionnel'));

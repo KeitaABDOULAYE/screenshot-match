@@ -14,7 +14,7 @@ import { setPendingCoffretDraft, takePendingCoffretDraft } from '@/lib/pending-c
 import { powerBalance } from "@/lib/calc/power-balance";
 import { fuseK3, selectProtection } from "@/lib/calc/protection";
 import { tempFactor } from "@/lib/calc/tables";
-import { DEFAULT_SCHEMA, schemaConnectionId, schemaEndpointLabel, schemaTopology, schemaCircuitPhases, schemaCircuitPoles, schemaDifferentials, removeSchemaDifferential, schemaReport, schemaWiringSchedule } from "@/lib/calc/schema";
+import { DEFAULT_SCHEMA, schemaConnectionId, schemaEndpointLabel, schemaTopology, schemaCircuitPhases, schemaCircuitPoles, schemaDifferentials, removeSchemaDifferential, schemaReport, schemaWiringSchedule, schemaDrawingColumns, moveSchemaCircuit, inspectSchemaFloor, EMPTY_SCHEMA_FLOOR } from "@/lib/calc/schema";
 import { generatorCableComposition } from '@/lib/calc/generator-composition';
 import { EMPTY_GENERATOR_CABLE_COMPOSITION } from '@/lib/generator-input';
 import { generatorCableTakeoff } from '@/lib/calc/generator-takeoff';
@@ -148,6 +148,47 @@ describe("implantation des coffrets", () => {
 });
 
 describe("raccordements des schémas", () => {
+  it('déplace un départ, échange une colonne occupée et conserve toutes les liaisons', () => {
+    expect(schemaDrawingColumns(DEFAULT_SCHEMA)).toEqual({Q1:1,Q2:2,Q3:3});
+    const original=structuredClone(DEFAULT_SCHEMA);
+    const moved=moveSchemaCircuit(original,'Q1',3);
+    expect(schemaDrawingColumns(moved)).toEqual({Q1:3,Q2:2,Q3:1});
+    expect(schemaTopology(moved)).toEqual(schemaTopology(original));
+    expect(original).toEqual(DEFAULT_SCHEMA);
+    expect(schemaDrawingColumns(moveSchemaCircuit(moved,'Q1',12))['Q1']).toBe(12);
+    expect(()=>moveSchemaCircuit(original,'Q1',0)).toThrow('colonne');
+    expect(()=>moveSchemaCircuit(original,'Q1',1.5)).toThrow('colonne');
+  });
+  it('garde les colonnes propres à chaque groupe et refuse les positions dupliquées', () => {
+    const v={...DEFAULT_SCHEMA,differentials:[...schemaDifferentials(DEFAULT_SCHEMA),{id:'ID1',rating:'63',sensitivity:'30',type:'A',reference:''}],circuits:DEFAULT_SCHEMA.circuits.map(c=>c.id==='Q3'?{...c,differentialId:'ID1',drawingColumn:3}:c)};
+    expect(schemaDrawingColumns(moveSchemaCircuit(v,'Q1',3))).toEqual({Q1:3,Q2:2,Q3:3});
+    expect(()=>schemaDrawingColumns({...DEFAULT_SCHEMA,circuits:DEFAULT_SCHEMA.circuits.map(c=>({...c,drawingColumn:1}))})).toThrow('uniques');
+  });
+  it('accepte plusieurs points par circuit sans créer de liaison ni de longueur électrique', () => {
+    const floor={...EMPTY_SCHEMA_FLOOR,name:'Zone fictive',reference:'Plan exemple',width:'10',depth:'6',points:[{id:'P1',circuitId:'Q1',label:'Luminaire A',x:'2',y:'3'},{id:'P2',circuitId:'Q1',label:'Luminaire B',x:'8',y:'3'}]};
+    const v={...DEFAULT_SCHEMA,floor};
+    expect(inspectSchemaFloor(v).points).toHaveLength(2);
+    expect(inspectSchemaFloor(v).issues).toEqual(['Q2 : aucun point placé pour ce départ.','Q3 : aucun point placé pour ce départ.']);
+    expect(schemaTopology(v)).toEqual(schemaTopology(DEFAULT_SCHEMA));
+    expect(schemaReport(v).steps.find(s=>s.title==='Point P2 · Q1')?.formula).toBe('X = 8 m ; Y = 3 m');
+  });
+  it('signale coordonnées absentes, limites de zone et points associés à un départ supprimé', () => {
+    const floor={...EMPTY_SCHEMA_FLOOR,name:'Zone fictive',reference:'Plan exemple',width:'10',depth:'6',points:[{id:'P1',circuitId:'Q1',label:'Point A',x:'',y:'0'},{id:'P2',circuitId:'Q2',label:'Point B',x:'11',y:'1'},{id:'P3',circuitId:'Q9',label:'Point C',x:'0',y:'0'}]};
+    const result=inspectSchemaFloor({...DEFAULT_SCHEMA,floor});
+    expect(result.points).toEqual([]);
+    expect(result.issues.join(' ')).toContain('P1 : coordonnées manquantes');
+    expect(result.issues.join(' ')).toContain('P2 : coordonnées manquantes ou hors');
+    expect(result.issues.join(' ')).toContain('P3 : départ absent');
+    expect(inspectSchemaFloor({...DEFAULT_SCHEMA,floor:{...floor,width:'0'}}).width).toBe(0);
+  });
+  it('accepte les bords et signale les points superposés sans les omettre', () => {
+    const floor={...EMPTY_SCHEMA_FLOOR,name:'Zone fictive',reference:'Plan exemple',width:'10',depth:'6',points:[{id:'P1',circuitId:'Q1',label:'A',x:'10',y:'6'},{id:'P2',circuitId:'Q2',label:'B',x:'10',y:'6'}]};
+    const result=inspectSchemaFloor({...DEFAULT_SCHEMA,floor});
+    expect(result.points).toHaveLength(2);
+    expect(result.issues).toContain('P1 / P2 : positions superposées.');
+    expect(()=>inspectSchemaFloor({...DEFAULT_SCHEMA,floor:{...floor,points:[floor.points[0]!,floor.points[0]!]}})).toThrow('dupliqués');
+    expect(inspectSchemaFloor(DEFAULT_SCHEMA)).toEqual({width:0,depth:0,points:[],issues:[]});
+  });
   it('conserve les anciens schémas sans repères inventés ni mutation', () => {
     const old = structuredClone(DEFAULT_SCHEMA);
     const rows = schemaWiringSchedule(old);

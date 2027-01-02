@@ -1,11 +1,12 @@
 import { forwardRef } from 'react';
-import { schemaTopology, schemaCircuitPhases, schemaCircuitNeutral, schemaCircuitPoles, schemaWiringSchedule, type Conductor, type SchemaValues } from '@/lib/calc/schema';
+import { schemaTopology, schemaCircuitPhases, schemaCircuitNeutral, schemaCircuitPoles, schemaWiringSchedule, schemaDrawingColumns, type Conductor, type SchemaValues } from '@/lib/calc/schema';
 
 // Conductor identification is deliberately independent from the UI theme.
 const COLORS: Record<Conductor, string> = { L1: '#874322', L2: '#202938', L3: '#737373', N: '#176bd1', PE: '#288447' };
 export const SchemaDrawing = forwardRef<SVGSVGElement, { values: SchemaValues; multi: boolean }>(function SchemaDrawing({ values: v, multi }, ref) {
   const { phases, groups } = schemaTopology(v);
-  const width = Math.max(1020, ...groups.map(g => v.circuits.filter(c => (c.differentialId ?? 'ID0') === g.id).length * 240 + 400));
+  const columns = schemaDrawingColumns(v);
+  const width = Math.max(1020, ...Object.values(columns).map(column => column * 240 + 400));
   const height = 170 + groups.length * 540 + 60;
   const schedule = schemaWiringSchedule(v);
   const hasLabels = schedule.some(w => v.terminalLabels?.[w.from]?.trim() || v.terminalLabels?.[w.to]?.trim());
@@ -41,8 +42,8 @@ export const SchemaDrawing = forwardRef<SVGSVGElement, { values: SchemaValues; m
         <rect x={150} y={y + 67} width={conductors.length * 30 + 15} height={51} rx={4} fill="none" stroke="#0f1b46" strokeDasharray="4 3" />
         {wire(`25,${peY} ${width - 35},${peY}`, 'PE')}<circle cx={25} cy={peY} r={3} fill={COLORS.PE} />
         {circuits.length === 0 && <text x={340} y={y + 320}>Aucun départ affecté</text>}
-        {circuits.map((c, i) => {
-          const x = 340 + i * 240;
+        {circuits.map(c => {
+          const x = 340 + ((columns[c.id] ?? 1) - 1) * 240;
           const withNeutral = schemaCircuitNeutral(c);
           const circuitPhases = schemaCircuitPhases(c);
           const tri = c.supply === 'tri';

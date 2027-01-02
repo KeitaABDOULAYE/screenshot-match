@@ -1,24 +1,34 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { z } from "zod";
 
 import { PageHeader, Panel } from "@/components/app-shell";
 import { Input } from "@/components/ui/input";
-import { LIBRARY } from "@/lib/data/library";
+import { Button } from '@/components/ui/button';
+import { MATERIAL_CATEGORIES, MATERIAL_PAGE_SIZE, normalizeMaterialFilters } from '@/lib/materials';
+import { materialsQuery } from '@/lib/materials.queries';
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/bibliotheque")({
-  validateSearch: z.object({ cat: z.string().optional(), q: z.string().optional() }),
+  validateSearch: z.object({ cat: z.string().optional(), q: z.string().optional(), type:z.string().optional(),page:z.number().optional() }),
+  loaderDeps:({search})=>normalizeMaterialFilters(search),
+  loader:({context,deps})=>context.queryClient.ensureQueryData(materialsQuery(deps)),
   head: () => seo("Bibliothèque de matériels", "Câbles, disjoncteurs, différentiels, parafoudres, contacteurs, relais, transformateurs, moteurs, luminaires, tableaux : caractéristiques et usages."),
   component: Page,
+  pendingComponent:()=> <p className="p-6">Chargement du catalogue…</p>,
+  errorComponent:CatalogError,
+  notFoundComponent:()=> <p>Catalogue introuvable.</p>,
 });
+function CatalogError({reset}: ErrorComponentProps) {const router=useRouter();return <Panel><p role="alert">Le catalogue n’a pas pu être chargé.</p><Button className="mt-3" onClick={()=>void router.invalidate().then(reset)}>Réessayer</Button></Panel>;}
 
 function Page() {
-  const { cat, q } = Route.useSearch();
+  const search = Route.useSearch();
+  const filters = normalizeMaterialFilters(search);
+  const {cat,q}=search;
+  const {data}=useSuspenseQuery(materialsQuery(filters));
   const navigate = Route.useNavigate();
-  const term = (q ?? "").trim().toLowerCase();
-  const categories = LIBRARY.filter((c) => !cat || c.id === cat)
-    .map((c) => ({ ...c, items: c.items.filter((i) => !term || `${i.name} ${i.usage} ${i.specs.join(" ")}`.toLowerCase().includes(term)) }))
-    .filter((c) => c.items.length > 0);
+  const categories = MATERIAL_CATEGORIES.map(c=>({...c,items:data.items.filter(i=>i.category===c.id)})).filter(c=>c.items.length>0);
+  const pages=Math.max(1,Math.ceil(data.total/MATERIAL_PAGE_SIZE));
   const chip = "shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium";
   return (
     <div>
@@ -35,16 +45,19 @@ function Page() {
         placeholder="Rechercher un matériel…"
         className="mb-3 max-w-md bg-card"
         value={q ?? ""}
-        onChange={(e) => void navigate({ to: ".", search: (prev) => ({ ...prev, q: e.target.value || undefined }), replace: true })}
+        onChange={(e) => void navigate({ to: ".", search: (prev) => ({ ...prev, q: e.target.value || undefined,page:undefined }), replace: true })}
       />
       <nav aria-label="Familles de matériel" className="mb-6 flex gap-2 overflow-x-auto pb-1">
-        <Link to="/bibliotheque" search={(prev) => ({ ...prev, cat: undefined })} className={`${chip} ${!cat ? "border-navy bg-navy text-navy-foreground" : "bg-card"}`}>Tout</Link>
-        {LIBRARY.map((c) => (
-          <Link key={c.id} to="/bibliotheque" search={(prev) => ({ ...prev, cat: c.id })} className={`${chip} ${cat === c.id ? "border-navy bg-navy text-navy-foreground" : "bg-card"}`}>
+        <Link to="/bibliotheque" search={(prev) => ({ ...prev, cat: undefined,page:undefined })} className={`${chip} ${!cat ? "border-navy bg-navy text-navy-foreground" : "bg-card"}`}>Tout</Link>
+        {MATERIAL_CATEGORIES.map((c) => (
+          <Link key={c.id} to="/bibliotheque" search={(prev) => ({ ...prev, cat: c.id,page:undefined })} className={`${chip} ${cat === c.id ? "border-navy bg-navy text-navy-foreground" : "bg-card"}`}>
             {c.title}
           </Link>
         ))}
       </nav>
+      <label className="mb-4 block max-w-md text-sm">Type de fiche<select className="field-select mt-1" value={filters.type} onChange={e=>void navigate({to:'.',search:prev=>({...prev,type:e.target.value||undefined,page:undefined})})}><option value="">Toutes les fiches</option><option value="famille">Caractéristiques générales</option><option value="reference">Références constructeur</option></select></label>
+      <p role="status" className="mb-4 text-sm">{data.total} fiche(s) trouvée(s) · page {filters.page} sur {pages}</p>
+      <p className="mb-5 text-xs text-muted-foreground">Fiches générales et références exactes distinctes. Les références constructeur sont documentaires, sans recommandation d’achat ni sélection automatique. Aucune photographie n’est reproduite sans autorisation ; les photos et notices se consultent chez le fabricant. Les anciens documents datés ne remplacent pas la révision en vigueur.</p>
       {categories.length === 0 && <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">Aucun matériel ne correspond à cette recherche.</p>}
       <div className="space-y-8">
         {categories.map((c) => (
@@ -52,18 +65,21 @@ function Page() {
             <h2 className="mb-3 text-xl font-bold">{c.title}</h2>
             <div className="grid gap-4 md:grid-cols-2">
               {c.items.map((i) => (
-                <Panel key={i.name}>
+                <Panel key={i.slug}>
                   <h3 className="text-base font-semibold">{i.name}</h3>
+                  <p className="mt-2 text-xs font-semibold text-primary">{i.scope==='reference'?'Référence constructeur documentée':'Caractéristiques générales par famille'} · FREE</p>
                   <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Caractéristiques</p>
                   <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">{i.specs.map((s) => <li key={s}>{s}</li>)}</ul>
                   <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Domaine d'utilisation</p>
                   <p className="mt-1 text-sm">{i.usage}</p>
+                  {i.sources.length>0&&<div className="mt-4"><h4 className="text-sm font-semibold">Documentation officielle</h4><ul className="mt-2 space-y-2 text-sm">{i.sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline">{source.label}</a></li>)}</ul><p className="mt-2 text-xs text-muted-foreground">Dimensions, disponibilité locale, version et conditions d’emploi à confirmer auprès du fabricant.</p></div>}
                 </Panel>
               ))}
             </div>
           </section>
         ))}
       </div>
+      <nav aria-label="Pages du catalogue" className="mt-6 flex flex-wrap gap-2">{filters.page>1&&<Button variant="outline" asChild><Link to="/bibliotheque" search={prev=>({...prev,page:filters.page-1})}>Page précédente</Link></Button>}{filters.page<pages&&<Button variant="outline" asChild><Link to="/bibliotheque" search={prev=>({...prev,page:filters.page+1})}>Page suivante</Link></Button>}{filters.page>pages&&<Button variant="outline" asChild><Link to="/bibliotheque" search={prev=>({...prev,page:undefined})}>Première page</Link></Button>}<Button variant="outline" asChild><Link to="/bibliotheque" search={{}}>Réinitialiser la recherche</Link></Button></nav>
     </div>
   );
 }

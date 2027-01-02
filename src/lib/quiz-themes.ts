@@ -5,15 +5,16 @@ export const QUIZ_THEMES = [
   { id:'industrie', label:'Moteurs et commande' },
 ] as const;
 export type QuizTheme = '' | typeof QUIZ_THEMES[number]['id'];
-export type QuizLevel = '' | 'debutant' | 'intermediaire';
+export const QUIZ_LEVELS = [{id:'',label:'Tous les niveaux'},{id:'debutant',label:'Débutant'},{id:'intermediaire',label:'Intermédiaire'},{id:'avance',label:'Avancé'},{id:'professionnel',label:'Professionnel'}] as const;
+export type QuizLevel = typeof QUIZ_LEVELS[number]['id'];
 export const quizPickSchema = z.object({
   excluded:z.array(z.string().max(80)).max(200),
-  level:z.enum(['','debutant','intermediaire']),
+  level:z.enum(['','debutant','intermediaire','avance','professionnel']),
   theme:z.enum(['','bases','dimensionnement','industrie']).optional().default(''),
 });
 export function normalizeQuizFilters(raw:{ niveau?:string | undefined; theme?:string | undefined }) {
   return {
-    level:raw.niveau === 'debutant' || raw.niveau === 'intermediaire' ? raw.niveau : ('' as const),
+    level:QUIZ_LEVELS.find(l=>l.id===raw.niveau)?.id ?? ('' as const),
     theme:QUIZ_THEMES.find(t=>t.id === raw.theme)?.id ?? ('' as const),
   };
 }

@@ -9,7 +9,10 @@ export interface SchemaCircuit {
   differentialId?: string;
   supply?: 'mono' | 'tri';
   neutralRequired?: boolean;
+  drawingColumn?: number;
 }
+export interface SchemaPlacement { id: string; circuitId: string; label: string; x: string; y: string }
+export interface SchemaFloor { name: string; width: string; depth: string; reference: string; points: SchemaPlacement[] }
 export interface SchemaDifferential { id: string; rating: string; sensitivity: string; type: string; reference: string }
 export interface SchemaValues {
   system: 'mono' | 'tri'; general: string; rcd: string; rcdRating: string;
@@ -17,6 +20,57 @@ export interface SchemaValues {
   differentials?: SchemaDifferential[];
   terminalLabels?: Record<string, string>;
   terminalReference?: string;
+  floor?: SchemaFloor;
+}
+export const EMPTY_SCHEMA_FLOOR: SchemaFloor = { name: '', width: '', depth: '', reference: '', points: [] };
+/** Symbolic columns only, independent of all electrical connections. */
+export function schemaDrawingColumns(v: SchemaValues) {
+  const columns: Record<string, number> = {};
+  for (const group of schemaDifferentials(v)) {
+    const circuits = v.circuits.filter(c => (c.differentialId ?? 'ID0') === group.id);
+    const occupied = new Set<number>();
+    for (const c of circuits) if (c.drawingColumn !== undefined) {
+      if (!Number.isInteger(c.drawingColumn) || c.drawingColumn < 1 || c.drawingColumn > 12 || occupied.has(c.drawingColumn)) throw new CalcError('Positions du dessin : colonnes uniques de 1 à 12 dans chaque groupe.');
+      columns[c.id] = c.drawingColumn; occupied.add(c.drawingColumn);
+    }
+    for (const c of circuits) if (columns[c.id] === undefined) {
+      let column = 1; while (occupied.has(column)) column++;
+      columns[c.id] = column; occupied.add(column);
+    }
+  }
+  return columns;
+}
+export function moveSchemaCircuit(v: SchemaValues, id: string, column: number): SchemaValues {
+  const circuit = v.circuits.find(c => c.id === id);
+  if (!circuit || !Number.isInteger(column) || column < 1 || column > 12) throw new CalcError('Déplacement : départ existant et colonne de 1 à 12 requis.');
+  const columns = schemaDrawingColumns(v);
+  const group = circuit.differentialId ?? 'ID0';
+  return {...v,circuits:v.circuits.map(c => (c.differentialId ?? 'ID0') !== group ? c : {...c,drawingColumn:c.id===id?column:columns[c.id]===column?columns[id]!:columns[c.id]!})};
+}
+/** Invalid points are explicitly reported, never used to infer cable lengths. */
+export function inspectSchemaFloor(v: SchemaValues) {
+  const floor = v.floor;
+  const issues: string[] = [];
+  if (!floor) return { width: 0, depth: 0, points: [] as SchemaPlacement[], issues };
+  const width = Number(floor.width), depth = Number(floor.depth);
+  const valid = Number.isFinite(width) && Number.isFinite(depth) && width > 0 && depth > 0 && width <= 1000 && depth <= 1000;
+  if (!valid) issues.push('Renseignez une largeur et une profondeur positives, au plus 1 000 m.');
+  if (!floor.name.trim()) issues.push('Nom de la zone à renseigner.');
+  if (!floor.reference.trim()) issues.push('Source des dimensions et positions à renseigner.');
+  if (floor.points.length > 60) throw new CalcError('Implantation : 60 points maximum.');
+  const ids = new Set<string>();
+  const points: SchemaPlacement[] = [];
+  for (const p of floor.points) {
+    if (!/^P[1-9]\d*$/.test(p.id) || ids.has(p.id)) throw new CalcError('Repères d’implantation invalides ou dupliqués.');
+    ids.add(p.id);
+    if (!v.circuits.some(c => c.id === p.circuitId)) { issues.push(`${p.id} : départ absent, réaffectez ou supprimez ce point.`); continue; }
+    if (!p.label.trim() || p.label.length > 80) { issues.push(`${p.id} : désignation de 1 à 80 caractères requise.`); continue; }
+    if (!valid || !p.x.trim() || !p.y.trim() || !Number.isFinite(Number(p.x)) || !Number.isFinite(Number(p.y)) || Number(p.x) < 0 || Number(p.y) < 0 || Number(p.x) > width || Number(p.y) > depth) { issues.push(`${p.id} : coordonnées manquantes ou hors de la zone.`); continue; }
+    points.push(p);
+  }
+  for (const c of v.circuits) if (!points.some(p => p.circuitId === c.id)) issues.push(`${c.id} : aucun point placé pour ce départ.`);
+  for (let i=0;i<points.length;i++) for (const p of points.slice(i+1)) { const a=points[i]!; if (Number(a.x)===Number(p.x) && Number(a.y)===Number(p.y)) issues.push(`${a.id} / ${p.id} : positions superposées.`); }
+  return { width: valid ? width : 0, depth: valid ? depth : 0, points, issues };
 }
 export const DEFAULT_SCHEMA: SchemaValues = {
   system: 'mono', general: '63', rcd: '30', rcdRating: '63', rcdType: 'A', reference: '',
@@ -114,14 +168,16 @@ export function schemaReport(v: SchemaValues): ReportBody {
   const t = schemaTopology(v);
   const schedule = schemaWiringSchedule(v);
   const hasLabels = schedule.some(w => v.terminalLabels?.[w.from]?.trim() || v.terminalLabels?.[w.to]?.trim());
+  const columns = schemaDrawingColumns(v);
+  const floor = inspectSchemaFloor(v);
   return {
     summary: [{ label: 'Départs représentés', value: String(v.circuits.length) }, { label: 'Groupes différentiels', value: String(t.groups.length) }, { label: 'Alimentation', value: v.system === 'mono' ? 'Monophasée · L1 + N + PE' : 'Triphasée · L1 + L2 + L3 + N + PE' }],
     checks: [{ label: 'Raccordements déclarés', status: t.issues.length ? 'warn' : 'info', detail: t.issues.join(' ') || 'Les conducteurs déclarés sont raccordés dans la représentation.' },
-      { label: 'Étude électrique', status: 'warn', detail: 'Calibres, sections, différentiel et régime de neutre à vérifier. Ce dessin ne valide ni la coordination ni la conformité.' }],
-    steps: [{ title: 'Topologie des conducteurs', formula: 'Phase et N : arrivée → Q0 → différentiel affecté → départ → récepteur ; PE : borne de terre → récepteur', detail: 'Les bus de phase et de neutre en aval de chaque différentiel sont distincts. Aucune jonction N–PE n’est créée. Un croisement sans point de jonction ne représente pas une connexion. Décocher un raccordement retire la liaison correspondante.' }, ...(hasLabels ? schedule.map(w => ({ title: `Liaison ${w.id}`, formula: `${w.fromLabel} → ${w.toLabel}`, detail: `${w.documented ? 'Deux repères saisis, non vérifiés.' : 'Repérage incomplet : points logiques pour les valeurs absentes.'} Notice de repérage : ${v.terminalReference?.trim() || 'à renseigner'}. Aucun cheminement, serrage ou raccordement physique validé.` })) : [])],
+      { label: 'Étude électrique', status: 'warn', detail: 'Calibres, sections, différentiel et régime de neutre à vérifier. Ce dessin ne valide ni la coordination ni la conformité.' }, ...(v.floor ? [{label:'Implantation déclarée',status:'warn' as const,detail:floor.issues.join(' ') || 'Positions déclarées, sans validation réglementaire ni métrés de câbles.'}] : [])],
+    steps: [{ title: 'Topologie des conducteurs', formula: 'Phase et N : arrivée → Q0 → différentiel affecté → départ → récepteur ; PE : borne de terre → récepteur', detail: 'Les bus de phase et de neutre en aval de chaque différentiel sont distincts. Aucune jonction N–PE n’est créée. Un croisement sans point de jonction ne représente pas une connexion. Décocher un raccordement retire la liaison correspondante.' }, ...(hasLabels ? schedule.map(w => ({ title: `Liaison ${w.id}`, formula: `${w.fromLabel} → ${w.toLabel}`, detail: `${w.documented ? 'Deux repères saisis, non vérifiés.' : 'Repérage incomplet : points logiques pour les valeurs absentes.'} Notice de repérage : ${v.terminalReference?.trim() || 'à renseigner'}. Aucun cheminement, serrage ou raccordement physique validé.` })) : []), ...(v.circuits.some(c => c.drawingColumn !== undefined) ? [{title:'Positions graphiques des départs',formula:v.circuits.map(c => `${c.id} : colonne ${columns[c.id]}`).join(' ; '),detail:'Colonnes symboliques, sans changement de groupe ni de connexion. Aucun métré physique.'}] : []), ...(v.floor ? [{title:'Implantation des récepteurs',formula:`Zone ${v.floor.name || 'à renseigner'} : ${v.floor.width || '?'} × ${v.floor.depth || '?'} m`,detail:`Source : ${v.floor.reference || 'à renseigner'}. ${floor.points.length} point(s) placé(s) sur ${v.floor.points.length}. Origine en haut à gauche ; X vers la droite, Y vers le bas. Aucun trajet de câble déduit.`}, ...floor.points.map(p => ({title:`Point ${p.id} · ${p.circuitId}`,formula:`X = ${p.x} m ; Y = ${p.y} m`,detail:`${p.label}. Association déclarée à un circuit, pas une liaison de câblage physique.`}))] : [])],
     table: { head: ['Repère / différentiel', 'Circuit / équipement', 'Conducteurs actifs', 'Calibre', 'Section', 'Référence'], rows: v.circuits.map(c => [`${c.id} / ${c.differentialId ?? 'ID0'}`, `${c.name}${c.equipment ? ` / ${c.equipment}` : ''}`, [...schemaCircuitPhases(c), ...(schemaCircuitNeutral(c) ? ['N'] : [])].join(' + '), `${c.rating} A`, `${c.section} mm²`, c.reference || 'À renseigner']) },
     hypotheses: ['Architecture représentée avec neutre et PE séparés ; PEN et régimes nécessitant un autre raccordement non modélisés.', 'Q0 et les différentiels coupent les conducteurs actifs ; départs en 1P+N, 3P ou 3P+N suivant déclaration. En triphasé, les trois phases sont raccordées ou retirées ensemble. Neutre non dimensionné, charges déséquilibrées et harmoniques à étudier.', ...t.groups.map(g => `Différentiel ${g.id} : ${g.rating} A, ${g.sensitivity} mA, type ${g.type} ; notice : ${g.reference || 'à renseigner'}. Choix de l’utilisateur, sans recommandation automatique.`)],
-    limits: ['Schéma pédagogique de distribution : pas un plan d’exécution ni une certification.', 'Les symboles sont simplifiés ; aucune conformité à un catalogue de symboles normalisés n’est revendiquée.', 'Commande industrielle, implantation et édition libre de composants à traiter dans des lots ultérieurs.'],
+    limits: ['Schéma pédagogique de distribution : pas un plan d’exécution ni une certification.', 'Les symboles sont simplifiés ; aucune conformité à un catalogue de symboles normalisés n’est revendiquée.', 'Implantation limitée à une zone rectangulaire et des positions déclarées ; murs, obstacles, cheminements et câblage physique non modélisés. Édition libre de composants à traiter dans un lot ultérieur.'],
     references: [v.reference || 'Notices et référentiel du projet à renseigner par l’utilisateur.'],
   };
 }

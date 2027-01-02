@@ -1,6 +1,6 @@
 import { z } from 'zod';
 export const QUIZ_SIZE = 10;
-export const quizQuestionSchema = z.object({ id: z.string(), question: z.string(), choices: z.array(z.string()).min(2).max(4), level: z.enum(['debutant', 'intermediaire']), kind: z.string(), resource: z.string() });
+export const quizQuestionSchema = z.object({ id: z.string(), question: z.string(), choices: z.array(z.string()).min(2).max(4), level: z.enum(['debutant', 'intermediaire', 'avance', 'professionnel']), kind: z.string(), resource: z.string() });
 export const quizAnswerSchema = quizQuestionSchema.extend({ answer: z.number().int().min(0), why: z.string() });
 export const quizCorrectionSchema = quizAnswerSchema.extend({ selected: z.number().int().min(0), correct: z.boolean() });
 export type QuizQuestion = z.infer<typeof quizQuestionSchema>;

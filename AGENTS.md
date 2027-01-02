@@ -41,3 +41,4 @@ use the editor.
 - Quiz questions live in Cloud with read-only public access; private quiz attempts are owner-scoped and scored by an insert trigger from ten distinct question IDs and choices, never a client score. Why: the growing bank stays outside bundles and personal results remain isolated and authoritative.
 
 - Course texts live in public.course_library with read-only published access, loaded one page or lesson at a time; existing lesson slugs stay stable. Why: the growing teaching catalog stays out of bundles without breaking saved links.
+- Material references live in public.material_library with read-only published access and paginated database search; distinguish general families from exact manufacturer references. Why: growing content stays outside bundles and generic characteristics never silently become product specifications.

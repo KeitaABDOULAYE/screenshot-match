@@ -64,6 +64,20 @@
       "when": 1798856835468,
       "tag": "0008_quiz_avoid_recent_questions_in_selected_theme",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798858252743,
+      "tag": "0009_material_library_preserved_with_official_references",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798858409330,
+      "tag": "0010_quiz_four_free_difficulty_levels",
+      "breakpoints": true
     }
   ]
 }

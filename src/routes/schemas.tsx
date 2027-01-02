@@ -10,12 +10,13 @@ import { SaveDialog } from '@/components/calc/calc-page';
 import { ReportView } from '@/components/calc/report-view';
 import { SchemaDrawing } from '@/components/schema-drawing';
 import { SchemaConnections } from '@/components/schema-connections';
+import { SchemaFloorEditor } from '@/components/schema-floor';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useSubscription } from '@/hooks/use-auth';
 import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
-import { DEFAULT_SCHEMA, schemaDef, schemaDifferentials, removeSchemaDifferential, type SchemaDifferential, type SchemaCircuit, type SchemaValues } from '@/lib/calc/schema';
+import { DEFAULT_SCHEMA, schemaDef, schemaDifferentials, removeSchemaDifferential, schemaDrawingColumns, moveSchemaCircuit, type SchemaDifferential, type SchemaCircuit, type SchemaValues } from '@/lib/calc/schema';
 import { RATINGS, SECTION_OPTIONS } from '@/lib/calc/tables';
 import type { Report } from '@/lib/calc/types';
 import { exportReportsPdf } from '@/lib/pdf';
@@ -24,7 +25,7 @@ import { seo } from '@/lib/seo';
 
 export const Route = createFileRoute('/schemas')({
   validateSearch: z.object({ fil: z.string().optional() }),
-  head: () => seo('Schémas électriques', 'Composez une distribution unifilaire ou multifilaire et contrôlez la liste des liaisons, avec phases, neutres et PE distincts.'),
+  head: () => seo('Schémas électriques', 'Composez la distribution, déplacez les départs et préparez une implantation déclarée des récepteurs, sans confondre phases, neutres et PE.'),
   component: Page,
 });
 const RATING_OPTIONS = RATINGS.filter(r => r <= 125).map(String);
@@ -46,8 +47,10 @@ function Page() {
   try { report = { title: schemaDef.title, inputs: [{ label: 'Disjoncteur général', value: `${values.general} A` }], ...schemaDef.compute(values) }; }
   catch (e) { error = e instanceof Error ? e.message : 'Données invalides.'; }
   const groups = schemaDifferentials(values);
+  let columns: Record<string, number> = {};
+  try { columns = schemaDrawingColumns(values); } catch { /* The report displays the position error. */ }
   const patchGroup = (id: string, p: Partial<SchemaDifferential>) => setValues(v => ({ ...v, differentials: schemaDifferentials(v).map(g => g.id === id ? { ...g, ...p } : g) }));
-  const patch = (id: string, p: Partial<SchemaCircuit>) => setValues(v => ({ ...v, circuits: v.circuits.map(c => c.id === id ? { ...c, ...p } : c) }));
+  const patch = (id: string, p: Partial<SchemaCircuit>) => setValues(v => ({ ...v, circuits: v.circuits.map(c => { if (c.id!==id) return c; if (p.differentialId!==undefined && p.differentialId!==c.differentialId) {const {drawingColumn,...rest}=c;return {...rest,...p};} return {...c,...p}; }) }));
   const move = (i: number, direction: number) => setValues(v => { const circuits = [...v.circuits]; const a = circuits[i], b = circuits[i + direction]; if (a && b) { circuits[i] = b; circuits[i + direction] = a; } return { ...v, circuits }; });
   const update = useMutation({
     mutationFn: async () => {
@@ -102,11 +105,12 @@ function Page() {
     </Panel>
     <Panel>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="font-semibold">Départs et raccordements ({values.circuits.length})</h2><Button disabled={!ready || values.circuits.length >= 12} variant="outline" onClick={() => { const id = `Q${Math.max(...values.circuits.map(c => Number(c.id.slice(1)))) + 1}`; setValues({ ...values, circuits: [...values.circuits, { ...DEFAULT_SCHEMA.circuits[1]!, id, name: `Départ ${id}`, differentialId: groups[0]!.id, connected: { phase: true, neutral: true, pe: true } }] }); }}><Plus /> Ajouter un départ</Button></div>
-      <p className="mb-4 text-sm text-muted-foreground">Monter ou descendre change l’ordre et la position du départ. En triphasé, choisissez avec ou sans neutre selon la notice ; les trois phases sont raccordées ou retirées ensemble. Décochez un conducteur pour retirer sa liaison ; les raccordements manquants sont signalés. Passer l’arrivée en monophasé ne convertit pas les départs triphasés : un avertissement bloque le dessin.</p>
+      <p className="mb-4 text-sm text-muted-foreground">Monter ou descendre change l’ordre de la liste et les positions automatiques ; les colonnes explicitement choisies restent fixes. Changer de différentiel replace le départ dans une colonne libre du nouveau groupe. En triphasé, choisissez avec ou sans neutre selon la notice ; les trois phases sont raccordées ou retirées ensemble. Décochez un conducteur pour retirer sa liaison ; les raccordements manquants sont signalés. Passer l’arrivée en monophasé ne convertit pas les départs triphasés : un avertissement bloque le dessin.</p>
       <ul className="space-y-4">{values.circuits.map((c, i) => <li key={c.id} className="rounded-lg border p-4">
         <div className="mb-3 flex items-center justify-between gap-2"><h3 className="font-semibold">{c.id} · {c.name}</h3><div className="flex shrink-0 gap-1"><Button variant="ghost" size="icon" disabled={i === 0} aria-label={`Monter ${c.id}`} onClick={() => move(i, -1)}><ArrowUp /></Button><Button variant="ghost" size="icon" disabled={i === values.circuits.length - 1} aria-label={`Descendre ${c.id}`} onClick={() => move(i, 1)}><ArrowDown /></Button><Button variant="ghost" size="icon" disabled={values.circuits.length === 1} aria-label={`Supprimer ${c.id}`} onClick={() => setValues({ ...values, circuits: values.circuits.filter(d => d.id !== c.id) })}><Trash2 /></Button></div></div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <label className="text-sm">Nom {c.id}<Input maxLength={40} value={c.name} onChange={e => patch(c.id, { name: e.target.value })} /></label>
+          <label className="text-sm">Colonne graphique {c.id}<select className="field-select" value={columns[c.id] ?? ''} onChange={e=>{try {setValues(moveSchemaCircuit(values,c.id,Number(e.target.value)));} catch {toast.error('Position invalide. Réinitialisez les positions du dessin.');}}}>{Array.from({length:12},(_,i)=><option key={i+1} value={i+1}>{i+1}</option>)}</select></label>
           <label className="text-sm">Type {c.id}<select className="field-select" value={c.type} onChange={e => patch(c.id, { type: e.target.value as SchemaCircuit['type'] })}>{['Éclairage', 'Prises', 'Spécialisé', 'Équipement'].map(t => <option key={t}>{t}</option>)}</select></label>
           <label className="text-sm">Calibre {c.id} (A)<select className="field-select" value={c.rating} onChange={e => patch(c.id, { rating: e.target.value })}>{RATING_OPTIONS.map(r => <option key={r}>{r}</option>)}</select></label>
           <label className="text-sm">Section {c.id} (mm²)<select className="field-select" value={c.section} onChange={e => patch(c.id, { section: e.target.value })}>{SECTION_OPTIONS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</select></label>
@@ -120,6 +124,8 @@ function Page() {
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm">{(['phase', 'neutral', 'pe'] as const).map(key => <label key={key} className="flex items-center gap-2"><input type="checkbox" disabled={key === 'neutral' && c.neutralRequired === false} checked={c.connected[key]} onChange={e => patch(c.id, { connected: { ...c.connected, [key]: e.target.checked } })} />{key === 'phase' ? c.supply === 'tri' ? 'Trois phases raccordées' : 'Phase raccordée' : key === 'neutral' ? 'Neutre raccordé' : 'PE raccordé'} {c.id}</label>)}<label className="flex items-center gap-2"><input type="checkbox" checked={c.peRequired} onChange={e => patch(c.id, { peRequired: e.target.checked })} />PE requis {c.id}</label></div>
       </li>)}</ul>
     </Panel>
+    <Panel><p className="mb-3 text-sm">Les colonnes déplacent les départs dans leur groupe sans changer leurs liaisons. Une colonne occupée échange les deux positions. Les distances du dessin ne sont pas des longueurs de câble.</p><Button variant="outline" onClick={()=>setValues({...values,circuits:values.circuits.map(c=>{const {drawingColumn,...rest}=c;return rest;})})}>Réinitialiser les positions du dessin</Button></Panel>
+    <SchemaFloorEditor values={values} onChange={setValues}/>
     {report && <SchemaConnections values={values} filter={filter} onChange={setValues} />}
     {report && <ReportView report={report} />}
     {dialog && report && isPro && <SaveDialog kind="schema" inputs={values} report={report} onClose={() => setDialog(false)} />}

@@ -13,8 +13,10 @@ describe('Quiz par thème',()=>{
     expect(quizPickSchema.safeParse({excluded:[],level:'',theme:'inconnu'}).success).toBe(false);
     expect(quizPickSchema.parse({excluded:[],level:'debutant'}).theme).toBe('');
   });
-  it('normalise une URL inconnue sans introduire un niveau PRO',()=>{
-    expect(normalizeQuizFilters({theme:'inconnu',niveau:'professionnel'})).toEqual({theme:'',level:''});
+  it('normalise les filtres inconnus et reconnaît les quatre niveaux gratuits',()=>{
+    expect(normalizeQuizFilters({theme:'inconnu',niveau:'inconnu'})).toEqual({theme:'',level:''});
+    expect(normalizeQuizFilters({theme:'industrie',niveau:'professionnel'})).toEqual({theme:'industrie',level:'professionnel'});
+    expect(quizPickSchema.safeParse({excluded:[],level:'avance',theme:'dimensionnement'}).success).toBe(true);
     expect(normalizeQuizFilters({theme:'industrie',niveau:'intermediaire'})).toEqual({theme:'industrie',level:'intermediaire'});
   });
   it('associe les cours fondamentaux aux bases',()=>{

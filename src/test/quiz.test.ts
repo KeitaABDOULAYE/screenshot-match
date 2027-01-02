@@ -11,4 +11,9 @@ describe('Séries de dix questions',()=>{
   it('refuse une réponse hors des choix réels',()=>{expect(()=>gradeQuiz(rows,{...submission,answers:[3,...submission.answers.slice(1)]})).toThrow('Question ou réponse invalide');});
   it('réunit les questions récentes sans doublons pour limiter les répétitions',()=>{expect(quizExclusions([['q1','q2'],['q2','q3']])).toEqual(['q1','q2','q3']);});
   it('borne les exclusions à 200 et privilégie les séries récentes',()=>{expect(quizExclusions([Array.from({length:250},(_,i)=>`q${i}`)])).toHaveLength(200);expect(quizExclusions([['récent'],Array.from({length:250},(_,i)=>`q${i}`)])[0]).toBe('récent');});
+  it.each(['avance','professionnel'] as const)('corrige dix questions gratuites %s avec le même score',level=>{
+    const advanced=rows.map(q=>({...q,level}));
+    expect(gradeQuiz(advanced,{...submission,answers:[0,1,0,1,0,1,0,1,0,1]}).score).toBe(5);
+    expect(gradeQuiz(advanced,submission).corrections.every(q=>q.level===level)).toBe(true);
+  });
 });
