@@ -1,0 +1,320 @@
+[
+  {
+    "slug": "foudre-systeme-protection",
+    "title": "Foudre : système de protection et limites du catalogue",
+    "category": "installations",
+    "level": "Intermédiaire",
+    "minutes": 20,
+    "summary": "Distinguer captage, descente, terre et protection interne, sans transformer un catalogue en étude de risque.",
+    "sections": [
+      {
+        "heading": "Une protection d’ensemble",
+        "paragraphs": [
+          "Un système de protection contre la foudre associe le captage, l’acheminement du courant, sa dispersion dans la terre et la maîtrise des effets secondaires. Aucun appareil ne supprime la formation de la foudre.",
+          "Les effets peuvent être électriques, thermiques, mécaniques et induits. L’existence d’une pointe sur un toit ne prouve pas la protection de tous les équipements ni celle des personnes."
+        ],
+        "diagram": {
+          "title": "Lecture fonctionnelle originale",
+          "labels": [
+            "Risque et site",
+            "Captage",
+            "Descentes et terre",
+            "Protection interne",
+            "Contrôles"
+          ]
+        }
+      },
+      {
+        "heading": "Paratonnerre et parafoudre",
+        "paragraphs": [
+          "Le paratonnerre participe au système extérieur de captage. Le parafoudre agit sur les surtensions dans son domaine d’emploi ; les deux fonctions ne sont pas interchangeables.",
+          "Les solutions de pointes, cages maillées et dispositifs d’amorçage présentées dans le catalogue relèvent de cadres et documents distincts. Un rayon commercial ne doit pas être converti en zone protégée sans étude applicable."
+        ]
+      },
+      {
+        "heading": "Risque et données de site",
+        "paragraphs": [
+          "Recueillir géométrie, usage, occupation, environnement, services entrants et conséquences d’un dommage. Une analyse de risque nécessite les données et la méthode du référentiel retenu.",
+          "Le catalogue mentionne les séries IEC 62305 et IEC 62561 ainsi que NF C 17-102 pour certaines solutions. Cette liste ne démontre pas une équivalence ni l’acceptation de toute solution dans tous les pays."
+        ]
+      },
+      {
+        "heading": "Dossier et maintenance",
+        "paragraphs": [
+          "Identifier chaque composant, les liaisons, les contrôles et les sources exactes. Les dimensions et matériaux sont ceux de la référence documentée, pas ceux d’une famille générique.",
+          "Les distances de séparation, connexions, terre et vérifications ne sont pas calculées ici. La maintenance relève d’une étude et de procédures définies par les intervenants compétents."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Deux fonctions distinctes",
+        "statement": "Un bâtiment possède un paratonnerre. Peut-on supprimer toute étude de parafoudres et de protection interne ?",
+        "solution": [
+          "Non : effets secondaires et services entrants restent à examiner.",
+          "Un système extérieur ne démontre pas la coordination de la protection interne."
+        ]
+      },
+      {
+        "title": "Catalogue et rayon",
+        "statement": "Une page annonce un rayon de protection. Peut-on appliquer ce rayon à un autre produit ou à toute hauteur ?",
+        "solution": [
+          "Non : référence, hauteur, méthode et référentiel sont déterminants.",
+          "Ne pas dessiner une zone garantie sans une étude documentée."
+        ]
+      }
+    ],
+    "references": [
+      "Catalogue Paratonnerres et accessoires, fichier 02_paratonnerres_et_accessoires_fr.pdf fourni par le propriétaire ; édition globale non identifiée, références normatives datées visibles. Synthèse générale sans adoption des déclarations commerciales.",
+      "Repères de lecture : pages PDF 3 à 8 (fonctions, effets, référentiels et risque), 9 à 12 (méthodes présentées). Les tableaux de rayons ne sont pas reproduits."
+    ],
+    "limits": [
+      "Synthèse originale de passages identifiés ; aucune figure, tableau constructeur ou texte intégral reproduit.",
+      "Document source daté ou non daté : vérifier les éditions, le contexte national et les textes applicables. Aucune obligation automatique en Côte d’Ivoire.",
+      "Pas de dimensionnement foudre ou HTA, rayon de protection, réglage de relais, procédure de manœuvre ou validation d’installation. Les exemples sont fictifs."
+    ],
+    "tool": {
+      "label": "Consulter les protections",
+      "path": "/dimensionnement/protections"
+    }
+  },
+  {
+    "slug": "reseaux-distribution-architecture",
+    "title": "Réseaux de distribution : architecture et points de livraison",
+    "category": "installations",
+    "level": "Intermédiaire",
+    "minutes": 20,
+    "summary": "Lire la chaîne de distribution et distinguer réseau public, poste et installation intérieure.",
+    "sections": [
+      {
+        "heading": "Chaîne de distribution",
+        "paragraphs": [
+          "Les réseaux relient les sources aux utilisateurs par des niveaux de transformation, des jeux de barres et des départs. Le point de livraison sépare des responsabilités selon le cadre contractuel et local.",
+          "Les architectures décrites dans l’extrait sont des exemples de réseaux publics ; elles ne définissent pas une architecture universelle ni les seuils réglementaires actuels de tension."
+        ],
+        "diagram": {
+          "title": "Lecture fonctionnelle originale",
+          "labels": [
+            "Source",
+            "Transformation",
+            "Départs",
+            "Point de livraison",
+            "Installation utilisateur"
+          ]
+        }
+      },
+      {
+        "heading": "Radial et bouclable",
+        "paragraphs": [
+          "Un réseau radial alimente les charges suivant un parcours principal. Un réseau bouclable peut être exploité avec un point normalement ouvert : sa géométrie ne signifie pas que toutes les sources sont couplées.",
+          "Modifier un point ouvert peut changer courants, sens d’alimentation et protections. Un schéma de l’application ne constitue pas une autorisation de manœuvre sur le réseau."
+        ]
+      },
+      {
+        "heading": "Transformation et charges",
+        "paragraphs": [
+          "La puissance apparente de transformation et la puissance active consommée sont distinctes. Un facteur de puissance et un profil de charge sont nécessaires pour interpréter les besoins.",
+          "Les conditions de court-circuit, de terre et de protection dépendent de la source et de l’architecture. Une section BT ne dimensionne pas une ligne HTA."
+        ],
+        "formula": "P = S × facteur de puissance dans le régime étudié"
+      },
+      {
+        "heading": "Documentation et responsabilité",
+        "paragraphs": [
+          "Identifier la source, les postes, les départs, les points ouverts et les frontières du dossier. Conserver les notices et règles du gestionnaire sans transposition automatique depuis un ancien exemple français.",
+          "Les mises à jour de réseau doivent s’accompagner d’une nouvelle étude de protection et d’exploitation par les personnes habilitées dans le cadre applicable."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Puissance fictive",
+        "statement": "Une charge présente 100 kVA avec un facteur de puissance de 0,8. Calculer la puissance active.",
+        "solution": [
+          "P = 100 × 0,8 = 80 kW.",
+          "La capacité de transformation et le dimensionnement ne sont pas validés par ce seul calcul."
+        ]
+      },
+      {
+        "title": "Boucle ouverte",
+        "statement": "Un dessin montre une boucle avec un point ouvert. Toutes les branches sont-elles alimentées par deux sources en parallèle ?",
+        "solution": [
+          "Non : le point ouvert interrompt le couplage dans la configuration déclarée.",
+          "Vérifier l’état réel, les sources et la protection avant toute décision."
+        ]
+      }
+    ],
+    "references": [
+      "Techniques de l’Ingénieur, Réseaux électriques de distribution publique, extrait gratuit, référence Internet 42264, 2e édition ; fichier Reseau-de-distribution.pdf fourni par le propriétaire. Articles et contexte historique à actualiser.",
+      "Repères de lecture : pages PDF 13 à 18, article D4220 d’Émile Gain, architecture et choix de réseau. Les anciennes classifications et règles ne sont pas reprises comme références actuelles."
+    ],
+    "limits": [
+      "Synthèse originale de passages identifiés ; aucune figure, tableau constructeur ou texte intégral reproduit.",
+      "Document source daté ou non daté : vérifier les éditions, le contexte national et les textes applicables. Aucune obligation automatique en Côte d’Ivoire.",
+      "Pas de dimensionnement foudre ou HTA, rayon de protection, réglage de relais, procédure de manœuvre ou validation d’installation. Les exemples sont fictifs."
+    ],
+    "tool": {
+      "label": "Consulter les protections",
+      "path": "/dimensionnement/protections"
+    }
+  },
+  {
+    "slug": "reseaux-plan-protection",
+    "title": "Plan de protection : défauts et sélectivité",
+    "category": "installations",
+    "level": "Intermédiaire",
+    "minutes": 20,
+    "summary": "Comprendre les objectifs d’un plan de protection et les informations indispensables sans proposer de réglages arbitraires.",
+    "sections": [
+      {
+        "heading": "Détecter et isoler",
+        "paragraphs": [
+          "Un plan de protection cherche à identifier les défauts et à limiter leurs conséquences. Rapidité, fiabilité, sélectivité et simplicité sont des objectifs à concilier.",
+          "La sélectivité vise à isoler la partie concernée sans couper inutilement les autres utilisateurs ; elle ne se prouve pas par une différence de calibres ou de couleurs sur un schéma."
+        ],
+        "diagram": {
+          "title": "Lecture fonctionnelle originale",
+          "labels": [
+            "Réseau et neutre",
+            "Défaut",
+            "Détection",
+            "Coupure sélective",
+            "Vérifications"
+          ]
+        }
+      },
+      {
+        "heading": "Nature du défaut et neutre",
+        "paragraphs": [
+          "Les défauts entre phases et les défauts à la terre présentent des caractéristiques différentes. La mise à la terre du neutre influence notamment le courant et les méthodes de détection des défauts à la terre.",
+          "Les exemples historiques de neutre isolé, mis à la terre par résistance ou compensé ne permettent pas de choisir une architecture pour un site inconnu."
+        ]
+      },
+      {
+        "heading": "Données de protection",
+        "paragraphs": [
+          "Il faut documenter sources, impédances, transformateurs de mesure, relais, appareils de coupure et configurations d’exploitation. Les défauts minimaux et maximaux peuvent conduire à des contraintes distinctes.",
+          "Les temporisations, seuils et automatismes nécessitent une étude spécialisée. Une répétition automatique de fermeture n’est pas supposée sûre pour toute situation."
+        ]
+      },
+      {
+        "heading": "Vérification de l’ensemble",
+        "paragraphs": [
+          "Conserver les courbes et critères, la version du plan et les résultats d’essais. Examiner la coordination avec les protections amont et aval et les évolutions de réseau.",
+          "Les outils BT pédagogiques de XYNERGIX CI ne valident pas un plan de protection MT/HTA ni les manœuvres d’un réseau public."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Sélectivité fictive",
+        "statement": "Un défaut aval déclenche tous les départs. Peut-on considérer que la sélectivité est démontrée ?",
+        "solution": [
+          "Non : le comportement constaté ne correspond pas à l’isolement limité recherché.",
+          "Revoir l’étude et les données exactes, sans changer arbitrairement les seuils."
+        ]
+      },
+      {
+        "title": "Données manquantes",
+        "statement": "L’impédance de source et les caractéristiques du relais sont absentes. Peut-on calculer un réglage définitif ?",
+        "solution": [
+          "Non : ces informations influencent l’étude du défaut et de la détection.",
+          "Signaler les données manquantes et demander les documents du réseau."
+        ]
+      }
+    ],
+    "references": [
+      "Techniques de l’Ingénieur, Réseaux électriques de distribution publique, extrait gratuit, référence Internet 42264, 2e édition ; fichier Reseau-de-distribution.pdf fourni par le propriétaire. Articles et contexte historique à actualiser.",
+      "Repères de lecture : pages PDF 23 à 32, articles D4811 et D4812 sur les principes et la mise en œuvre des protections. Aucun tableau de réglages reproduit."
+    ],
+    "limits": [
+      "Synthèse originale de passages identifiés ; aucune figure, tableau constructeur ou texte intégral reproduit.",
+      "Document source daté ou non daté : vérifier les éditions, le contexte national et les textes applicables. Aucune obligation automatique en Côte d’Ivoire.",
+      "Pas de dimensionnement foudre ou HTA, rayon de protection, réglage de relais, procédure de manœuvre ou validation d’installation. Les exemples sont fictifs."
+    ],
+    "tool": {
+      "label": "Consulter les protections",
+      "path": "/dimensionnement/protections"
+    }
+  },
+  {
+    "slug": "qualite-continuite-fourniture",
+    "title": "Qualité et continuité de l’alimentation",
+    "category": "installations",
+    "level": "Intermédiaire",
+    "minutes": 20,
+    "summary": "Séparer interruptions, variations de tension, harmoniques et déséquilibre pour établir un diagnostic documenté.",
+    "sections": [
+      {
+        "heading": "Continuité et qualité",
+        "paragraphs": [
+          "La continuité concerne la disponibilité de l’alimentation ; la qualité concerne notamment tension, fréquence et forme d’onde dans le cadre étudié. Les besoins de l’utilisateur déterminent les conséquences d’un événement.",
+          "Une interruption courte peut gêner un système informatique alors qu’une durée cumulée importe davantage à une charge thermique. Aucun seuil contractuel n’est présumé dans ce cours."
+        ],
+        "diagram": {
+          "title": "Lecture fonctionnelle originale",
+          "labels": [
+            "Besoin utilisateur",
+            "Mesure",
+            "Événements",
+            "Analyse",
+            "Actions documentées"
+          ]
+        }
+      },
+      {
+        "heading": "Phénomènes à distinguer",
+        "paragraphs": [
+          "Relever creux et variations de tension, surtensions transitoires, harmoniques et déséquilibre. Un phénomène observé ne désigne pas automatiquement son origine.",
+          "La mesure doit documenter appareil, durée, points et conditions. Les charges locales et la structure du réseau peuvent contribuer aux perturbations."
+        ]
+      },
+      {
+        "heading": "Exploitation et historique",
+        "paragraphs": [
+          "Conserver événements, impacts, états du réseau et responsabilités. Une modification de charge ou de source demande d’examiner la continuité et la protection.",
+          "Les anciennes catégories d’interruptions et références réglementaires de l’extrait ne sont pas reprises comme engagements actuels du gestionnaire."
+        ]
+      },
+      {
+        "heading": "Indicateur pédagogique",
+        "paragraphs": [
+          "Une disponibilité sur une période donnée peut être calculée à partir d’une durée totale et d’une interruption documentée. Elle ne remplace pas les indicateurs contractuels du gestionnaire.",
+          "Comparer des périodes avec des définitions cohérentes et noter les événements exclus. Aucun résultat n’est une certification de qualité."
+        ],
+        "formula": "Disponibilité simple (%) = 100 × (durée totale − interruption) / durée totale"
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Disponibilité fictive",
+        "statement": "Sur 100 h observées, une interruption totale de 2 h est relevée. Calculer la disponibilité simple.",
+        "solution": [
+          "100 × (100 − 2)/100 = 98 %.",
+          "Indicateur de l’exercice seulement ; pas un engagement contractuel."
+        ]
+      },
+      {
+        "title": "Diagnostic fictif",
+        "statement": "Une tension varie après ajout d’une charge. Peut-on attribuer toute anomalie au réseau public sans mesure ?",
+        "solution": [
+          "Non : il faut caractériser l’événement et examiner aussi l’installation et la charge.",
+          "Conserver mesures, conditions et contexte avant conclusion."
+        ]
+      }
+    ],
+    "references": [
+      "Techniques de l’Ingénieur, Réseaux électriques de distribution publique, extrait gratuit, référence Internet 42264, 2e édition ; fichier Reseau-de-distribution.pdf fourni par le propriétaire. Articles et contexte historique à actualiser.",
+      "Repères de lecture : pages PDF 45 et 46, article D4230 sur l’exploitation, la qualité et la continuité. Les anciennes obligations françaises ne sont pas transposées."
+    ],
+    "limits": [
+      "Synthèse originale de passages identifiés ; aucune figure, tableau constructeur ou texte intégral reproduit.",
+      "Document source daté ou non daté : vérifier les éditions, le contexte national et les textes applicables. Aucune obligation automatique en Côte d’Ivoire.",
+      "Pas de dimensionnement foudre ou HTA, rayon de protection, réglage de relais, procédure de manœuvre ou validation d’installation. Les exemples sont fictifs."
+    ],
+    "tool": {
+      "label": "Consulter les protections",
+      "path": "/dimensionnement/protections"
+    }
+  }
+]

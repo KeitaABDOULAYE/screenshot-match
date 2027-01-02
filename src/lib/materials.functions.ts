@@ -1,6 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
-import { MATERIAL_PAGE_SIZE, materialSchema, type Material } from '@/lib/materials';
+import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
+import { MATERIAL_PAGE_SIZE, materialDetailsSchema, materialSchema, type Material } from '@/lib/materials';
 export const listMaterials = createServerFn({method:'GET'})
   .inputValidator(z.object({q:z.string().max(120),cat:z.string().max(40),type:z.enum(['','reference','famille']),page:z.number().int().min(1).max(10000)}))
   .handler(async ({data})=>{
@@ -17,7 +18,7 @@ export const listMaterials = createServerFn({method:'GET'})
     const total=count ?? 0;
     if (start>=total) return {items,total};
     while (items.length<MATERIAL_PAGE_SIZE) {
-      let query=client.from('material_library').select('slug,category,name,specs,usage,scope,sources').eq('published',true);
+      let query=client.from('material_library').select('slug,category,name,specs,usage,scope,sources,access').eq('published',true);
       if (data.cat) query=query.eq('category',data.cat);
       if (data.type) query=query.eq('scope',data.type);
       if (data.q) query=query.textSearch('search_document',data.q,{type:'websearch',config:'french'});
@@ -29,3 +30,11 @@ export const listMaterials = createServerFn({method:'GET'})
     }
     return {items,total};
   });
+export const getProMaterial = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).inputValidator(z.object({slug:z.string().max(120)})).handler(async({data,context})=>{
+ const {data:active,error:accessError}=await context.supabase.rpc('is_pro',{_user_id:context.userId});
+ if(accessError)throw new Error('Impossible de vérifier l’accès PRO.');
+ if(!active)return {details:null,denied:true};
+ const {data:row,error}=await context.supabase.from('material_content_pro').select('content').eq('slug',data.slug).maybeSingle();
+ if(error)throw new Error('La fiche approfondie n’a pas pu être chargée.');
+ return {details:row?materialDetailsSchema.parse(row.content):null,denied:false};
+});

@@ -22,8 +22,8 @@ export function quizSelectionCount(counts:{theme:string;level:string;count:numbe
   return counts.filter(c=>(!filters.level || c.level===filters.level) && (!filters.theme || c.theme===filters.theme)).reduce((n,c)=>n+c.count,0);
 }
 export function courseQuizTheme(slug:string): QuizTheme {
-  if (['grandeurs-loi-ohm','puissances-alternatif','lois-kirchhoff','energie-electrique','circuits-serie-parallele','alternatif-sinusoidal','reseau-triphase-equilibre','facteur-puissance','mesures-electriques-principes'].includes(slug)) return 'bases';
-  if (['pro-coordination-protections','pro-chute-cumulee','pro-tableaux-etude','pro-regimes-neutre','pro-distribution-tertiaire','chute-de-tension','section-cable','protection-circuits','mise-a-la-terre','bilan-puissance','eclairage-methodologie'].includes(slug)) return 'dimensionnement';
-  if (['pro-maintenance-electrique','pro-automatismes-commande','pro-moteurs-demarrage','commande-demarrage-direct','commande-etoile-triangle','variateur-principes','lecture-plaque-moteur'].includes(slug)) return 'industrie';
+  if (['energie-mesure-pilotage','grandeurs-loi-ohm','puissances-alternatif','lois-kirchhoff','energie-electrique','circuits-serie-parallele','alternatif-sinusoidal','reseau-triphase-equilibre','facteur-puissance','mesures-electriques-principes'].includes(slug)) return 'bases';
+  if (['foudre-systeme-protection','reseaux-distribution-architecture','reseaux-plan-protection','qualite-continuite-fourniture','fusibles-categories-emploi','guide-residentiel-lecture','pro-coordination-protections','pro-chute-cumulee','pro-tableaux-etude','pro-regimes-neutre','pro-distribution-tertiaire','chute-de-tension','section-cable','protection-circuits','mise-a-la-terre','bilan-puissance','eclairage-methodologie'].includes(slug)) return 'dimensionnement';
+  if (['arc-electrique-coupure','relais-thermiques-bilames','contacteur-electroaimant','pro-maintenance-electrique','pro-automatismes-commande','pro-moteurs-demarrage','commande-demarrage-direct','commande-etoile-triangle','variateur-principes','lecture-plaque-moteur'].includes(slug)) return 'industrie';
   return '';
 }

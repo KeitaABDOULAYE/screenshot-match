@@ -7,13 +7,14 @@ import { Input } from "@/components/ui/input";
 import { Button } from '@/components/ui/button';
 import { MATERIAL_CATEGORIES, MATERIAL_PAGE_SIZE, normalizeMaterialFilters } from '@/lib/materials';
 import { materialsQuery } from '@/lib/materials.queries';
+import { ProMaterialDetails } from '@/components/pro-material-details';
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/bibliotheque")({
   validateSearch: z.object({ cat: z.string().optional(), q: z.string().optional(), type:z.string().optional(),page:z.number().optional() }),
   loaderDeps:({search})=>normalizeMaterialFilters(search),
   loader:({context,deps})=>context.queryClient.ensureQueryData(materialsQuery(deps)),
-  head: () => seo("Bibliothèque de matériels", "Câbles, disjoncteurs, différentiels, parafoudres, contacteurs, relais, transformateurs, moteurs, luminaires, tableaux : caractéristiques et usages."),
+  head: () => seo("Bibliothèque de matériels", "Matériels essentiels gratuits et guides approfondis PRO : câbles, protections, commande, énergie, mesure, terre et accessoires."),
   component: Page,
   pendingComponent:()=> <p className="p-6">Chargement du catalogue…</p>,
   errorComponent:CatalogError,
@@ -67,11 +68,12 @@ function Page() {
               {c.items.map((i) => (
                 <Panel key={i.slug}>
                   <h3 className="text-base font-semibold">{i.name}</h3>
-                  <p className="mt-2 text-xs font-semibold text-primary">{i.scope==='reference'?'Référence constructeur documentée':'Caractéristiques générales par famille'} · FREE</p>
+                  <p className="mt-2 text-xs font-semibold text-primary">{i.scope==='reference'?'Référence constructeur documentée':'Caractéristiques générales par famille'} · {i.access}</p>
                   <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Caractéristiques</p>
                   <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">{i.specs.map((s) => <li key={s}>{s}</li>)}</ul>
                   <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Domaine d'utilisation</p>
                   <p className="mt-1 text-sm">{i.usage}</p>
+                  {i.access==='PRO'&&<ProMaterialDetails slug={i.slug} name={i.name}/>}
                   {i.sources.length>0&&<div className="mt-4"><h4 className="text-sm font-semibold">Documentation officielle</h4><ul className="mt-2 space-y-2 text-sm">{i.sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline">{source.label}</a></li>)}</ul><p className="mt-2 text-xs text-muted-foreground">Dimensions, disponibilité locale, version et conditions d’emploi à confirmer auprès du fabricant.</p></div>}
                 </Panel>
               ))}

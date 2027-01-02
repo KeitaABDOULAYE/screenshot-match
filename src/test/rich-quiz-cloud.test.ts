@@ -1,0 +1,6 @@
+import {describe,expect,it} from 'vitest';
+const url=process.env['SUPABASE_URL'],key=process.env['SUPABASE_PUBLISHABLE_KEY'];
+describe.skipIf(!url||!key)('Banque complète des quiz gratuits',()=>{
+ it('offre dix questions dans chaque niveau et thème sans élargir le filtre',async()=>{const r=await fetch(`${url}/rest/v1/rpc/quiz_theme_counts`,{method:'POST',headers:{apikey:key??'','Content-Type':'application/json'},body:'{}'});expect(r.ok).toBe(true);const rows=await r.json() as {level:string;theme:string;question_count:number}[];expect(rows).toHaveLength(12);expect(rows.every(r=>r.question_count>=10)).toBe(true);expect(rows.reduce((n,r)=>n+Number(r.question_count),0)).toBe(140);});
+ it('conserve dix diagrammes et dix questions à ensembles multiples exacts',async()=>{const r=await fetch(`${url}/rest/v1/quiz_questions?select=id,answer_mask,diagram&published=eq.true&order=id&limit=200`,{headers:{apikey:key??''}});expect(r.ok).toBe(true);const rows=await r.json() as {id:string;answer_mask:number|null;diagram:unknown}[];expect(rows).toHaveLength(140);expect(rows.filter(q=>q.diagram)).toHaveLength(10);expect(rows.filter(q=>q.answer_mask!=null)).toHaveLength(10);expect(rows.filter(q=>/^q\d{2}$/.test(q.id))).toHaveLength(80);});
+});

@@ -25,8 +25,8 @@ describe.skipIf(!url || !key)('Tirage thématique Lovable Cloud',()=>{
     expect(new Set(rows.map(q=>q.id)).size).toBe(10);
     expect(rows.every(q=>q.level===level&&q.theme===theme)).toBe(true);
   });
-  it('ne remplit pas une série avancée inexistante avec des questions d’un autre niveau',async()=>{
-    expect(await read('rpc/quiz_pick_theme',{_excluded:[],_level:'avance',_theme:'bases'})).toEqual([]);
+  it('ne remplit pas un thème inexistant avec des questions d’un autre thème',async()=>{
+    expect(await read('rpc/quiz_pick_theme',{_excluded:[],_level:'avance',_theme:'inexistant'})).toEqual([]);
   });
   it('évite les dix plus récentes du thème même après une visite dans un autre thème',async()=>{
     const bases=await read('quiz_questions?select=id,theme,level&theme=eq.bases&published=eq.true&order=id&limit=20');

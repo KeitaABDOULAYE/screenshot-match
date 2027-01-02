@@ -1,0 +1,446 @@
+[
+  {
+    "slug": "arc-electrique-coupure",
+    "title": "Arc électrique et interruption du courant",
+    "category": "industrie",
+    "level": "Intermédiaire",
+    "minutes": 18,
+    "summary": "Comprendre pourquoi séparer des contacts ne suffit pas à interrompre un courant et distinguer phénomène physique et capacité assignée.",
+    "sections": [
+      {
+        "heading": "De l’ouverture à l’extinction",
+        "paragraphs": [
+          "L’écartement des contacts peut laisser persister un chemin conducteur dans un gaz ionisé. La possibilité d’un arc dépend du circuit, des matériaux et des conditions ; aucune tension universelle de sécurité n’est déduite.",
+          "La chambre de coupure agit sur l’arc par allongement, fractionnement et refroidissement selon la technologie. Le comportement n’est pas représenté par les simples traits d’un schéma."
+        ],
+        "diagram": {
+          "title": "Chaîne fonctionnelle originale",
+          "labels": [
+            "Séparation des contacts",
+            "Arc possible",
+            "Action de la chambre",
+            "Extinction à vérifier"
+          ]
+        }
+      },
+      {
+        "heading": "Circuit inductif et énergie",
+        "paragraphs": [
+          "Une inductance tend à s’opposer à une variation rapide du courant. L’énergie stockée et les surtensions expliquent pourquoi une coupure demande une technologie adaptée.",
+          "La relation d’énergie suivante décrit une inductance idéale ; elle ne mesure pas l’énergie incidente d’un arc ni le risque pour une personne."
+        ],
+        "formula": "E magnétique = ½ L I² (L en H ; I en A ; E en J)"
+      },
+      {
+        "heading": "Données de l’appareil",
+        "paragraphs": [
+          "La capacité de coupure se lit avec tension, nature du courant, domaine d’emploi et essais du produit exact. Une chambre visuellement similaire ne prouve pas la même performance.",
+          "Ne jamais transformer une explication physique en méthode d’essai sur une installation réelle. Le diagnostic et les interventions relèvent de personnel compétent et des procédures applicables."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Énergie inductive fictive",
+        "statement": "Une inductance idéale de 0,02 H transporte 10 A. Calculer son énergie stockée.",
+        "solution": [
+          "E = 0,5 × 0,02 × 10² = 1 J.",
+          "Ce résultat n’est ni une énergie incidente d’arc ni une distance de sécurité."
+        ]
+      },
+      {
+        "title": "Coupure et notice",
+        "statement": "Un appareil ouvre ses contacts sur le dessin. Son pouvoir de coupure est-il démontré ?",
+        "solution": [
+          "Non : le dessin décrit des connexions, pas un essai de coupure.",
+          "Consulter les valeurs assignées et les conditions de la référence exacte."
+        ]
+      }
+    ],
+    "references": [
+      "Jacques Marie Broust, Appareillages et installations électriques industriels, Dunod, © 2008, présentation 2019, ISBN 978-2-10-080154-1 ; document fourni par le propriétaire.",
+      "Repères de lecture : pages PDF 26 à 38, chapitre 2.1 sur la coupure et les disjoncteurs. Les figures et tableaux du livre ne sont pas reproduits."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale : ni reproduction du document ni procédure de travaux. Les illustrations fonctionnelles sont originales et non normalisées.",
+      "Documents datés : éditions actuelles, prescriptions locales et notices exactes à vérifier. Le contexte français du guide Legrand ne crée pas d’obligation automatique en Côte d’Ivoire.",
+      "Les exemples numériques sont fictifs. Aucun réglage, calibre, choix constructeur ou conformité n’est validé."
+    ],
+    "tool": {
+      "label": "Voir le démarrage direct",
+      "path": "/schemas-industriels"
+    }
+  },
+  {
+    "slug": "fusibles-categories-emploi",
+    "title": "Fusibles : fonctions, catégories et coordination",
+    "category": "installations",
+    "level": "Intermédiaire",
+    "minutes": 18,
+    "summary": "Identifier le domaine d’un fusible sans déduire sa capacité de protection de sa forme ou de son calibre seul.",
+    "sections": [
+      {
+        "heading": "Fonctionnement et domaine",
+        "paragraphs": [
+          "Le courant échauffe un élément fusible ; sa fusion et l’extinction de l’arc interrompent le circuit dans des conditions définies. La vitesse de fonctionnement dépend du courant et des caractéristiques du produit.",
+          "Une catégorie d’emploi distingue un domaine de protection ; la forme et la taille ne suffisent pas à identifier toutes les performances."
+        ],
+        "diagram": {
+          "title": "Chaîne de protection originale",
+          "labels": [
+            "Courant et durée",
+            "Échauffement du fusible",
+            "Fusion et arc",
+            "Interruption selon domaine"
+          ]
+        }
+      },
+      {
+        "heading": "gG et aM",
+        "paragraphs": [
+          "Dans le cadre pédagogique du document, gG couvre surcharge et court-circuit des conducteurs. aM accompagne la protection des moteurs et nécessite une protection de surcharge adaptée.",
+          "Cette distinction n’autorise pas à substituer une cartouche d’une autre catégorie. Tension, courant, pouvoir de coupure, courbes et coordination doivent être examinés."
+        ]
+      },
+      {
+        "heading": "Lecture et maintenance",
+        "paragraphs": [
+          "Identifier la cartouche et son porte-fusible, la notice, le circuit et la cause du fonctionnement. Un fusible ouvert est une observation à expliquer, pas une preuve qu’il était mal choisi.",
+          "Ne jamais remplacer une cartouche par un pont, ni augmenter son calibre pour supprimer un symptôme. Les opérations de remplacement suivent les procédures de sécurité applicables."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Choix de fonction",
+        "statement": "Une cartouche aM est envisagée pour un moteur. La protection de surcharge est-elle automatiquement complète ?",
+        "solution": [
+          "Non : la protection de surcharge complémentaire doit être étudiée.",
+          "Vérifier la coordination de l’ensemble moteur, protection, câble et commande."
+        ]
+      },
+      {
+        "title": "Comparaison de cartouches",
+        "statement": "Deux cartouches portent le même calibre mais des catégories différentes. Peut-on les considérer interchangeables ?",
+        "solution": [
+          "Non : le domaine de fonctionnement et les caractéristiques peuvent différer.",
+          "Comparer notices et conditions d’emploi, pas seulement le courant."
+        ]
+      }
+    ],
+    "references": [
+      "Jacques Marie Broust, Appareillages et installations électriques industriels, Dunod, © 2008, présentation 2019, ISBN 978-2-10-080154-1 ; document fourni par le propriétaire.",
+      "Repères de lecture : pages PDF 38 et 39, chapitre 2.2 sur les fusibles et catégories d’emploi. Les références normatives historiques du livre doivent être actualisées."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale : ni reproduction du document ni procédure de travaux. Les illustrations fonctionnelles sont originales et non normalisées.",
+      "Documents datés : éditions actuelles, prescriptions locales et notices exactes à vérifier. Le contexte français du guide Legrand ne crée pas d’obligation automatique en Côte d’Ivoire.",
+      "Les exemples numériques sont fictifs. Aucun réglage, calibre, choix constructeur ou conformité n’est validé."
+    ],
+    "tool": {
+      "label": "Étudier les protections",
+      "path": "/dimensionnement/protections"
+    }
+  },
+  {
+    "slug": "relais-thermiques-bilames",
+    "title": "Relais thermiques : bilames et diagnostic",
+    "category": "industrie",
+    "level": "Intermédiaire",
+    "minutes": 18,
+    "summary": "Relier échauffement, déformation et déclenchement sans confondre relais thermique et protection différentielle résiduelle.",
+    "sections": [
+      {
+        "heading": "Principe du bilame",
+        "paragraphs": [
+          "Deux couches métalliques se dilatant différemment produisent une courbure lorsqu’elles s’échauffent. Dans un relais thermique, cette déformation intervient dans le mécanisme de déclenchement.",
+          "Le courant, l’état thermique précédent et la température ambiante influencent le comportement. Le délai ne se déduit pas d’un seul nombre de la plaque moteur."
+        ],
+        "diagram": {
+          "title": "Principe fonctionnel original",
+          "labels": [
+            "Courant",
+            "Échauffement",
+            "Déformation du bilame",
+            "Mécanisme de déclenchement"
+          ]
+        }
+      },
+      {
+        "heading": "Fonctions à distinguer",
+        "paragraphs": [
+          "La compensation de température réduit l’influence de l’ambiance dans le domaine prévu. Les classes et courbes de déclenchement se lisent dans la documentation de la référence exacte.",
+          "La sensibilité à une perte de phase d’un relais moteur n’est pas la détection d’un courant de fuite à la terre. Le mot « différentiel » rencontré dans un mécanisme de bilames peut donc être trompeur."
+        ]
+      },
+      {
+        "heading": "Analyse d’un déclenchement",
+        "paragraphs": [
+          "Relever courant, charge, température, phases, réglage documenté et historique. Un déclenchement après une augmentation de charge ne prouve pas une panne du relais.",
+          "Le relais thermique ne remplace pas automatiquement une protection de court-circuit. Ne pas shunter la protection ; rechercher la cause avec une méthode et des intervenants adaptés."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Deux fonctions différentes",
+        "statement": "Un relais thermique est annoncé sensible à la perte de phase. Cela prouve-t-il une protection des personnes par courant résiduel ?",
+        "solution": [
+          "Non : la fonction moteur et la détection de courant résiduel sont distinctes.",
+          "Lire la notice et l’architecture de protection."
+        ]
+      },
+      {
+        "title": "Échauffement fictif",
+        "statement": "À résistance supposée constante, le courant passe de 5 A à 10 A. Comment varie RI² ?",
+        "solution": [
+          "Le courant est doublé : I² est multiplié par 4.",
+          "La puissance de Joule est quadruplée dans ce modèle ; le temps réel de déclenchement reste inconnu."
+        ]
+      }
+    ],
+    "references": [
+      "Jacques Marie Broust, Appareillages et installations électriques industriels, Dunod, © 2008, présentation 2019, ISBN 978-2-10-080154-1 ; document fourni par le propriétaire.",
+      "Repères de lecture : pages PDF 39 à 44, chapitre 2.3. Aucun seuil normatif historique de déclenchement n’est repris comme réglage actuel."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale : ni reproduction du document ni procédure de travaux. Les illustrations fonctionnelles sont originales et non normalisées.",
+      "Documents datés : éditions actuelles, prescriptions locales et notices exactes à vérifier. Le contexte français du guide Legrand ne crée pas d’obligation automatique en Côte d’Ivoire.",
+      "Les exemples numériques sont fictifs. Aucun réglage, calibre, choix constructeur ou conformité n’est validé."
+    ],
+    "tool": {
+      "label": "Lire le moteur",
+      "path": "/dimensionnement/moteurs"
+    }
+  },
+  {
+    "slug": "contacteur-electroaimant",
+    "title": "Contacteur : électroaimant, appel et maintien",
+    "category": "industrie",
+    "level": "Intermédiaire",
+    "minutes": 18,
+    "summary": "Comprendre le rôle de la bobine, des ressorts et de la pression de contact, puis lire les limites de montage.",
+    "sections": [
+      {
+        "heading": "Organes et mouvement",
+        "paragraphs": [
+          "Une bobine excitée crée un champ dans un circuit magnétique. Une armature mobile entraîne les contacts suivant la construction du contacteur.",
+          "Les ressorts participent au retour et à la pression des contacts. La fermeture d’un contact et la fermeture complète du circuit magnétique ne sont pas des événements à assimiler sans notice."
+        ],
+        "diagram": {
+          "title": "Action fonctionnelle originale",
+          "labels": [
+            "Source de commande",
+            "Bobine",
+            "Armature mobile",
+            "Contacts de puissance"
+          ]
+        }
+      },
+      {
+        "heading": "Appel et maintien",
+        "paragraphs": [
+          "L’entrefer et l’état du circuit magnétique influencent l’impédance d’une bobine alternative. Le régime d’appel peut donc différer du régime de maintien.",
+          "Certaines constructions utilisent un circuit feuilleté et une spire de déphasage pour limiter pertes et vibrations. Ce principe n’est pas universel : des bobines électroniques ou continues peuvent être différentes."
+        ]
+      },
+      {
+        "heading": "Limites et diagnostic",
+        "paragraphs": [
+          "Position de montage, auxiliaires ajoutés, tension et nature de la commande peuvent affecter le fonctionnement. Le nombre d’auxiliaires admissibles doit venir de la notice.",
+          "Un contacteur vibrant exige un diagnostic documenté ; ne pas supprimer un ressort, forcer l’armature ou inventer une tension de commande. Commande et protection moteur restent des fonctions différentes."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Bobine fictive",
+        "statement": "Une bobine est marquée 24 V CC. Peut-on présumer sa compatibilité avec une source 24 V CA ?",
+        "solution": [
+          "Non : nature du courant et plage de fonctionnement doivent correspondre à la notice.",
+          "Même valeur nominale ne signifie pas compatibilité."
+        ]
+      },
+      {
+        "title": "Auxiliaires et montage",
+        "statement": "Des contacts auxiliaires supplémentaires sont ajoutés. Quelle vérification est indispensable ?",
+        "solution": [
+          "Vérifier le nombre et les types admis, ainsi que la position de montage.",
+          "La charge mécanique et les conditions de commande doivent rester dans le domaine prévu."
+        ]
+      }
+    ],
+    "references": [
+      "Jacques Marie Broust, Appareillages et installations électriques industriels, Dunod, © 2008, présentation 2019, ISBN 978-2-10-080154-1 ; document fourni par le propriétaire.",
+      "Repères de lecture : pages PDF 45 à 50, chapitre 2.4. Synthèse originale, sans reprise des figures du circuit magnétique."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale : ni reproduction du document ni procédure de travaux. Les illustrations fonctionnelles sont originales et non normalisées.",
+      "Documents datés : éditions actuelles, prescriptions locales et notices exactes à vérifier. Le contexte français du guide Legrand ne crée pas d’obligation automatique en Côte d’Ivoire.",
+      "Les exemples numériques sont fictifs. Aucun réglage, calibre, choix constructeur ou conformité n’est validé."
+    ],
+    "tool": {
+      "label": "Lire la commande moteur",
+      "path": "/schemas-industriels"
+    }
+  },
+  {
+    "slug": "guide-residentiel-lecture",
+    "title": "Lire le guide résidentiel NF C 15-100 de Legrand",
+    "category": "installations",
+    "level": "Intermédiaire",
+    "minutes": 18,
+    "summary": "Utiliser un guide fabricant comme aide de lecture, en distinguant contexte français, normes, recommandations et exemples produits.",
+    "sections": [
+      {
+        "heading": "Guide, norme et contexte",
+        "paragraphs": [
+          "Le PDF fourni annonce la révision du 23 août 2024 et présente la NF C 15-100 comme une série de parties générales et particulières. Il reste un guide fabricant, pas le texte complet de la norme.",
+          "Son contexte est français. Dates de chantier, version applicable et réglementation locale doivent être identifiées ; ne pas transposer automatiquement ses prescriptions à un projet en Côte d’Ivoire."
+        ],
+        "diagram": {
+          "title": "Démarche originale de lecture",
+          "labels": [
+            "Contexte du projet",
+            "Partie applicable",
+            "Données et notices",
+            "Vérification humaine"
+          ]
+        }
+      },
+      {
+        "heading": "Repérer les thèmes du logement",
+        "paragraphs": [
+          "Le guide aborde terre, différentiels, protection des circuits, GTL/ETEL, tableau, éclairage, prises et équipements spécialisés. Lire chaque thème avec son domaine et ses exceptions.",
+          "Distinguer un nombre minimal d’équipements dans un contexte défini d’un calcul de charge. Une prise, un circuit et un récepteur sont des objets différents. Les tableaux de calibres ne remplacent pas une étude de câble."
+        ]
+      },
+      {
+        "heading": "Pièces d’eau et recharge",
+        "paragraphs": [
+          "Les pièces d’eau sont présentées par volumes et types d’appareils ; le plan réel, les parois, les indices de protection et les conditions d’installation sont déterminants. Ce cours ne fournit pas de position autorisée automatique.",
+          "La recharge de véhicule est abordée comme un circuit dédié avec protections dépendant du mode, du chargeur et de sa documentation. Aucun type différentiel n’est choisi sans ces informations."
+        ]
+      },
+      {
+        "heading": "Dossier de vérification",
+        "paragraphs": [
+          "Consigner le pays, le bâtiment, la date du projet, les normes/éditions retenues, les notices et les contrôles manquants. Les solutions Legrand illustrent des produits précis, pas une validation de tout produit similaire.",
+          "Utiliser les schémas et le coffret comme supports de travail, puis faire vérifier la conception. Les valeurs d’exemple des outils ne sont pas modifiées par ce guide."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Lecture critique",
+        "statement": "Un tableau du guide propose une protection pour un circuit. Peut-on l’appliquer à toute installation sans autres données ?",
+        "solution": [
+          "Non : vérifier pays, version, usage, câble, pose et appareil exact.",
+          "Le guide ne remplace pas les textes applicables et la vérification technique."
+        ]
+      },
+      {
+        "title": "Réserve fictive",
+        "statement": "Un projet fictif demande 20 % libres dans un coffret de 30 modules. Combien de modules doivent rester libres ?",
+        "solution": [
+          "30 × 0,20 = 6 modules.",
+          "Le pourcentage est une donnée de l’exercice ; il n’est pas une prescription universelle ni une conformité globale."
+        ]
+      }
+    ],
+    "references": [
+      "Legrand, guide NF C 15-100, révision annoncée du 23 août 2024 ; document fourni par le propriétaire, synthèse fabricant pour le contexte français.",
+      "Repères de lecture : pages PDF 3 (organisation/version), 8–12 (protections/tableau), 17 (pièces d’eau), 19 (véhicules électriques).",
+      "Les dates de transition et règles du guide sont à confirmer auprès d’AFNOR et des textes applicables ; aucune obligation locale automatiquement créée."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale : ni reproduction du document ni procédure de travaux. Les illustrations fonctionnelles sont originales et non normalisées.",
+      "Documents datés : éditions actuelles, prescriptions locales et notices exactes à vérifier. Le contexte français du guide Legrand ne crée pas d’obligation automatique en Côte d’Ivoire.",
+      "Les exemples numériques sont fictifs. Aucun réglage, calibre, choix constructeur ou conformité n’est validé."
+    ],
+    "tool": {
+      "label": "Consulter le coffret",
+      "path": "/coffrets"
+    }
+  },
+  {
+    "slug": "energie-mesure-pilotage",
+    "title": "Énergie : mesurer, comparer et piloter",
+    "category": "generale",
+    "level": "Intermédiaire",
+    "minutes": 18,
+    "summary": "Construire un bilan de consommation et comparer des périodes sans promettre un pourcentage d’économie.",
+    "sections": [
+      {
+        "heading": "De la puissance à l’énergie",
+        "paragraphs": [
+          "La puissance décrit un débit d’énergie, tandis que l’énergie cumule la consommation pendant une durée. Une charge variable demande une mesure ou un profil temporel.",
+          "Le guide Legrand présente l’efficacité énergétique comme une démarche de conception et d’amélioration continue. Aucun gain marketing du document n’est garanti pour votre installation."
+        ],
+        "formula": "E = P × t pour une puissance constante ; E totale = Σ E période",
+        "diagram": {
+          "title": "Boucle d’amélioration originale",
+          "labels": [
+            "Mesurer",
+            "Analyser",
+            "Agir selon besoin",
+            "Mesurer à nouveau"
+          ]
+        }
+      },
+      {
+        "heading": "Mesure et référence",
+        "paragraphs": [
+          "Choisir les postes à suivre et une période de référence comparable. Usage, occupation et conditions climatiques peuvent expliquer une différence de consommation.",
+          "Le compteur, les sous-comptages et la supervision donnent des informations à interpréter ; la présence d’une application ne prouve pas une économie."
+        ]
+      },
+      {
+        "heading": "Action et vérification",
+        "paragraphs": [
+          "Programmer selon les besoins, éviter les consommations inutiles et mesurer après modification. Conserver la qualité de service et les contraintes des équipements.",
+          "Une réduction d’énergie n’est pas nécessairement une réduction équivalente de puissance souscrite, ni une amélioration de la sécurité électrique."
+        ],
+        "formula": "Gain relatif = 100 × (E référence − E après) / E référence"
+      },
+      {
+        "heading": "Traçabilité",
+        "paragraphs": [
+          "Consigner périodes, unités, mesures et changements d’usage. Ne pas interpréter une donnée manquante comme zéro consommation.",
+          "La comparaison financière nécessite un tarif réel et ses modalités ; aucun prix d’énergie n’est inventé."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Consommation fictive",
+        "statement": "Une charge constante de 0,8 kW fonctionne 5 h. Calculer son énergie.",
+        "solution": [
+          "E = 0,8 × 5 = 4 kWh.",
+          "Le tarif n’est pas fourni : aucun coût ne peut être annoncé."
+        ]
+      },
+      {
+        "title": "Comparaison fictive",
+        "statement": "Deux périodes comparables mesurées donnent 100 kWh puis 85 kWh. Calculer le gain relatif.",
+        "solution": [
+          "Gain = 100 × (100 − 85)/100 = 15 %.",
+          "Vérifier la comparabilité des usages ; ce résultat ne garantit pas un gain futur."
+        ]
+      }
+    ],
+    "references": [
+      "Legrand, guide NF C 15-100, révision annoncée du 23 août 2024 ; document fourni par le propriétaire, synthèse fabricant pour le contexte français.",
+      "Repères de lecture : page PDF 20, efficacité énergétique. Les annonces commerciales ne sont pas reprises comme résultats garantis."
+    ],
+    "limits": [
+      "Synthèse pédagogique originale : ni reproduction du document ni procédure de travaux. Les illustrations fonctionnelles sont originales et non normalisées.",
+      "Documents datés : éditions actuelles, prescriptions locales et notices exactes à vérifier. Le contexte français du guide Legrand ne crée pas d’obligation automatique en Côte d’Ivoire.",
+      "Les exemples numériques sont fictifs. Aucun réglage, calibre, choix constructeur ou conformité n’est validé."
+    ],
+    "tool": {
+      "label": "Calculer un bilan",
+      "path": "/dimensionnement/bilan-puissance"
+    }
+  }
+]

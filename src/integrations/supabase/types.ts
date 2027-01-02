@@ -123,8 +123,33 @@ export type Database = {
         }
         Relationships: []
       }
+      material_content_pro: {
+        Row: {
+          content: NonNullable<Json>
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: NonNullable<Json>
+          slug: string
+        }
+        Update: {
+          content?: NonNullable<Json>
+          slug?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "material_content_pro_slug_fkey"
+            columns: ["slug"]
+            isOneToOne: true
+            referencedRelation: "material_library"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
       material_library: {
         Row: {
+          access: string
           category: string
           name: string
           published: boolean
@@ -138,6 +163,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          access?: string
           category: string
           name: string
           published?: boolean
@@ -150,6 +176,7 @@ export type Database = {
           usage: string
         }
         Update: {
+          access?: string
           category?: string
           name?: string
           published?: boolean
@@ -256,7 +283,9 @@ export type Database = {
       quiz_questions: {
         Row: {
           answer: number
+          answer_mask: number | null
           choices: NonNullable<Json>
+          diagram: Json | null
           id: string
           kind: string
           level: string
@@ -269,7 +298,9 @@ export type Database = {
         ComputedFields: never
         Insert: {
           answer: number
+          answer_mask?: number | null
           choices: NonNullable<Json>
+          diagram?: Json | null
           id: string
           kind: string
           level: string
@@ -281,7 +312,9 @@ export type Database = {
         }
         Update: {
           answer?: number
+          answer_mask?: number | null
           choices?: NonNullable<Json>
+          diagram?: Json | null
           id?: string
           kind?: string
           level?: string
@@ -391,7 +424,9 @@ export type Database = {
         Args: { _excluded?: string[]; _level?: string }
         Returns: {
           answer: number
+          answer_mask: number | null
           choices: NonNullable<Json>
+          diagram: Json | null
           id: string
           kind: string
           level: string
@@ -412,7 +447,9 @@ export type Database = {
         Args: { _excluded?: string[]; _level?: string; _theme?: string }
         Returns: {
           answer: number
+          answer_mask: number | null
           choices: NonNullable<Json>
+          diagram: Json | null
           id: string
           kind: string
           level: string

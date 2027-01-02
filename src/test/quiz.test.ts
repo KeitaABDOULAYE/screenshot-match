@@ -1,5 +1,5 @@
 import { describe,expect,it } from 'vitest';
-import { gradeQuiz,quizExclusions,quizSubmissionSchema,type QuizAnswer,type QuizSubmission } from '@/lib/quiz';
+import { toggleQuizChoice,quizChoiceLabels,gradeQuiz,quizExclusions,quizSubmissionSchema,type QuizAnswer,type QuizSubmission } from '@/lib/quiz';
 const rows:QuizAnswer[] = Array.from({length:10},(_,i)=>({id:`q${i}`,question:`Question ${i}`,choices:['Bonne','Mauvaise'],answer:0,why:'Explication',level:'debutant',kind:'QCM',resource:'grandeurs-loi-ohm'}));
 const submission:QuizSubmission = {id:'00000000-0000-4000-8000-000000000001',questionIds:rows.map(q=>q.id),answers:Array(10).fill(0)};
 describe('Séries de dix questions',()=>{
@@ -16,4 +16,12 @@ describe('Séries de dix questions',()=>{
     expect(gradeQuiz(advanced,{...submission,answers:[0,1,0,1,0,1,0,1,0,1]}).score).toBe(5);
     expect(gradeQuiz(advanced,submission).corrections.every(q=>q.level===level)).toBe(true);
   });
+});
+
+describe('Questions à réponses multiples',()=>{
+ const multiple=rows.map(q=>({...q,choices:['A','B','C','D'],answer_mask:5,multiple:true}));
+ it('attribue le point uniquement à l’ensemble exact, sans crédit partiel',()=>{expect(gradeQuiz(multiple,{...submission,answers:Array(10).fill(5)}).score).toBe(10);for(const selected of [1,4,7,15])expect(gradeQuiz(multiple,{...submission,answers:Array(10).fill(selected)}).score).toBe(0);});
+ it('refuse zéro choix et les bits hors du nombre de réponses',()=>{expect(()=>gradeQuiz(multiple,{...submission,answers:Array(10).fill(0)})).toThrow();const two=rows.map(q=>({...q,answer_mask:3,multiple:true}));expect(()=>gradeQuiz(two,{...submission,answers:Array(10).fill(4)})).toThrow();});
+ it('coche et décoche sans dépendre de l’ordre des choix',()=>{expect(toggleQuizChoice(undefined,2)).toBe(4);expect(toggleQuizChoice(4,0)).toBe(5);expect(toggleQuizChoice(5,2)).toBe(1);expect(quizChoiceLabels(['A','B','C','D'],5,true)).toBe('A ; C');expect(quizChoiceLabels(['A','B'],1,false)).toBe('B');});
+ it('conserve le score des questions simples avec anciennes réponses sans masque',()=>{expect(gradeQuiz(rows,submission).score).toBe(10);expect(gradeQuiz(rows,submission).corrections[0]?.multiple).toBe(false);});
 });

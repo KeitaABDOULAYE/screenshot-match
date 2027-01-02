@@ -15,11 +15,11 @@ export const pickQuizRound = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => {
     const { data: rows, error } = await standardsPublicClient().rpc('quiz_pick_theme', { _excluded:data.excluded, _level:data.level, _theme:data.theme });
     if (error || rows?.length !== QUIZ_SIZE) throw new Error('Dix questions sont nécessaires pour commencer une partie.');
-    return { questions:rows.map(row=>quizQuestionSchema.parse(row)), repeated:rows.filter(row=>data.excluded.includes(row.id)).length };
+    return { questions:rows.map(row=>quizQuestionSchema.parse({...row,multiple:row.answer_mask!=null})), repeated:rows.filter(row=>data.excluded.includes(row.id)).length };
   });
 export const correctQuizRound = createServerFn({ method: 'POST' }).inputValidator(quizSubmissionSchema)
   .handler(async ({ data }) => {
-    const { data: rows, error } = await standardsPublicClient().from('quiz_questions').select('id,question,choices,answer,why,level,kind,resource').eq('published', true).in('id', data.questionIds);
+    const { data: rows, error } = await standardsPublicClient().from('quiz_questions').select('id,question,choices,answer,answer_mask,diagram,why,level,kind,resource').eq('published', true).in('id', data.questionIds);
     if (error) throw new Error('La correction est indisponible.');
     return gradeQuiz((rows ?? []).map(row => quizAnswerSchema.parse(row)), data);
   });

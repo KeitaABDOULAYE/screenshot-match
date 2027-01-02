@@ -17,7 +17,7 @@ export function normalizeCourseFilters(raw: { q?: string | undefined; cat?: stri
 }
 export const courseSchema = z.object({
   access: z.enum(['FREE','PRO']).default('FREE'), slug: z.string(), title: z.string(), level: z.enum(COURSE_LEVELS), category: z.enum(['generale','dimensionnement','installations','industrie']), minutes: z.number().positive(), summary: z.string(),
-  sections: z.array(z.object({ heading: z.string(), paragraphs: z.array(z.string()), formula: z.string().optional() })),
+  sections: z.array(z.object({ heading: z.string(), paragraphs: z.array(z.string()), formula: z.string().optional(), diagram:z.object({title:z.string().max(160),labels:z.array(z.string().max(80)).min(2).max(8)}).optional() })),
   exercises: z.array(z.object({ title: z.string(), statement: z.string(), solution: z.array(z.string()) })),
   limits: z.array(z.string()), references: z.array(z.string()),
   tool: z.object({ label: z.string(), path: z.enum(['/calculatrices','/dimensionnement/bilan-puissance','/dimensionnement/chute-tension','/dimensionnement/cables','/dimensionnement/protections','/dimensionnement/terre','/dimensionnement/eclairage','/dimensionnement/moteurs','/schemas-industriels','/schemas-etoile-triangle','/schemas-variateur','/schemas-inversion','/coffrets']) }).optional(),
