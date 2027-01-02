@@ -1,0 +1,239 @@
+[
+  {
+    "slug": "parafoudres-types-caracteristiques",
+    "title": "Parafoudres : types et caractéristiques",
+    "level": "Intermédiaire",
+    "category": "installations",
+    "minutes": 20,
+    "summary": "Distinguer Iimp, In, Imax, Uc et Up sans confondre courant de décharge et court-circuit.",
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Limiter une surtension",
+        "paragraphs": [
+          "Un parafoudre modifie son comportement pendant une surtension pour limiter la différence de potentiel entre les conducteurs qu’il protège. Le trajet du courant dépend du phénomène et du montage ; il ne s’agit pas toujours d’un écoulement uniquement du réseau vers la terre.",
+          "Il ne remplace ni la protection contre les contacts électriques ni le système extérieur de protection contre les impacts directs."
+        ],
+        "diagram": {
+          "title": "Lecture fonctionnelle originale",
+          "labels": [
+            "Données du site",
+            "Caractéristiques",
+            "Association et raccordement",
+            "Vérifications"
+          ]
+        }
+      },
+      {
+        "heading": "Éclateurs et varistances",
+        "paragraphs": [
+          "L’éclateur fonctionne par amorçage entre électrodes. La varistance présente un comportement fortement non linéaire ; vieillissement et état de service doivent être suivis selon la notice.",
+          "Uc est une caractéristique de tenue en régime permanent, pas une valeur universelle de seuil d’amorçage ou une garantie de protection de l’équipement."
+        ]
+      },
+      {
+        "heading": "Types et formes d’onde",
+        "paragraphs": [
+          "Le guide relie le type 1 à Iimp et à l’onde de courant 10/350, et le type 2 à In ou Imax et à l’onde 8/20. Les valeurs en kA ne se comparent pas sans la forme d’onde et les conditions d’essai.",
+          "Le type 3 intervient comme protection complémentaire proche des équipements, avec ses conditions d’essai et de coordination propres à vérifier dans la notice. Un appareil peut déclarer plusieurs types."
+        ]
+      },
+      {
+        "heading": "Lire les caractéristiques sans confusion",
+        "paragraphs": [
+          "In et Imax caractérisent des essais de décharge ; ils ne constituent pas le pouvoir de coupure d’un disjoncteur ni le courant de court-circuit présumé au point d’installation.",
+          "Uc concerne la tension permanente admissible ; Up caractérise le niveau de protection déclaré. La tension réellement appliquée au matériel dépend également du raccordement et de la coordination."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Comparer deux valeurs en kA",
+        "statement": "Deux appareils annoncent respectivement Iimp = 12,5 kA et Imax = 20 kA. Le second est-il nécessairement plus performant pour tout phénomène ?",
+        "solution": [
+          "Non : les formes d’onde et conditions d’essai sont différentes.",
+          "Comparer le type, le domaine d’emploi et les caractéristiques documentées, pas seulement le nombre."
+        ]
+      },
+      {
+        "title": "Décharge ou court-circuit",
+        "statement": "Une étiquette indique Imax = 40 kA. Peut-on en déduire la tenue du montage à un court-circuit de 40 kA ?",
+        "solution": [
+          "Non : Imax est un courant maximal de décharge dans des conditions d’essai définies.",
+          "Vérifier séparément le court-circuit présumé et la coordination de la protection associée."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale du guide fourni ; aucun PDF, tableau, photographie ou schéma fabricant redistribué.",
+      "Le guide présente un contexte français ; vérifier ses mises à jour et le référentiel applicable au site en Côte d’Ivoire. Aucune obligation locale automatique.",
+      "Aucun choix définitif de produit, calibre, section ou implantation ; intervention et validation par des personnes compétentes selon les documents applicables."
+    ],
+    "references": [
+      "Legrand, Guide technique parafoudres, fichier legrand-guide-technique-parafoudres_2.pdf fourni par le propriétaire, 32 pages PDF ; date d’édition non identifiée.",
+      "Repères de lecture : pages PDF 8 à 12 et 27 (fonctionnement, technologies, types et définitions)."
+    ],
+    "tool": {
+      "label": "Consulter les protections",
+      "path": "/dimensionnement/protections"
+    }
+  },
+  {
+    "slug": "parafoudres-protection-coordination",
+    "title": "Parafoudres : protection associée et coordination",
+    "level": "Avancé",
+    "category": "installations",
+    "minutes": 20,
+    "summary": "Comprendre le déconnecteur, la protection contre les courts-circuits et la coordination avec les différentiels.",
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Deux problèmes à distinguer",
+        "paragraphs": [
+          "Le vieillissement ou une défaillance peuvent rendre nécessaire la déconnexion du parafoudre. La protection thermique et la protection contre les courts-circuits répondent à des fonctions différentes.",
+          "Un indicateur d’état doit être interprété suivant la notice ; il ne prouve pas à lui seul que toute l’installation est protégée."
+        ],
+        "diagram": {
+          "title": "Lecture fonctionnelle originale",
+          "labels": [
+            "Données du site",
+            "Caractéristiques",
+            "Association et raccordement",
+            "Vérifications"
+          ]
+        }
+      },
+      {
+        "heading": "Protection intégrée ou externe",
+        "paragraphs": [
+          "Certains appareils intègrent une protection contre les courts-circuits ; d’autres nécessitent une association documentée avec un fusible ou un disjoncteur.",
+          "Les exemples de calibres du guide concernent des références et des configurations précises. Ils ne sont pas transposables à tous les parafoudres."
+        ]
+      },
+      {
+        "heading": "Courant présumé et association",
+        "paragraphs": [
+          "Recueillir le courant de court-circuit présumé au point de pose, la protection amont, les caractéristiques exactes du parafoudre et les associations admises par son fabricant.",
+          "Ne pas confondre courant de décharge, courant de suite d’un éclateur et capacité du montage vis-à-vis d’un court-circuit."
+        ]
+      },
+      {
+        "heading": "Différentiels et schéma de liaison à la terre",
+        "paragraphs": [
+          "Le placement, le schéma de connexion et le comportement des différentiels doivent être étudiés avec le schéma de liaison à la terre et les exigences applicables.",
+          "Les montages CT1 et CT2 présentés dans le guide ne sont pas interchangeables sans vérification. Aucune suppression d’un différentiel n’est autorisée par ce cours."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Calibre universel",
+        "statement": "Un exemple du guide associe une référence à un disjoncteur C40. Peut-on appliquer C40 à tout parafoudre ?",
+        "solution": [
+          "Non : l’association dépend de la référence, des conditions d’installation et du courant présumé.",
+          "Consulter la notice et les tableaux d’association à jour."
+        ]
+      },
+      {
+        "title": "Dossier incomplet",
+        "statement": "Le courant de court-circuit présumé et la notice de l’appareil manquent. Peut-on valider la protection associée ?",
+        "solution": [
+          "Non : ces informations sont nécessaires pour vérifier l’association.",
+          "Signaler les données manquantes plutôt que choisir un calibre arbitraire."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale du guide fourni ; aucun PDF, tableau, photographie ou schéma fabricant redistribué.",
+      "Le guide présente un contexte français ; vérifier ses mises à jour et le référentiel applicable au site en Côte d’Ivoire. Aucune obligation locale automatique.",
+      "Aucun choix définitif de produit, calibre, section ou implantation ; intervention et validation par des personnes compétentes selon les documents applicables."
+    ],
+    "references": [
+      "Legrand, Guide technique parafoudres, fichier legrand-guide-technique-parafoudres_2.pdf fourni par le propriétaire, 32 pages PDF ; date d’édition non identifiée.",
+      "Repères de lecture : pages PDF 13 à 21 et 27 (protection associée, différentiels, méthode de choix et définitions). Les tableaux de choix français ne sont pas reproduits."
+    ],
+    "tool": {
+      "label": "Consulter les protections",
+      "path": "/dimensionnement/protections"
+    }
+  },
+  {
+    "slug": "parafoudres-raccordement-cascade",
+    "title": "Parafoudres : raccordement et protection en cascade",
+    "level": "Avancé",
+    "category": "installations",
+    "minutes": 20,
+    "summary": "Comprendre l’influence des liaisons, la tension effective et la continuité du conducteur de protection.",
+    "access": "FREE",
+    "sections": [
+      {
+        "heading": "Liaisons courtes et cheminement",
+        "paragraphs": [
+          "Le guide présente une règle de longueur totale de raccordement de 50 cm sur la branche parafoudre, selon les points de connexion du montage étudié. Ce n’est pas une longueur de chaque fil prise séparément.",
+          "Les figures et notices doivent définir les segments à compter. Cette règle de lecture n’établit pas à elle seule la conformité du montage."
+        ],
+        "diagram": {
+          "title": "Lecture fonctionnelle originale",
+          "labels": [
+            "Données du site",
+            "Caractéristiques",
+            "Association et raccordement",
+            "Vérifications"
+          ]
+        }
+      },
+      {
+        "heading": "Tension de protection effective",
+        "paragraphs": [
+          "La tension aux bornes du matériel dépend du niveau Up du parafoudre et des contributions des liaisons et de sa protection associée durant le choc.",
+          "La longueur et la disposition des conducteurs influencent ces contributions. Augmenter la section ne dispense pas de maîtriser le cheminement ; la section se choisit suivant la notice et le référentiel."
+        ]
+      },
+      {
+        "heading": "Continuité de la protection",
+        "paragraphs": [
+          "Le guide insiste sur la continuité du conducteur principal de protection lors de la maintenance du parafoudre. Déposer l’appareil ne doit pas interrompre la protection des autres matériels.",
+          "Les enveloppes plastiques et métalliques nécessitent des dispositions documentées ; ce cours ne fournit pas de procédure de travail sous tension."
+        ]
+      },
+      {
+        "heading": "Coordonner plusieurs étages",
+        "paragraphs": [
+          "Une protection proche d’un récepteur peut compléter celle en tête d’installation. Les appareils doivent être coordonnés suivant leurs notices et les caractéristiques des circuits.",
+          "Le guide attire l’attention sur les circuits longs et les surtensions résiduelles. Ses exemples de distances et de répartitions d’énergie ne sont pas des garanties universelles pour une installation inconnue."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Somme pédagogique des longueurs",
+        "statement": "Dans un montage fictif, les trois segments à compter mesurent 0,15 m, 0,20 m et 0,10 m. Quelle est leur somme ?",
+        "solution": [
+          "0,15 + 0,20 + 0,10 = 0,45 m, soit 45 cm.",
+          "La somme est inférieure à 50 cm ; cela ne valide ni la section, ni la protection associée, ni l’ensemble de l’installation."
+        ]
+      },
+      {
+        "title": "Up et tension réelle",
+        "statement": "Une fiche indique Up = 1,5 kV. Peut-on affirmer que le récepteur ne subira jamais plus de 1,5 kV ?",
+        "solution": [
+          "Non : les liaisons et la protection associée peuvent ajouter une contribution durant le choc.",
+          "Vérifier le raccordement, la tenue du récepteur et la coordination des étages."
+        ]
+      }
+    ],
+    "limits": [
+      "Synthèse pédagogique originale du guide fourni ; aucun PDF, tableau, photographie ou schéma fabricant redistribué.",
+      "Le guide présente un contexte français ; vérifier ses mises à jour et le référentiel applicable au site en Côte d’Ivoire. Aucune obligation locale automatique.",
+      "Aucun choix définitif de produit, calibre, section ou implantation ; intervention et validation par des personnes compétentes selon les documents applicables."
+    ],
+    "references": [
+      "Legrand, Guide technique parafoudres, fichier legrand-guide-technique-parafoudres_2.pdf fourni par le propriétaire, 32 pages PDF ; date d’édition non identifiée.",
+      "Repères de lecture : pages PDF 22 à 27 (raccordement, enveloppes, continuité du PE, cascade et tension de protection)."
+    ],
+    "tool": {
+      "label": "Consulter les protections",
+      "path": "/dimensionnement/protections"
+    }
+  }
+]

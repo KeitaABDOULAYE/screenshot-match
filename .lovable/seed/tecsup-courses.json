@@ -1,0 +1,160 @@
+[
+  {
+    "slug": "conducteurs-industriels-constitution",
+    "title": "Conducteurs industriels : constitution et identification",
+    "summary": "Distinguer âme, isolation, gaine et nombre de conducteurs sans inventer d’équivalence de câble.",
+    "sections": [
+      {
+        "heading": "Âme et matériau",
+        "paragraphs": [
+          "L’âme assure la conduction électrique ; l’isolation sépare électriquement les parties conductrices et la gaine contribue à la protection extérieure selon le produit.",
+          "Cuivre et aluminium ne sont pas interchangeables à section identique sans étude. Les bornes doivent être compatibles avec le matériau et les conditions documentées."
+        ],
+        "diagram": {
+          "title": "Lecture fonctionnelle originale",
+          "labels": [
+            "Usage et milieu",
+            "Câble documenté",
+            "Support compatible",
+            "Contrôles"
+          ]
+        }
+      },
+      {
+        "heading": "Rigide ou souple",
+        "paragraphs": [
+          "Une âme massive et une âme composée de plusieurs brins présentent des constructions différentes. La souplesse doit correspondre à l’usage et aux raccordements admis.",
+          "Ne pas déduire la classe exacte du conducteur d’une simple photographie ou d’un vocabulaire approximatif du document traduit."
+        ]
+      },
+      {
+        "heading": "Unipolaire et multipolaire",
+        "paragraphs": [
+          "Un câble unipolaire comporte une âme isolée ; un multipolaire réunit plusieurs conducteurs isolés dans une même construction. Le nombre de brins d’une âme n’est pas le nombre de pôles.",
+          "Identifier séparément phases, neutre et conducteur de protection selon le câble et l’installation. Un conducteur de protection n’est pas un conducteur actif de remplacement."
+        ]
+      },
+      {
+        "heading": "Marquage et domaine d’emploi",
+        "paragraphs": [
+          "Recueillir désignation, section, matériau, tension assignée, isolation, usage fixe ou mobile et contraintes d’environnement à partir de la notice exacte.",
+          "Les appellations étrangères et les calibres AWG du livre ne constituent pas des équivalences automatiques avec des références locales ou des sections métriques."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Brins et pôles",
+        "statement": "Une seule âme comporte plusieurs brins sous une isolation. Cela suffit-il pour parler de câble multipolaire ?",
+        "solution": [
+          "Non : les brins appartiennent à une même âme.",
+          "Le nombre de pôles dépend du nombre de conducteurs isolés distincts."
+        ]
+      },
+      {
+        "title": "Identification incomplète",
+        "statement": "Une photo montre un câble souple sans marquage. Peut-on valider sa tension assignée et son usage extérieur ?",
+        "solution": [
+          "Non : ces caractéristiques nécessitent une notice ou un marquage vérifiable.",
+          "Signaler les informations manquantes avant le choix."
+        ]
+      }
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 20,
+    "access": "FREE",
+    "limits": [
+      "Synthèse originale de passages identifiés dans les 50 premières pages ; le reste du livre n’est pas étudié dans ce lot. Aucune figure ou table protégée reproduite.",
+      "Le document comporte des traductions imprécises et des références au CNE avec des exemples à 60 Hz : aucune transposition automatique en Côte d’Ivoire.",
+      "Pas de tableau d’ampacité, équivalence AWG, section minimale, dimension de conduit ou autorisation de travaux déduits. Vérifier notices et référentiel applicable."
+    ],
+    "references": [
+      "TECSUP-PFR, Installations électrique industriel, fichier livre-pdf-tecsup-sur-les-installations-electriques-et-industrielles_compress-1-.pdf fourni par le propriétaire ; 329 pages PDF, date d’édition non identifiée.",
+      "Repères de lecture : pages PDF 38 à 43 (matériaux, constitution, isolation, nombre de pôles et systèmes de désignation)."
+    ],
+    "tool": {
+      "label": "Étudier les câbles",
+      "path": "/dimensionnement/cables"
+    }
+  },
+  {
+    "slug": "canalisations-industrielles-fonctions",
+    "title": "Canalisations industrielles : fonctions et choix documenté",
+    "summary": "Comparer conduits, chemins de câbles et protections mécaniques à partir des contraintes du site.",
+    "sections": [
+      {
+        "heading": "Contenir et protéger",
+        "paragraphs": [
+          "Une canalisation organise le parcours des conducteurs et participe, selon sa construction, à leur protection mécanique et contre les agressions de l’environnement.",
+          "Le livre cite tubes, chemins de câbles, canaux et parcours souterrains. Ces familles ne déterminent pas à elles seules un produit ni sa capacité."
+        ],
+        "diagram": {
+          "title": "Lecture fonctionnelle originale",
+          "labels": [
+            "Usage et milieu",
+            "Câble documenté",
+            "Support compatible",
+            "Contrôles"
+          ]
+        }
+      },
+      {
+        "heading": "Identifier les contraintes",
+        "paragraphs": [
+          "Recueillir mode de pose, accessibilité, humidité, poussières, température, agressions mécaniques et contraintes de maintenance.",
+          "Distinguer cheminement fixe et alimentation mobile ; documenter les contraintes particulières plutôt que choisir sur la seule apparence."
+        ]
+      },
+      {
+        "heading": "Câble et support forment un ensemble",
+        "paragraphs": [
+          "Le choix du support ne remplace pas celui du câble : isolation, gaine, rayon de courbure et fixations doivent être compatibles avec la pose.",
+          "Une enveloppe extérieure ou une armure ne signifie pas que tout câble est admis pour tout milieu. Suivre la documentation du produit exact."
+        ]
+      },
+      {
+        "heading": "Préparer un dossier vérifiable",
+        "paragraphs": [
+          "Identifier les parcours, les câbles, les supports, les changements de direction et les informations restant à confirmer.",
+          "Aucun diamètre de tube, taux de remplissage, entraxe ou ampacité n’est calculé à partir des descriptions générales du livre. Les caractéristiques doivent être sourcées."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Même support, autre milieu",
+        "statement": "Un chemin de câbles utilisé en local sec peut-il être retenu sans vérification dans une zone corrosive ?",
+        "solution": [
+          "Non : l’environnement et le matériau du support doivent être vérifiés.",
+          "Documenter les caractéristiques et les limites du produit."
+        ]
+      },
+      {
+        "title": "Données pour le conduit",
+        "statement": "Le nombre de câbles est connu, mais leurs diamètres et rayons de courbure manquent. Peut-on fixer un diamètre définitif de conduit ?",
+        "solution": [
+          "Non : ces informations influencent l’encombrement et les conditions de pose.",
+          "Recueillir les notices avant de valider la canalisation."
+        ]
+      }
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 20,
+    "access": "FREE",
+    "limits": [
+      "Synthèse originale de passages identifiés dans les 50 premières pages ; le reste du livre n’est pas étudié dans ce lot. Aucune figure ou table protégée reproduite.",
+      "Le document comporte des traductions imprécises et des références au CNE avec des exemples à 60 Hz : aucune transposition automatique en Côte d’Ivoire.",
+      "Pas de tableau d’ampacité, équivalence AWG, section minimale, dimension de conduit ou autorisation de travaux déduits. Vérifier notices et référentiel applicable."
+    ],
+    "references": [
+      "TECSUP-PFR, Installations électrique industriel, fichier livre-pdf-tecsup-sur-les-installations-electriques-et-industrielles_compress-1-.pdf fourni par le propriétaire ; 329 pages PDF, date d’édition non identifiée.",
+      "Repères de lecture : pages PDF 38 et 41 à 43 (canalisations, usages, isolation et câbles d’alimentation)."
+    ],
+    "tool": {
+      "label": "Étudier les câbles",
+      "path": "/dimensionnement/cables"
+    }
+  }
+]

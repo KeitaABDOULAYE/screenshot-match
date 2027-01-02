@@ -1,0 +1,160 @@
+[
+  {
+    "slug": "machines-bilan-puissances",
+    "title": "Machines électriques : bilan des puissances sinusoïdales",
+    "summary": "Additionner les puissances actives et réactives avant de calculer la puissance apparente.",
+    "sections": [
+      {
+        "heading": "Définir le régime",
+        "paragraphs": [
+          "En régime sinusoïdal monophasé, U et I désignent ici les valeurs efficaces. P représente la puissance active en W, Q la puissance réactive en var et S la puissance apparente en VA.",
+          "Les formules supposent un régime sinusoïdal ; elles ne décrivent pas automatiquement une alimentation fortement déformée."
+        ],
+        "diagram": {
+          "title": "Lecture fonctionnelle originale",
+          "labels": [
+            "Régime et hypothèses",
+            "Grandeurs et unités",
+            "Modèle",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Puissance active et réactive",
+        "paragraphs": [
+          "Avec la convention récepteur et le déphasage tension-courant φ, P = U × I × cos φ et Q = U × I × sin φ. Une charge inductive présente Q positif dans cette convention.",
+          "La puissance instantanée p(t) est distincte de la puissance active moyenne P. Ne pas les confondre dans la lecture du support."
+        ]
+      },
+      {
+        "heading": "Addition de plusieurs charges",
+        "paragraphs": [
+          "Le bilan de Boucherot additionne les puissances actives et les puissances réactives avec leurs signes. Pour le modèle étudié, S totale = racine carrée de (P totale² + Q totale²).",
+          "La somme arithmétique des puissances apparentes individuelles n’est pas généralement la puissance apparente de l’ensemble."
+        ]
+      },
+      {
+        "heading": "Facteur de puissance et limites",
+        "paragraphs": [
+          "Dans ce régime, le facteur de puissance du bilan est P totale / S totale lorsque S totale est non nulle. Les besoins d’une compensation nécessitent une étude complémentaire.",
+          "Le seuil de facteur de puissance mentionné dans le support n’est pas adopté comme obligation universelle ni comme règle locale de facturation."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Bilan fictif",
+        "statement": "Deux charges présentent P1 = 3 kW, Q1 = 4 kvar, P2 = 3 kW et Q2 = 4 kvar. Calculer S totale.",
+        "solution": [
+          "P totale = 6 kW ; Q totale = 8 kvar.",
+          "S totale = √(6² + 8²) = 10 kVA ; facteur de puissance = 6 / 10 = 0,6."
+        ]
+      },
+      {
+        "title": "Réactif de signe opposé",
+        "statement": "Un bilan fictif donne P totale = 4 kW, Q1 = +3 kvar et Q2 = −3 kvar. Calculer Q totale et S totale.",
+        "solution": [
+          "Q totale = +3 − 3 = 0 kvar.",
+          "S totale = 4 kVA dans ce modèle sinusoïdal ; cela ne valide pas un dispositif de compensation réel."
+        ]
+      }
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 20,
+    "access": "FREE",
+    "limits": [
+      "Synthèse originale de passages lisibles du support ; aucune figure ni exercice du document reproduit intégralement. Certaines pages sont principalement constituées d’images et restent à étudier.",
+      "Modèles pédagogiques idéalisés : aucune validation de machine, protection, compensation ou installation. Référentiel et notices à vérifier pour le site réel en Côte d’Ivoire ; aucune obligation locale automatique.",
+      "Exemples numériques fictifs ; hypothèses et unités explicites. Les pertes, la saturation et les harmoniques ne sont pas déduites sans données."
+    ],
+    "references": [
+      "EMSI, module Machines électriques, Pr Ridouane Errebyiy, année universitaire 2021/2022, fichier Machines-Electriques-Cours-Final-1.pdf fourni par le propriétaire ; 129 pages PDF.",
+      "Repères de lecture : pages PDF 23 à 29 (puissances et bilan de Boucherot)."
+    ],
+    "tool": {
+      "label": "Étudier les moteurs",
+      "path": "/dimensionnement/moteurs"
+    }
+  },
+  {
+    "slug": "machines-circuits-magnetiques",
+    "title": "Machines électriques : circuits magnétiques et hystérésis",
+    "summary": "Comprendre flux, réluctance et inductance avec leurs hypothèses, sans supposer un matériau toujours linéaire.",
+    "sections": [
+      {
+        "heading": "Courant et champ magnétique",
+        "paragraphs": [
+          "Le support rappelle qu’un courant électrique crée un champ magnétique. Un circuit magnétique organise le trajet du flux dans un modèle de matériau et de géométrie donnés.",
+          "Le flux Φ s’exprime en weber ; l’induction B et le champ H sont des grandeurs distinctes. Un schéma fonctionnel n’est pas une géométrie dimensionnée."
+        ],
+        "diagram": {
+          "title": "Lecture fonctionnelle originale",
+          "labels": [
+            "Régime et hypothèses",
+            "Grandeurs et unités",
+            "Modèle",
+            "Limites"
+          ]
+        }
+      },
+      {
+        "heading": "Hystérésis et rémanence",
+        "paragraphs": [
+          "Le comportement B(H) d’un matériau ferromagnétique peut être non linéaire et dépendre de son histoire. Le champ rémanent désigne la valeur restante lorsque H revient à zéro.",
+          "Le champ coercitif est lié à l’excitation nécessaire pour annuler cette rémanence. Ne pas utiliser une perméabilité constante sur tout le cycle sans justification."
+        ]
+      },
+      {
+        "heading": "Réluctance et force magnétomotrice",
+        "paragraphs": [
+          "Dans un modèle linéaire uniforme, la force magnétomotrice N × I et la réluctance relient courant et flux. Longueur, section et perméabilité sont nécessaires pour étudier le circuit.",
+          "Ce modèle simplifié ne couvre pas automatiquement saturation, fuites de flux, entrefers complexes ni pertes du matériau."
+        ]
+      },
+      {
+        "heading": "Inductance dans le modèle étudié",
+        "paragraphs": [
+          "Le support écrit L = N × Φ / I pour le modèle de flux lié aux N spires. L s’exprime en henry, Φ en weber et I en ampère.",
+          "Cette relation ne garantit pas une inductance constante lorsque le matériau est non linéaire. Les données de machine et les conditions de fonctionnement restent nécessaires."
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "title": "Inductance fictive",
+        "statement": "Dans le modèle linéaire déclaré, N = 100 spires, Φ = 0,002 Wb et I = 2 A. Calculer L.",
+        "solution": [
+          "L = 100 × 0,002 / 2 = 0,10 H.",
+          "La valeur dépend du modèle ; elle ne constitue pas la caractéristique garantie d’une machine."
+        ]
+      },
+      {
+        "title": "Rémanence",
+        "statement": "Le courant d’excitation revient à zéro. Peut-on toujours affirmer que le matériau ne présente plus d’aimantation ?",
+        "solution": [
+          "Non : le matériau peut conserver une rémanence.",
+          "Consulter le cycle B(H) et les conditions du matériau plutôt que supposer un comportement linéaire."
+        ]
+      }
+    ],
+    "level": "Intermédiaire",
+    "category": "industrie",
+    "minutes": 20,
+    "access": "FREE",
+    "limits": [
+      "Synthèse originale de passages lisibles du support ; aucune figure ni exercice du document reproduit intégralement. Certaines pages sont principalement constituées d’images et restent à étudier.",
+      "Modèles pédagogiques idéalisés : aucune validation de machine, protection, compensation ou installation. Référentiel et notices à vérifier pour le site réel en Côte d’Ivoire ; aucune obligation locale automatique.",
+      "Exemples numériques fictifs ; hypothèses et unités explicites. Les pertes, la saturation et les harmoniques ne sont pas déduites sans données."
+    ],
+    "references": [
+      "EMSI, module Machines électriques, Pr Ridouane Errebyiy, année universitaire 2021/2022, fichier Machines-Electriques-Cours-Final-1.pdf fourni par le propriétaire ; 129 pages PDF.",
+      "Repères de lecture : pages PDF 64 et 76 à 80 (champ, hystérésis, réluctance et inductance). Texte extrait au-delà de la limite initiale de 50 pages ; pages principalement graphiques non interprétées."
+    ],
+    "tool": {
+      "label": "Étudier les moteurs",
+      "path": "/dimensionnement/moteurs"
+    }
+  }
+]
