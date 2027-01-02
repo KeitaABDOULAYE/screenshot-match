@@ -2,23 +2,20 @@ import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { standardsPublicClient } from '@/lib/standards.server';
+import { quizPickSchema } from '@/lib/quiz-themes';
 import { gradeQuiz, quizAnswerSchema, quizQuestionSchema, quizSubmissionSchema, QUIZ_SIZE } from '@/lib/quiz';
 
 export const getQuizCounts = createServerFn({ method: 'GET' }).handler(async () => {
-  const client = standardsPublicClient();
-  const counts = await Promise.all(['debutant', 'intermediaire'].map(async level => {
-    const { count, error } = await client.from('quiz_questions').select('id', { count: 'exact', head: true }).eq('published', true).eq('level', level);
-    if (error) throw new Error('La banque de questions est indisponible.');
-    return { level, count: count ?? 0 };
-  }));
-  return counts;
+  const { data:rows, error } = await standardsPublicClient().rpc('quiz_theme_counts');
+  if (error) throw new Error('La banque de questions est indisponible.');
+  return (rows ?? []).map(row=>({theme:row.theme,level:row.level,count:Number(row.question_count)}));
 });
 export const pickQuizRound = createServerFn({ method: 'POST' })
-  .inputValidator(z.object({ excluded: z.array(z.string().max(80)).max(200), level: z.enum(['','debutant','intermediaire']) }))
+  .inputValidator(quizPickSchema)
   .handler(async ({ data }) => {
-    const { data: rows, error } = await standardsPublicClient().rpc('quiz_pick', { _excluded: data.excluded, _level: data.level });
+    const { data: rows, error } = await standardsPublicClient().rpc('quiz_pick_theme', { _excluded:data.excluded, _level:data.level, _theme:data.theme });
     if (error || rows?.length !== QUIZ_SIZE) throw new Error('Dix questions sont nécessaires pour commencer une partie.');
-    return { questions: rows.map(row => quizQuestionSchema.parse(row)), repeated: rows.filter(row => data.excluded.includes(row.id)).length };
+    return { questions:rows.map(row=>quizQuestionSchema.parse(row)), repeated:rows.filter(row=>data.excluded.includes(row.id)).length };
   });
 export const correctQuizRound = createServerFn({ method: 'POST' }).inputValidator(quizSubmissionSchema)
   .handler(async ({ data }) => {

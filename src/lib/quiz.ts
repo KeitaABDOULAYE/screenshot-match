@@ -25,8 +25,12 @@ export function quizExclusions(rounds: string[][]): string[] {
   return [...new Set(rounds.flat())].slice(0, 200);
 }
 export function quizResource(resource: string): { course?: string; tool?: '/schemas-industriels' | '/schemas-inversion' | '/schemas-etoile-triangle' | '/schemas-variateur' | '/coffrets' | '/dimensionnement/eclairage'; q?: string } {
-  if (['grandeurs-loi-ohm','puissances-alternatif','chute-de-tension','section-cable','protection-circuits','mise-a-la-terre'].includes(resource)) return { course: resource };
+  if (['grandeurs-loi-ohm','puissances-alternatif','chute-de-tension','section-cable','protection-circuits','mise-a-la-terre','lois-kirchhoff','energie-electrique','bilan-puissance','eclairage-methodologie','commande-demarrage-direct','commande-etoile-triangle','variateur-principes'].includes(resource)) return { course: resource };
   const tools = { demarrage: '/schemas-industriels', inversion: '/schemas-inversion', etoile: '/schemas-etoile-triangle', variateur: '/schemas-variateur', coffret: '/coffrets', eclairage: '/dimensionnement/eclairage' } as const;
-  if (resource in tools) return { tool: tools[resource as keyof typeof tools] };
+  if (resource in tools) {
+    const related:Record<string,string> = {demarrage:'commande-demarrage-direct',etoile:'commande-etoile-triangle',variateur:'variateur-principes',eclairage:'eclairage-methodologie'};
+    const course = related[resource];
+    return { tool:tools[resource as keyof typeof tools], ...(course ? {course} : {}) };
+  }
   return { q: ({ moteur: 'moteur', contacteur: 'contacteur', mesure: 'mesure', relais: 'thermique', parafoudre: 'parafoudre', transformateur: 'transformateur' } as Record<string,string>)[resource] ?? '' };
 }

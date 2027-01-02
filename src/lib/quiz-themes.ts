@@ -1,0 +1,28 @@
+import { z } from 'zod';
+export const QUIZ_THEMES = [
+  { id:'bases', label:'Bases et mesures' },
+  { id:'dimensionnement', label:'Dimensionnement et protections' },
+  { id:'industrie', label:'Moteurs et commande' },
+] as const;
+export type QuizTheme = '' | typeof QUIZ_THEMES[number]['id'];
+export type QuizLevel = '' | 'debutant' | 'intermediaire';
+export const quizPickSchema = z.object({
+  excluded:z.array(z.string().max(80)).max(200),
+  level:z.enum(['','debutant','intermediaire']),
+  theme:z.enum(['','bases','dimensionnement','industrie']).optional().default(''),
+});
+export function normalizeQuizFilters(raw:{ niveau?:string | undefined; theme?:string | undefined }) {
+  return {
+    level:raw.niveau === 'debutant' || raw.niveau === 'intermediaire' ? raw.niveau : ('' as const),
+    theme:QUIZ_THEMES.find(t=>t.id === raw.theme)?.id ?? ('' as const),
+  };
+}
+export function quizSelectionCount(counts:{theme:string;level:string;count:number}[], filters:{level:QuizLevel;theme:QuizTheme}) {
+  return counts.filter(c=>(!filters.level || c.level===filters.level) && (!filters.theme || c.theme===filters.theme)).reduce((n,c)=>n+c.count,0);
+}
+export function courseQuizTheme(slug:string): QuizTheme {
+  if (['grandeurs-loi-ohm','puissances-alternatif','lois-kirchhoff','energie-electrique'].includes(slug)) return 'bases';
+  if (['chute-de-tension','section-cable','protection-circuits','mise-a-la-terre','bilan-puissance','eclairage-methodologie'].includes(slug)) return 'dimensionnement';
+  if (['commande-demarrage-direct','commande-etoile-triangle','variateur-principes'].includes(slug)) return 'industrie';
+  return '';
+}

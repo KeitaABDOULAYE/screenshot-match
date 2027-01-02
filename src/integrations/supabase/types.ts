@@ -196,6 +196,7 @@ export type Database = {
           published: boolean
           question: string
           resource: string
+          theme: string
           why: string
         }
         ComputedFields: never
@@ -208,6 +209,7 @@ export type Database = {
           published?: boolean
           question: string
           resource: string
+          theme?: string
           why: string
         }
         Update: {
@@ -219,6 +221,7 @@ export type Database = {
           published?: boolean
           question?: string
           resource?: string
+          theme?: string
           why?: string
         }
         Relationships: []
@@ -328,6 +331,7 @@ export type Database = {
           published: boolean
           question: string
           resource: string
+          theme: string
           why: string
         }[]
         SetofOptions: {
@@ -336,6 +340,35 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      quiz_pick_theme: {
+        Args: { _excluded?: string[]; _level?: string; _theme?: string }
+        Returns: {
+          answer: number
+          choices: NonNullable<Json>
+          id: string
+          kind: string
+          level: string
+          published: boolean
+          question: string
+          resource: string
+          theme: string
+          why: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "quiz_questions"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      quiz_theme_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          level: string
+          question_count: number
+          theme: string
+        }[]
       }
       start_trial: { Args: Record<PropertyKey, never>; Returns: string }
     }

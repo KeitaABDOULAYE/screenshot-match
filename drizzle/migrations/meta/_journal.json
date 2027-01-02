@@ -50,6 +50,20 @@
       "when": 1798856262351,
       "tag": "0006_course_library_with_structured_lessons",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798856649123,
+      "tag": "0007_quiz_themes_and_filtered_rounds",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798856835468,
+      "tag": "0008_quiz_avoid_recent_questions_in_selected_theme",
+      "breakpoints": true
     }
   ]
 }

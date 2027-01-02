@@ -7,6 +7,7 @@ import { RouteError, RouteNotFound } from '@/components/route-states';
 import { Button } from '@/components/ui/button';
 import { COURSE_CATEGORIES } from '@/lib/courses';
 import { courseQuery } from '@/lib/courses.queries';
+import { courseQuizTheme } from '@/lib/quiz-themes';
 import { seo } from '@/lib/seo';
 export const Route = createFileRoute('/formation/cours/$slug')({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(courseQuery(params.slug)),
@@ -33,7 +34,7 @@ function Page() {
       <div className="space-y-3">{course.exercises.map(e => <Panel key={e.title}><h3 className="font-semibold">{e.title}</h3><p className="mt-2 text-sm leading-relaxed">{e.statement}</p><details className="mt-3 rounded-lg border p-3"><summary className="cursor-pointer text-sm font-semibold text-primary">Voir la correction · {e.title}</summary><ol className="mt-3 list-decimal space-y-2 pl-5 text-sm">{e.solution.map(line => <li key={line}>{line}</li>)}</ol></details></Panel>)}</div>
     </section>
     <div id="limites" className="mt-6 scroll-mt-6"><Panel><h2 className="text-lg font-semibold">Limites et références</h2><ul className="mt-3 list-disc space-y-2 pl-5 text-sm">{course.limits.map(l => <li key={l}>{l}</li>)}</ul><h3 className="mt-4 font-semibold">Repères de lecture</h3><ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-muted-foreground">{course.references.map(r => <li key={r}>{r}</li>)}</ul><p className="mt-3 text-sm">Aucune certification ni autorisation de travaux n’est délivrée par ce cours.</p><Link to="/normes" className="mt-3 inline-flex text-sm font-semibold text-primary hover:underline">Consulter les normes et leurs sources</Link></Panel></div>
-    <div className="mt-6 flex flex-wrap gap-3">{course.tool && <Button asChild><Link to={course.tool.path}>{course.tool.label} <ArrowRight /></Link></Button>}<Button variant="outline" asChild><Link to="/formation/quiz" search={{ niveau:course.level === 'Bases' ? 'debutant' : 'intermediaire' }}>Tester mes connaissances · 10 questions</Link></Button></div>
-    <p className="mt-3 text-xs text-muted-foreground">Le quiz est associé au niveau du cours : il ne porte pas exclusivement sur cette leçon.</p>
+    <div className="mt-6 flex flex-wrap gap-3">{course.tool && <Button asChild><Link to={course.tool.path}>{course.tool.label} <ArrowRight /></Link></Button>}<Button variant="outline" asChild><Link to="/formation/quiz" search={{ theme:courseQuizTheme(course.slug) || undefined }}>Tester mes connaissances · 10 questions</Link></Button></div>
+    <p className="mt-3 text-xs text-muted-foreground">Le quiz porte sur le thème du cours, avec les deux niveaux gratuits mélangés : il ne se limite pas à cette leçon.</p>
   </article>;
 }

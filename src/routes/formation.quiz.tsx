@@ -10,12 +10,13 @@ import { RouteError, RouteNotFound } from '@/components/route-states';
 import { useAuth } from '@/hooks/use-auth';
 import { getQuizCounts, pickQuizRound, correctQuizRound, saveQuizRound, getQuizHistory, getQuizAttempt } from '@/lib/quiz.functions';
 import { quizCorrectionSchema, quizExclusions, quizResource, type QuizCorrection, type QuizQuestion, type QuizSubmission } from '@/lib/quiz';
+import { QUIZ_THEMES, normalizeQuizFilters, quizSelectionCount, type QuizLevel, type QuizTheme } from '@/lib/quiz-themes';
 import { seo } from '@/lib/seo';
-const countsQuery = queryOptions({ queryKey: ['quiz-counts'], queryFn: () => getQuizCounts(), staleTime: 60000 });
+const countsQuery = queryOptions({ queryKey: ['quiz-theme-counts'], queryFn: () => getQuizCounts(), staleTime: 60000 });
 export const Route = createFileRoute('/formation/quiz')({
-  validateSearch: z.object({ niveau: z.string().optional(), page: z.number().optional() }),
+  validateSearch: z.object({ niveau: z.string().optional(), theme:z.string().optional(), page: z.number().optional() }),
   loader: ({ context }) => context.queryClient.ensureQueryData(countsQuery),
-  head: () => seo('Quiz d’électricité · séries de dix', 'Questions mélangées, corrections expliquées et historique personnel connecté. Quiz pédagogique gratuit sans certification.'),
+  head: () => seo('Quiz d’électricité · séries de dix', 'Questions par thème et niveau, corrections expliquées et historique personnel connecté. Quiz pédagogique gratuit sans certification.'),
   component: Page, errorComponent: RouteError, notFoundComponent: RouteNotFound,
 });
 function Resources({ resource }: { resource: string }) {
@@ -38,26 +39,33 @@ function Corrections({ rows }: { rows: QuizCorrection[] }) {
 function Page() {
   const counts = useSuspenseQuery(countsQuery).data;
   const { user, ready: authReady } = useAuth();
-  const { niveau, page: rawPage } = Route.useSearch();
+  const { niveau, theme:rawTheme, page: rawPage } = Route.useSearch();
   const page = Math.min(10000,Math.max(1,Math.floor(rawPage ?? 1) || 1));
-  const level = niveau === 'debutant' || niveau === 'intermediaire' ? niveau : '';
+  const { level, theme } = normalizeQuizFilters({niveau,theme:rawTheme});
+  const available = quizSelectionCount(counts,{level,theme});
   const navigate = Route.useNavigate();
+  const [visited,setVisited] = useState<{owner:string;rounds:string[][]}>({owner:'',rounds:[]});
+  const owner = user?.id ?? 'public';
+  const seen = visited.owner === owner ? visited.rounds : [];
+  const recordSeen = (ids:string[]) => setVisited(prev=>({owner,rounds:[ids,...(prev.owner===owner?prev.rounds:[])].slice(0,20)}));
   const ready = useHydrated();
   return <div>
     <PageHeader eyebrow="Formation · Quiz gratuits" title="Quiz" description="Chaque partie comporte exactement dix questions mélangées. Les réponses et explications apparaissent après validation, sans valeur de certification." />
     <FormationNav />
     <Panel className="mb-5"><h2 className="font-semibold">Choisissez votre série</h2><p className="mt-2 text-sm text-muted-foreground">{counts.reduce((n,c)=>n+c.count,0)} questions gratuites. Les questions non encore vues sont prioritaires ; après épuisement, certaines reviennent. Les niveaux avancé et professionnel restent à enrichir.</p>
-      <nav aria-label="Niveau du quiz" className="mt-4 flex flex-wrap gap-2">{[{ id:'', label:'Tous les niveaux' },{id:'debutant',label:'Débutant'},{id:'intermediaire',label:'Intermédiaire'}].map(l => <Button key={l.id} variant={level===l.id?'default':'outline'} asChild><Link to="/formation/quiz" search={{ niveau:l.id || undefined }} aria-current={level===l.id?'page':undefined}>{l.label}</Link></Button>)}</nav>
-      <p className="mt-3 text-xs text-muted-foreground">Changer de niveau ou recharger abandonne une partie non validée. Sans connexion, la limitation des répétitions dure uniquement pendant cette visite.</p>
+      <nav aria-label="Niveau du quiz" className="mt-4 flex flex-wrap gap-2">{[{ id:'', label:'Tous les niveaux' },{id:'debutant',label:'Débutant'},{id:'intermediaire',label:'Intermédiaire'}].map(l => <Button key={l.id} variant={level===l.id?'default':'outline'} asChild><Link to="/formation/quiz" search={{ niveau:l.id || undefined, theme:theme || undefined }} aria-current={level===l.id?'page':undefined}>{l.label}</Link></Button>)}</nav>
+      <nav aria-label="Thème du quiz" className="mt-3 flex flex-wrap gap-2">{[{id:'',label:'Tous les thèmes'},...QUIZ_THEMES].map(t=><Button key={t.id} variant={theme===t.id?'default':'outline'} asChild><Link to="/formation/quiz" search={{niveau:level || undefined,theme:t.id || undefined}} aria-current={theme===t.id?'page':undefined}>{t.label}</Link></Button>)}</nav>
+      <p role="status" className="mt-4 text-sm font-semibold">{available} question(s) pour cette sélection</p>
+      {available < 10 && <p role="alert" className="mt-2 text-sm text-muted-foreground">Il faut au moins dix questions. Choisissez tous les niveaux ou un autre thème ; aucune question hors sélection ne sera ajoutée.</p>}
+      <p className="mt-3 text-xs text-muted-foreground">Changer de thème, de niveau ou recharger abandonne une partie non validée. Sans connexion, la limitation des répétitions dure uniquement pendant cette visite.</p>
     </Panel>
-    {!authReady ? <p role="status">Vérification de la session…</p> : <Workspace key={`${user?.id ?? 'public'}-${level}`} level={level} page={page} ready={ready} userId={user?.id} onPage={n=>void navigate({to:'.',search:{niveau:level || undefined,page:n}})} />}
+    {!authReady ? <p role="status">Vérification de la session…</p> : <Workspace key={`${user?.id ?? 'public'}-${level}-${theme}`} level={level} theme={theme} available={available} seen={seen} recordSeen={recordSeen} page={page} ready={ready} userId={user?.id} onPage={n=>void navigate({to:'.',search:{niveau:level || undefined,theme:theme || undefined,page:n}})} />}
   </div>;
 }
-function Workspace({ level, page, ready, userId, onPage }: { level: ''|'debutant'|'intermediaire'; page:number; ready:boolean; userId:string|undefined; onPage:(page:number)=>void }) {
+function Workspace({ level, theme, available, seen, recordSeen, page, ready, userId, onPage }: { level:QuizLevel; theme:QuizTheme; available:number; seen:string[][]; recordSeen:(ids:string[])=>void; page:number; ready:boolean; userId:string|undefined; onPage:(page:number)=>void }) {
   const [questions,setQuestions] = useState<QuizQuestion[]>([]);
   const [answers,setAnswers] = useState<Record<string,number>>({});
   const [roundId,setRoundId] = useState('');
-  const [seen,setSeen] = useState<string[][]>([]);
   const [result,setResult] = useState<{ score:number; corrections:QuizCorrection[] }|null>(null);
   const [repeated,setRepeated] = useState(0);
   const [detail,setDetail] = useState<QuizCorrection[]|null>(null);
@@ -69,16 +77,16 @@ function Workspace({ level, page, ready, userId, onPage }: { level: ''|'debutant
   const attemptFn = useServerFn(getQuizAttempt);
   const history = useQuery({queryKey:['quiz-history',userId,page],queryFn:()=>historyFn({data:{page}}),enabled:!!userId});
   const recent = useQuery({queryKey:['quiz-recent',userId],queryFn:()=>historyFn({data:{page:1}}),enabled:!!userId});
-  const pick = useMutation({mutationFn:(args:{data:{excluded:string[];level:''|'debutant'|'intermediaire'}})=>pickFn(args),onSuccess:r=>{setQuestions(r.questions);setAnswers({});setResult(null);setRoundId(crypto.randomUUID());setRepeated(r.repeated);setSeen(prev=>[r.questions.map(q=>q.id),...prev].slice(0,20));save.reset();}});
+  const pick = useMutation({mutationFn:(args:{data:{excluded:string[];level:QuizLevel;theme:QuizTheme}})=>pickFn(args),onSuccess:r=>{setQuestions(r.questions);setAnswers({});setResult(null);setRoundId(crypto.randomUUID());setRepeated(r.repeated);recordSeen(r.questions.map(q=>q.id));save.reset();}});
   const save = useMutation({mutationFn:(args:{data:QuizSubmission})=>saveFn(args),onSuccess:async()=>{await queryClient.invalidateQueries({queryKey:['quiz-history']});await queryClient.invalidateQueries({queryKey:['quiz-recent']});}});
   const correct = useMutation({mutationFn:(args:{data:QuizSubmission})=>correctFn(args),onSuccess:r=>{setResult(r);if(userId)save.mutate({data:submission()});}});
   const readDetail = useMutation({mutationFn:(args:{data:{id:string}})=>attemptFn(args),onSuccess:r=>setDetail(r?z.array(quizCorrectionSchema).length(10).parse(r.corrections):null)});
   function submission(): QuizSubmission {return {id:roundId,questionIds:questions.map(q=>q.id),answers:questions.map(q=>answers[q.id] ?? -1)};}
   const complete = questions.length===10 && questions.every(q=>answers[q.id]!==undefined);
-  const next = () => {correct.reset();pick.mutate({data:{level,excluded:quizExclusions([...seen,...(recent.data?.items.map(r=>r.question_ids) ?? [])])}});};
+  const next = () => {correct.reset();pick.mutate({data:{level,theme,excluded:quizExclusions([...seen,...(recent.data?.items.map(r=>r.question_ids) ?? [])])}});};
   return <>
     {pick.isError && <p role="alert" className="mb-4 text-destructive">La série n’a pas pu être chargée. Réessayez.</p>}
-    {!questions.length ? <Button disabled={!ready || pick.isPending || (!!userId && recent.isPending)} onClick={next}>{pick.isPending?'Chargement…':'Commencer une partie de 10 questions'}</Button> : <>
+    {!questions.length ? <Button disabled={available<10 || !ready || pick.isPending || (!!userId && recent.isPending)} onClick={next}>{pick.isPending?'Chargement…':'Commencer une partie de 10 questions'}</Button> : <>
       <p className="mb-4 text-sm text-muted-foreground">{repeated ? `${repeated} question(s) déjà rencontrée(s) : la banque disponible ne permet plus dix nouvelles questions avec votre sélection.` : 'Cette série privilégie dix questions non encore rencontrées.'}</p>
       {!result ? <form data-testid="quiz-round" data-round-id={roundId} onSubmit={e=>{e.preventDefault();if(complete)correct.mutate({data:submission()});}}><ol className="space-y-4">{questions.map((q,i)=><li key={q.id}><Panel><p className="mb-2 text-xs font-semibold text-cyan-deep">{q.level==='debutant'?'Débutant':'Intermédiaire'} · {q.kind}</p><fieldset disabled={correct.isPending}><legend className="font-semibold">{i+1}. {q.question}</legend><div className="mt-3 space-y-2">{q.choices.map((choice,j)=><label key={choice} className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-sm ${answers[q.id]===j?'border-primary bg-primary/5':''}`}><input type="radio" className="mt-0.5 accent-primary" name={q.id} checked={answers[q.id]===j} onChange={()=>setAnswers(prev=>({...prev,[q.id]:j}))} />{choice}</label>)}</div></fieldset></Panel></li>)}</ol>
       <div className="my-5 flex flex-wrap items-center gap-3"><Button type="submit" disabled={!complete||correct.isPending}>{correct.isPending?'Correction…':'Valider mes réponses'}</Button><span className="text-sm text-muted-foreground">{Object.keys(answers).length} / 10 réponses</span></div>{correct.isError&&<p role="alert" className="text-destructive">La correction a échoué. Vos réponses restent affichées ; réessayez.</p>}</form> : <>
