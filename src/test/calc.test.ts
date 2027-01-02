@@ -8,7 +8,7 @@ import { motorCurrent } from "@/lib/calc/motor";
 import { powerBalance } from "@/lib/calc/power-balance";
 import { fuseK3, selectProtection } from "@/lib/calc/protection";
 import { tempFactor } from "@/lib/calc/tables";
-import { DEFAULT_SCHEMA, schemaTopology } from "@/lib/calc/schema";
+import { DEFAULT_SCHEMA, schemaTopology, schemaDifferentials, removeSchemaDifferential, schemaReport } from "@/lib/calc/schema";
 import { EMPTY_QUOTE, quoteTotals } from "@/lib/calc/devis";
 import { voltageDrop } from "@/lib/calc/voltage-drop";
 import { isProActive, PRO_PRICE_FCFA, TRIAL_DAYS } from "@/lib/plan";
@@ -149,7 +149,7 @@ describe("raccordements des schémas", () => {
     const first = DEFAULT_SCHEMA.circuits[0]!;
     const v = { ...DEFAULT_SCHEMA, system: 'tri' as const, circuits: [{ ...first, phase: 'L3' as const }] };
     const { wires } = schemaTopology(v);
-    expect(wires).toContainEqual({ from: 'bus:L3', to: 'Q1:in:L3', conductor: 'L3' });
+    expect(wires).toContainEqual({ from: 'bus:ID0:L3', to: 'Q1:in:L3', conductor: 'L3' });
     expect(wires.some(w => w.to === 'Q1:in:L1')).toBe(false);
     expect(() => schemaTopology({ ...v, system: 'mono' })).toThrow('phase indisponible');
   });
@@ -157,6 +157,50 @@ describe("raccordements des schémas", () => {
     const reversed = { ...DEFAULT_SCHEMA, circuits: [...DEFAULT_SCHEMA.circuits].reverse() };
     expect(schemaTopology(reversed).wires).toHaveLength(schemaTopology(DEFAULT_SCHEMA).wires.length);
     expect(() => schemaTopology({ ...DEFAULT_SCHEMA, circuits: [DEFAULT_SCHEMA.circuits[0]!, DEFAULT_SCHEMA.circuits[0]!] })).toThrow('dupliqués');
+  });
+});
+
+describe("groupes différentiels", () => {
+  const groups = [{ id: 'ID0', rating: '63', sensitivity: '30', type: 'A', reference: 'Notice 0' }, { id: 'ID1', rating: '40', sensitivity: '300', type: 'AC', reference: 'Notice 1' }];
+  const values = { ...DEFAULT_SCHEMA, differentials: groups, circuits: DEFAULT_SCHEMA.circuits.map((c, i) => ({ ...c, differentialId: i === 0 ? 'ID0' : 'ID1' })) };
+  it("relit les anciens schémas sans changer les entrées sauvegardées", () => {
+    const old = structuredClone(DEFAULT_SCHEMA);
+    expect(schemaDifferentials(old)).toEqual([{ id: 'ID0', rating: '63', sensitivity: '30', type: 'A', reference: '' }]);
+    expect(schemaTopology(old).wires).toContainEqual({ from: 'bus:ID0:N', to: 'Q1:in:N', conductor: 'N' });
+    expect(old).toEqual(DEFAULT_SCHEMA);
+  });
+  it("sépare les neutres aval et alimente chaque groupe depuis Q0", () => {
+    const { wires } = schemaTopology(values);
+    expect(wires).toContainEqual({ from: 'Q0:out:N', to: 'ID1:in:N', conductor: 'N' });
+    expect(wires).toContainEqual({ from: 'bus:ID1:N', to: 'Q2:in:N', conductor: 'N' });
+    expect(wires.some(w => w.from === 'bus:ID0:N' && w.to === 'Q2:in:N')).toBe(false);
+    expect(wires.filter(w => w.conductor === 'PE').every(w => !`${w.from} ${w.to}`.includes('ID'))).toBe(true);
+  });
+  it("réaffecte ensemble phase et neutre, sans garder les anciennes liaisons", () => {
+    const changed = { ...values, circuits: values.circuits.map(c => ({ ...c, differentialId: 'ID1' })) };
+    const { wires } = schemaTopology(changed);
+    expect(wires).toContainEqual({ from: 'bus:ID1:L1', to: 'Q1:in:L1', conductor: 'L1' });
+    expect(wires).toContainEqual({ from: 'bus:ID1:N', to: 'Q1:in:N', conductor: 'N' });
+    expect(wires.some(w => w.from.startsWith('bus:ID0:'))).toBe(false);
+  });
+  it("refuse la suppression d’un groupe utilisé et conserve au moins un groupe", () => {
+    expect(() => removeSchemaDifferential(values, 'ID1')).toThrow('Réaffectez');
+    expect(() => removeSchemaDifferential(DEFAULT_SCHEMA, 'ID0')).toThrow('au moins un');
+    const changed = { ...values, circuits: values.circuits.map(c => ({ ...c, differentialId: 'ID1' })) };
+    expect(schemaTopology(removeSchemaDifferential(changed, 'ID0')).groups).toEqual([groups[1]]);
+  });
+  it("refuse les groupes absents, dupliqués, trop nombreux et les caractéristiques invalides", () => {
+    expect(() => schemaTopology({ ...values, differentials: [groups[0]!] })).toThrow('différentiel absent');
+    expect(() => schemaTopology({ ...values, differentials: [groups[0]!, groups[0]!] })).toThrow('dupliqués');
+    expect(() => schemaTopology({ ...values, differentials: [] })).toThrow('1 à 6');
+    expect(() => schemaTopology({ ...values, differentials: Array.from({ length: 7 }, (_, i) => ({ ...groups[0]!, id: `ID${i}` })) })).toThrow('1 à 6');
+    expect(() => schemaTopology({ ...values, differentials: [{ ...groups[0]!, sensitivity: '0' }] })).toThrow('caractéristiques');
+  });
+  it("inclut les affectations et notices de tous les groupes dans le rapport", () => {
+    const report = schemaReport(values);
+    expect(report.table?.rows[1]?.[0]).toBe('Q2 / ID1');
+    expect(report.hypotheses.join(' ')).toContain('ID1 : 40 A, 300 mA, type AC');
+    expect(report.hypotheses.join(' ')).toContain('Notice 1');
   });
 });
 

@@ -13,7 +13,7 @@ import { Input } from '@/components/ui/input';
 import { useSubscription } from '@/hooks/use-auth';
 import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
-import { DEFAULT_SCHEMA, schemaDef, type SchemaCircuit, type SchemaValues } from '@/lib/calc/schema';
+import { DEFAULT_SCHEMA, schemaDef, schemaDifferentials, removeSchemaDifferential, type SchemaDifferential, type SchemaCircuit, type SchemaValues } from '@/lib/calc/schema';
 import { RATINGS, SECTION_OPTIONS } from '@/lib/calc/tables';
 import type { Report } from '@/lib/calc/types';
 import { exportReportsPdf } from '@/lib/pdf';
@@ -39,6 +39,8 @@ function Page() {
   let error = '';
   try { report = { title: schemaDef.title, inputs: [{ label: 'Disjoncteur général', value: `${values.general} A` }], ...schemaDef.compute(values) }; }
   catch (e) { error = e instanceof Error ? e.message : 'Données invalides.'; }
+  const groups = schemaDifferentials(values);
+  const patchGroup = (id: string, p: Partial<SchemaDifferential>) => setValues(v => ({ ...v, differentials: schemaDifferentials(v).map(g => g.id === id ? { ...g, ...p } : g) }));
   const patch = (id: string, p: Partial<SchemaCircuit>) => setValues(v => ({ ...v, circuits: v.circuits.map(c => c.id === id ? { ...c, ...p } : c) }));
   const move = (i: number, direction: number) => setValues(v => { const circuits = [...v.circuits]; const a = circuits[i], b = circuits[i + direction]; if (a && b) { circuits[i] = b; circuits[i + direction] = a; } return { ...v, circuits }; });
   const update = useMutation({
@@ -67,12 +69,23 @@ function Page() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <label className="text-sm font-medium">Alimentation<select className="field-select mt-1" value={values.system} onChange={e => setValues({ ...values, system: e.target.value as SchemaValues['system'], circuits: values.circuits.map(c => ({ ...c, phase: 'L1' })) })}><option value="mono">Monophasée · L1 + N</option><option value="tri">Triphasée · L1 + L2 + L3 + N</option></select></label>
         <label className="text-sm font-medium">Disjoncteur général Q0 (A)<select className="field-select mt-1" value={values.general} onChange={e => setValues({ ...values, general: e.target.value })}>{RATING_OPTIONS.map(r => <option key={r}>{r}</option>)}</select></label>
-        <label className="text-sm font-medium">Courant assigné ID0 (A)<select className="field-select mt-1" value={values.rcdRating} onChange={e => setValues({ ...values, rcdRating: e.target.value })}>{RATING_OPTIONS.map(r => <option key={r}>{r}</option>)}</select></label>
-        <label className="text-sm font-medium">Sensibilité ID0 (mA)<select className="field-select mt-1" value={values.rcd} onChange={e => setValues({ ...values, rcd: e.target.value })}>{['30', '100', '300', '500'].map(r => <option key={r}>{r}</option>)}</select></label>
-        <label className="text-sm font-medium">Type de différentiel ID0<select className="field-select mt-1" value={values.rcdType} onChange={e => setValues({ ...values, rcdType: e.target.value })}>{['AC', 'A', 'F', 'B'].map(t => <option key={t}>{t}</option>)}</select></label>
         <label className="text-sm font-medium">Notices et référentiel du projet<Input value={values.reference} maxLength={200} onChange={e => setValues({ ...values, reference: e.target.value })} /></label>
       </div>
       <p className="mt-3 text-xs text-muted-foreground">Architecture avec N et PE séparés uniquement. Les valeurs initiales sont des exemples modifiables, pas des recommandations pour votre installation.</p>
+    </Panel>
+    <Panel>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="font-semibold">Groupes différentiels ({groups.length})</h2><Button variant="outline" disabled={!ready || groups.length >= 6} onClick={() => { const id = `ID${Math.max(...groups.map(g => Number(g.id.slice(2)))) + 1}`; setValues({ ...values, differentials: [...groups, { id, rating: values.rcdRating, sensitivity: values.rcd, type: values.rcdType, reference: '' }] }); }}><Plus /> Ajouter un différentiel</Button></div>
+      <p className="mb-4 text-sm text-muted-foreground">Chaque départ dépend d’un seul différentiel : sa phase et son neutre restent dans ce groupe, le PE reste séparé. Réaffectez tous ses départs avant de supprimer un groupe. Les caractéristiques proposées à l’ajout sont des exemples à vérifier.</p>
+      <ul className="space-y-3">{groups.map(g => { const count = values.circuits.filter(c => (c.differentialId ?? 'ID0') === g.id).length; return <li key={g.id} className="rounded-lg border p-4">
+        <div className="mb-3 flex items-center justify-between gap-2"><h3 className="font-semibold">{g.id} · {count} départ{count > 1 ? 's' : ''}</h3><Button variant="ghost" size="icon" aria-label={`Supprimer ${g.id}`} disabled={groups.length === 1 || count > 0} onClick={() => setValues(removeSchemaDifferential(values, g.id))}><Trash2 /></Button></div>
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <label className="text-sm">Courant assigné {g.id} (A)<select className="field-select" value={g.rating} onChange={e => patchGroup(g.id, { rating: e.target.value })}>{RATING_OPTIONS.map(r => <option key={r}>{r}</option>)}</select></label>
+          <label className="text-sm">Sensibilité {g.id} (mA)<select className="field-select" value={g.sensitivity} onChange={e => patchGroup(g.id, { sensitivity: e.target.value })}>{['30', '100', '300', '500'].map(r => <option key={r}>{r}</option>)}</select></label>
+          <label className="text-sm">Type de différentiel {g.id}<select className="field-select" value={g.type} onChange={e => patchGroup(g.id, { type: e.target.value })}>{['AC', 'A', 'F', 'B'].map(t => <option key={t}>{t}</option>)}</select></label>
+          <label className="text-sm">Notice {g.id}<Input value={g.reference} maxLength={160} onChange={e => patchGroup(g.id, { reference: e.target.value })} /></label>
+        </div>
+        {count === 0 && <p className="mt-3 text-xs text-muted-foreground">Aucun départ affecté à ce groupe.</p>}
+      </li>; })}</ul>
     </Panel>
     <Panel className="min-w-0">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3"><h2 className="font-semibold">Représentation du tableau</h2><label className="text-sm font-medium">Type de représentation<select className="field-select mt-1" value={multi ? 'multi' : 'uni'} onChange={e => setMulti(e.target.value === 'multi')}><option value="uni">Schéma unifilaire</option><option value="multi">Schéma multifilaire</option></select></label></div>
@@ -80,7 +93,7 @@ function Page() {
       {report ? <TransformWrapper minScale={0.25} maxScale={3} initialScale={0.8} centerOnInit wheel={{ step: 0.08 }}>{({ zoomIn, zoomOut, resetTransform }) => <><div className="mb-3 flex flex-wrap gap-2"><Button variant="outline" size="sm" onClick={() => zoomIn()}>Agrandir</Button><Button variant="outline" size="sm" onClick={() => zoomOut()}>Réduire</Button><Button variant="outline" size="sm" onClick={() => resetTransform()}>Recentrer</Button></div><div className="overflow-hidden rounded-lg border bg-muted/30"><TransformComponent wrapperStyle={{ width: '100%', height: 570 }}><SchemaDrawing ref={svg} values={values} multi={multi} /></TransformComponent></div></>}</TransformWrapper> : <p role="alert">{error}</p>}
     </Panel>
     <Panel>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="font-semibold">Départs et raccordements ({values.circuits.length})</h2><Button disabled={!ready || values.circuits.length >= 12} variant="outline" onClick={() => { const id = `Q${Math.max(...values.circuits.map(c => Number(c.id.slice(1)))) + 1}`; setValues({ ...values, circuits: [...values.circuits, { ...DEFAULT_SCHEMA.circuits[1]!, id, name: `Départ ${id}`, connected: { phase: true, neutral: true, pe: true } }] }); }}><Plus /> Ajouter un départ</Button></div>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="font-semibold">Départs et raccordements ({values.circuits.length})</h2><Button disabled={!ready || values.circuits.length >= 12} variant="outline" onClick={() => { const id = `Q${Math.max(...values.circuits.map(c => Number(c.id.slice(1)))) + 1}`; setValues({ ...values, circuits: [...values.circuits, { ...DEFAULT_SCHEMA.circuits[1]!, id, name: `Départ ${id}`, differentialId: groups[0]!.id, connected: { phase: true, neutral: true, pe: true } }] }); }}><Plus /> Ajouter un départ</Button></div>
       <p className="mb-4 text-sm text-muted-foreground">Monter ou descendre change l’ordre et la position du départ. Décochez un conducteur pour retirer sa liaison ; les raccordements manquants sont signalés.</p>
       <ul className="space-y-4">{values.circuits.map((c, i) => <li key={c.id} className="rounded-lg border p-4">
         <div className="mb-3 flex items-center justify-between gap-2"><h3 className="font-semibold">{c.id} · {c.name}</h3><div className="flex shrink-0 gap-1"><Button variant="ghost" size="icon" disabled={i === 0} aria-label={`Monter ${c.id}`} onClick={() => move(i, -1)}><ArrowUp /></Button><Button variant="ghost" size="icon" disabled={i === values.circuits.length - 1} aria-label={`Descendre ${c.id}`} onClick={() => move(i, 1)}><ArrowDown /></Button><Button variant="ghost" size="icon" disabled={values.circuits.length === 1} aria-label={`Supprimer ${c.id}`} onClick={() => setValues({ ...values, circuits: values.circuits.filter(d => d.id !== c.id) })}><Trash2 /></Button></div></div>
@@ -90,6 +103,7 @@ function Page() {
           <label className="text-sm">Calibre {c.id} (A)<select className="field-select" value={c.rating} onChange={e => patch(c.id, { rating: e.target.value })}>{RATING_OPTIONS.map(r => <option key={r}>{r}</option>)}</select></label>
           <label className="text-sm">Section {c.id} (mm²)<select className="field-select" value={c.section} onChange={e => patch(c.id, { section: e.target.value })}>{SECTION_OPTIONS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</select></label>
           <label className="text-sm">Phase {c.id}<select className="field-select" value={c.phase} onChange={e => patch(c.id, { phase: e.target.value as SchemaCircuit['phase'] })}>{(values.system === 'tri' ? ['L1', 'L2', 'L3'] : ['L1']).map(p => <option key={p}>{p}</option>)}</select></label>
+          <label className="text-sm">Différentiel {c.id}<select className="field-select" value={c.differentialId ?? 'ID0'} onChange={e => patch(c.id, { differentialId: e.target.value })}>{!groups.some(g => g.id === (c.differentialId ?? 'ID0')) && <option value={c.differentialId ?? 'ID0'}>Groupe absent</option>}{groups.map(g => <option key={g.id} value={g.id}>{g.id} · {g.rating} A / {g.sensitivity} mA · {g.type}</option>)}</select></label>
           <label className="text-sm">Référence {c.id}<Input maxLength={160} value={c.reference} onChange={e => patch(c.id, { reference: e.target.value })} /></label>
           <label className="text-sm">Équipement {c.id}<Input maxLength={80} value={c.equipment} onChange={e => patch(c.id, { equipment: e.target.value })} /></label>
         </div>
