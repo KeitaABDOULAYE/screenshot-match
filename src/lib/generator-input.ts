@@ -43,14 +43,14 @@ export const generatorCoffretSchema = z.object({
   enclosure: z.enum(['Apparent plastique', 'Encastré plastique', 'Apparent métallique', 'Encastré métallique']).nullable(),
   rows: z.number().int().min(1).max(8).nullable(), perRow: z.number().int().min(1).max(36).nullable(),
   reserve: z.number().min(0).max(100).nullable(), reference: z.string().trim().max(160),
-  devices: z.array(z.object({ key: z.string().min(1).max(160), modules: z.number().int().min(1).max(36).nullable(), reference: z.string().trim().max(160) })).max(100),
+  devices: z.array(z.object({ key: z.string().min(1).max(160), modules: z.number().int().min(1).max(36).nullable(), reference: z.string().trim().max(160) })).max(120),
 });
 export const EMPTY_GENERATOR_COFFRET: z.infer<typeof generatorCoffretSchema> = {
   enclosure: null, rows: null, perRow: null, reserve: null, reference: '', devices: [],
 };
 export const generatorBudgetSchema = z.object({
   prices: z.array(z.object({ key: z.string().min(1).max(160), price: z.number().min(0).max(1e9).nullable(), reference: z.string().trim().max(160) })).max(110),
-  extras: z.array(z.object({ id: text.min(1), designation: z.string().trim().max(300), unit: z.string().trim().max(12), quantity: positive, price: z.number().min(0).max(1e9).nullable(), reference: z.string().trim().max(160) })).max(100),
+  extras: z.array(z.object({ id: text.min(1), designation: z.string().trim().max(300), unit: z.string().trim().max(12), quantity: positive, price: z.number().min(0).max(1e9).nullable(), reference: z.string().trim().max(160), coffretRef: z.string().trim().max(20).optional() })).max(100),
   labor: z.number().min(0).max(1e9).nullable(), fees: z.number().min(0).max(1e9).nullable(), observations: z.string().max(1000),
 });
 export const EMPTY_GENERATOR_BUDGET: z.infer<typeof generatorBudgetSchema> = { prices: [], extras: [], labor: null, fees: null, observations: '' };

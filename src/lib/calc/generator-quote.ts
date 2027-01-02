@@ -40,7 +40,7 @@ export function generatorQuoteProposal(v: GeneratorInput): GeneratorQuoteProposa
     const c = coffret.values;
     lines.push({ id: 'enclosure', designation: `Enveloppe seule · ${c.enclosure} · ${c.rows} rangée(s) × ${c.perRow} modules · ${v.coffret!.reference}`, unit: 'u', quantity: 1, unitPrice: null });
     issues.push(...coffret.issues);
-  } else issues.push('Enveloppe non reprise : le coffret proposé n’est pas préparé.');
+  } else issues.push('Enveloppe non reprise : le coffret proposé n’est pas préparé.', ...coffret.issues);
   if (b) {
     for (const p of b.prices) {
       const line = lines.find(l => l.id === p.key);
@@ -53,7 +53,7 @@ export function generatorQuoteProposal(v: GeneratorInput): GeneratorQuoteProposa
     }
     for (const e of b.extras) {
       lines.push({ id: `extra:${e.id}`, designation: e.designation, unit: e.unit, quantity: e.quantity, unitPrice: e.price });
-      issues.push(`Complément ${e.designation || 'à nommer'} : source ${e.reference || 'à préciser'} ; article à étudier, non ajouté automatiquement aux schémas/coffrets.`);
+      issues.push(`Complément ${e.designation || 'à nommer'} : source ${e.reference || 'à préciser'} ; ${e.coffretRef !== undefined ? `${e.coffretRef} ${coffret.values?.devices.some(d => d.id === e.coffretRef) ? 'implanté au coffret' : 'non implanté : coffret à compléter'} ; implantation seule, aucune connexion ajoutée au schéma` : 'article à étudier, non ajouté automatiquement aux schémas/coffrets'}.`);
     }
   }
   issues.push('Quantitatif prévisionnel : métré simple = un parcours par départ, sans multiplication par le nombre de récepteurs. Métré documenté = (parcours + surplus d’achat par câble) × nombre de câbles identiques déclaré ; ne modifie pas le dimensionnement électrique. Composition des câbles, neutre/PE, métrés, chutes, accessoires, borniers, peignes, terre, commandes et autres matériels à vérifier et compléter.');

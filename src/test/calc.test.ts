@@ -478,6 +478,70 @@ describe('coffret proposé par le générateur', () => {
     distribution: { general: 40, reference: 'Étude utilisateur', differentials: [{ id: 'ID0', rating: 40, sensitivity: 30, type: 'A', reference: 'Notice déclarée' }, { id: 'ID1', rating: 25, sensitivity: 30, type: 'AC', reference: 'Autre notice' }] },
     equipment: [0,1].map(i => ({ id: `e${i}`, roomId: 'r', name: `Charge ${i}`, type: 'Équipement', quantity: 1, power: 2.3, cosphi: 1, ku: 1, supply: 'mono', price: null, distribution: { differentialId: `ID${i}`, phase: null }, cable: { length: 20, material: 'cu', insulation: 'pvc', method: 'B', ambient: 30, grouped: 1, maxDropPct: 3, reference: 'Relevé utilisateur' } })),
     coffret: { enclosure: 'Apparent plastique', rows: 2, perRow: 6, reserve: 25, reference: 'Notice coffret', devices: [{ key: 'general', modules: 2, reference: 'Notice Q0' }, { key: 'diff:ID0', modules: 2, reference: 'Largeur ID0' }, { key: 'diff:ID1', modules: 2, reference: 'Largeur ID1' }, { key: 'equipment:e0', modules: 1, reference: 'Largeur départ 0' }, { key: 'equipment:e1', modules: 1, reference: 'Largeur départ 1' }] } };
+  const accessory = { id: 'terminal', designation: 'Bornier modulaire déclaré', unit: 'u', quantity: 1, price: 100, reference: 'Notice utilisateur', coffretRef: 'X1' };
+  const withAccessory: GeneratorInput = { ...base, budget: { prices: [], extras: [accessory], labor: null, fees: null, observations: '' }, coffret: { ...base.coffret!, devices: [...base.coffret!.devices, { key: 'extra:terminal', modules: 2, reference: 'Largeur bornier' }] } };
+  it('implante uniquement les accessoires explicitement déclarés sans double chiffrage', () => {
+    const p = generatorCoffretProposal(withAccessory);
+    expect(p.values?.devices.find(d => d.id === 'X1')).toMatchObject({ name: 'Bornier modulaire déclaré', modules: 2, row: 2, start: 3, reference: 'Largeur bornier' });
+    expect(p.values?.devices.find(d => d.id === 'X1')?.characteristics).toContain('sans connexion générée');
+    expect(inspectCoffret(p.values!)).toMatchObject({ free: 2, reserveMet: false });
+    const q = generatorQuoteProposal(withAccessory).values!;
+    expect(q.lines.filter(l => l.id === 'extra:terminal')).toHaveLength(1);
+    expect(q.lines.find(l => l.id === 'extra:terminal')).toMatchObject({ quantity: 1, unitPrice: 100 });
+    expect(quoteTotals(q).material).toBe(100);
+    expect(q.observations).toContain('X1 implanté au coffret');
+    expect(generatorSchemaProposal(withAccessory)).toEqual(generatorSchemaProposal(base));
+  });
+  it('ne place pas un ancien article complémentaire sans choix explicite', () => {
+    const { coffretRef, ...old } = accessory;
+    const v = { ...base, budget: { ...withAccessory.budget!, extras: [old] } };
+    expect(generatorCoffretProposal(v)).toEqual(generatorCoffretProposal(base));
+    expect(generatorQuoteProposal(v).values?.lines.find(l => l.id === 'extra:terminal')).toBeDefined();
+  });
+  it('exige la largeur et la notice sans attribuer une dimension implicite', () => {
+    for (const devices of [base.coffret!.devices, [...base.coffret!.devices, { key: 'extra:terminal', modules: null, reference: '' }]]) {
+      const v = { ...withAccessory, coffret: { ...base.coffret!, devices } };
+      expect(generatorCoffretProposal(v).values).toBeNull();
+      expect(generatorQuoteProposal(v).issues.join(' ')).toContain('X1');
+    }
+    const v = { ...withAccessory, budget: { ...withAccessory.budget!, extras: [{ ...accessory, reference: '' }] } };
+    expect(generatorCoffretProposal(v).issues.join(' ')).toContain('notice de l’accessoire');
+  });
+  it('refuse quantité multiple, unité incompatible et repère invalide sans modifier le devis', () => {
+    for (const patch of [{ quantity: 2 }, { quantity: 1.5 }, { unit: 'm' }, { coffretRef: 'Q0' }, { coffretRef: '' }, { coffretRef: 'X0' }]) {
+      const v = { ...withAccessory, budget: { ...withAccessory.budget!, extras: [{ ...accessory, ...patch }] } };
+      expect(generatorCoffretProposal(v).values).toBeNull();
+      expect(generatorQuoteProposal(v).values?.lines.find(l => l.id === 'extra:terminal')?.quantity).toBe(patch.quantity ?? 1);
+    }
+  });
+  it('refuse les repères et identifiants dupliqués', () => {
+    const repeated = { ...withAccessory, budget: { ...withAccessory.budget!, extras: [accessory, { ...accessory, id: 'other' }] } };
+    expect(generatorCoffretProposal(repeated).issues.join(' ')).toContain('Repères d’implantation dupliqués');
+    const duplicate = { ...withAccessory, budget: { ...withAccessory.budget!, extras: [accessory, { ...accessory, coffretRef: 'X2' }] } };
+    expect(generatorCoffretProposal(duplicate).issues.join(' ')).toContain('Identifiants des accessoires dupliqués');
+  });
+  it('bloque la capacité sans omettre de matériel et signale la réserve insuffisante', () => {
+    expect(generatorCoffretProposal(withAccessory).issues.join(' ')).toContain('Réserve demandée');
+    const v = { ...withAccessory, coffret: { ...withAccessory.coffret!, devices: withAccessory.coffret!.devices.map(d => d.key === 'extra:terminal' ? { ...d, modules: 5 } : d) } };
+    expect(generatorCoffretProposal(v).values).toBeNull();
+    expect(generatorCoffretProposal(v).issues.join(' ')).toContain('Capacité insuffisante');
+    expect(generatorQuoteProposal(v).values?.lines.find(l => l.id === 'extra:terminal')).toBeDefined();
+  });
+  it('garde les largeurs et repères liés à l’article après changement d’ordre', () => {
+    const other = { ...accessory, id: 'other', designation: 'Autre accessoire', coffretRef: 'X2' };
+    const v = { ...withAccessory, budget: { ...withAccessory.budget!, extras: [other, accessory] }, coffret: { ...withAccessory.coffret!, rows: 3, devices: [...withAccessory.coffret!.devices, { key: 'extra:other', modules: 1, reference: 'Largeur autre' }] } };
+    expect(generatorCoffretProposal(v).values?.devices.find(d => d.id === 'X1')?.modules).toBe(2);
+    expect(generatorCoffretProposal(v).values?.devices.find(d => d.id === 'X2')?.modules).toBe(1);
+    const removed = { ...withAccessory, budget: { ...withAccessory.budget!, extras: [] } };
+    expect(generatorCoffretProposal(removed).issues.join(' ')).toContain('actualisez');
+    expect(generatorCoffretProposal({ ...removed, coffret: base.coffret }).values?.devices.some(d => d.id === 'X1')).toBe(false);
+  });
+  it('transfère l’accessoire comme copie indépendante sans changer le matériel source', () => {
+    const before = structuredClone(withAccessory); const p = generatorCoffretProposal(withAccessory);
+    setPendingCoffretDraft(p.values!); p.values!.devices.find(d => d.id === 'X1')!.modules = 9;
+    expect(takePendingCoffretDraft()?.devices.find(d => d.id === 'X1')?.modules).toBe(2);
+    expect(withAccessory).toEqual(before);
+  });
   it('reprend tous les appareils du schéma y compris les différentiels vides et les largeurs saisies', () => {
     const p = generatorCoffretProposal(base); expect(p.issues).toEqual([]); expect(p.values?.devices.map(d => d.id)).toEqual(['Q0','ID0','ID1','Q1','Q2']);
     expect(p.values?.devices.map(d => [d.row, d.start, d.modules])).toEqual([[1,1,2],[1,3,2],[1,5,2],[2,1,1],[2,2,1]]);

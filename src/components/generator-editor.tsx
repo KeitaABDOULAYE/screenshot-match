@@ -14,7 +14,7 @@ export function GeneratorEditor({ value: v, onChange, disabled }: { value: Gener
   const number = (label: string, value: number | null, change: (n: number | null) => void, step: string = 'any') => <Label className="block space-y-2"><span>{label}</span><Input aria-label={label} type="number" step={step} value={value ?? ''} onChange={e => change(e.target.value === '' ? null : Number(e.target.value))} /></Label>;
   const text = (label: string, value: string, change: (s: string) => void) => <Label className="block space-y-2"><span>{label}</span><Input aria-label={label} maxLength={120} value={value} onChange={e => change(e.target.value)} /></Label>;
   const select = (label: string, value: string, options: readonly string[], change: (s: string) => void) => <Label className="block space-y-2"><span>{label}</span><select aria-label={label} className="field-select" value={value} onChange={e => change(e.target.value)}>{options.map(s => <option key={s}>{s}</option>)}</select></Label>;
-  return <fieldset disabled={disabled} className="space-y-5">
+  return <fieldset disabled={disabled} className="min-w-0 space-y-5">
     <Panel><h2 className="mb-4 font-semibold">Caractéristiques de l’installation</h2><div className="grid gap-4 sm:grid-cols-2">
       {select('Type de bâtiment', v.building, ['Logement','Villa','Appartement','Bureau','Commerce','Atelier','Usine','Autre'], building => onChange({ ...v, building: building as GeneratorInput['building'] }))}
       {number('Surface totale (m²)', v.surface, surface => onChange({ ...v, surface }))}
