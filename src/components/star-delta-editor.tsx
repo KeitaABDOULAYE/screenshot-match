@@ -52,7 +52,7 @@ export function StarDeltaEditor({ values: v, update, wiring, onViewChange }: { v
               <text x={780} y={815}>KT1 : étoile {v.starTime === null ? 'à renseigner' : `${v.starTime} s`} · temps mort {v.deadTime === null ? 'à renseigner' : `${v.deadTime} s`}</text><text x={780} y={835}>KT1 doit ouvrir KM2 avant de commander KM3 · aucune animation des états</text>
               {v.mechanicalInterlock && <text x={780} y={855}>Verrouillage mécanique KM2/KM3 déclaré : à vérifier</text>}
             </>}
-            <text x={25} y={height - 47}>KM1 ligne · KM2 étoile · KM3 triangle · PE séparé du retour de commande · U2/V2/W2 ne sont pas des couleurs de câble</text><text x={25} y={height - 25}>Protections, réglages, compatibilité, sécurité et repères fabricant à vérifier · PDF : rapport sans dessin</text>
+            <text x={25} y={height - 47}>KM1 ligne · KM2 étoile · KM3 triangle · PE séparé du retour de commande · U2/V2/W2 ne sont pas des couleurs de câble</text><text x={25} y={height - 25}>Protections, réglages, compatibilité, sécurité et repères fabricant à vérifier · PDF : vue actuelle jointe au rapport</text>
           </svg>
         </TransformComponent></div>
       </>}</TransformWrapper>

@@ -40,5 +40,7 @@ use the editor.
 - Generator proposals use a pure calculation module behind a server function verifying the caller and `is_pro()`, with structured validated inputs; this prevents UI-only PRO gating and keeps missing technical data explicit.
 - Quiz questions live in Cloud with read-only public access; private quiz attempts are owner-scoped and scored by an insert trigger from ten distinct question IDs and choices, never a client score. Why: the growing bank stays outside bundles and personal results remain isolated and authoritative.
 
-- Course texts live in public.course_library with read-only published access, loaded one page or lesson at a time; existing lesson slugs stay stable. Why: the growing teaching catalog stays out of bundles without breaking saved links.
+- Course texts live in public.course_library with read-only published access, loaded one page or lesson at a time; existing lesson slugs stay stable. PRO previews stay in the public table and complete texts in course_content_pro with active-PRO RLS, read through an authenticated server function. Why: the growing teaching catalog stays out of bundles without breaking saved links.
 - Material references live in public.material_library with read-only published access and paginated database search; distinguish general families from exact manufacturer references. Why: growing content stays outside bundles and generic characteristics never silently become product specifications.
+
+- Optional Report.drawings stores self-contained SVG snapshots captured from the current editor on save/update; PDF validates and tiles these snapshots, and legacy reports without snapshots stay readable. Why: saved reports reproduce the view without changing historical inputs or fetching external media.

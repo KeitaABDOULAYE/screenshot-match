@@ -16,7 +16,7 @@ export const Route = createFileRoute('/formation/exercices')({
   validateSearch: z.object({ q: z.string().optional(), cat: z.string().optional(), niveau: z.string().optional(), page: z.number().optional() }),
   loaderDeps: ({ search }) => normalizeCourseFilters(search),
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(courseExercisesQuery(deps)),
-  head: () => seo('Exercices corrigés', 'Exercices gratuits des cours d’électricité : recherche, catégories, niveaux, corrections détaillées et limites pédagogiques.'),
+  head: () => seo('Exercices corrigés', 'Exercices gratuits et aperçus des exercices avancés PRO : recherche, catégories, niveaux et limites pédagogiques.'),
   component: Page, errorComponent: RouteError, notFoundComponent: RouteNotFound,
 });
 function Correction({ title, solution }: { title: string; solution: string[] }) {
@@ -43,8 +43,9 @@ function Page() {
     <p role="status" className="mb-4 text-sm text-muted-foreground">{data.total} cours trouvé(s) · exercices regroupés par cours</p>
     {!data.items.length && <Panel><p>Aucun cours sur cette page. Modifiez les filtres ou revenez à la première page.</p><Button className="mt-3" variant="outline" asChild><Link to="/formation/exercices" search={search}>Première page</Link></Button></Panel>}
     <div className="space-y-6">{data.items.map(course => <section key={course.slug} aria-label={`Exercices · ${course.title}`}><Panel>
-      <p className="text-xs font-semibold text-cyan-deep">{COURSE_CATEGORIES.find(c => c.id === course.category)?.label} · {course.level} · Gratuit</p>
+      <p className="text-xs font-semibold text-cyan-deep">{COURSE_CATEGORIES.find(c => c.id === course.category)?.label} · {course.level} · {course.access==='PRO'?'PRO · aperçu':'Gratuit'}</p>
       <h2 className="mt-2 text-lg font-bold">{course.title}</h2>
+      {course.access==='PRO'&&<p className="mt-3 text-sm">Exercices avancés réservés à PRO : ouvrez le cours pour vérifier votre accès. Le texte complet n’est pas transmis sur cette page publique.</p>}
       <ol className="mt-4 space-y-5">{course.exercises.map(e => <li key={e.title}><h3 className="font-semibold">{e.title}</h3><p className="mt-2 text-sm leading-relaxed">{e.statement}</p><Correction title={e.title} solution={e.solution} /></li>)}</ol>
       <details className="mt-4 rounded-lg border p-3"><summary className="cursor-pointer text-sm font-semibold">Limites et références · {course.title}</summary><ul className="mt-3 list-disc space-y-2 pl-5 text-sm">{[...course.limits,...course.references].map(line => <li key={line}>{line}</li>)}</ul></details>
       <div className="mt-4 flex flex-wrap gap-3"><Button variant="outline" asChild><Link to="/formation/cours/$slug" params={{slug:course.slug}}>Lire le cours</Link></Button><Button variant="outline" asChild><Link to="/formation/quiz" search={{theme:courseQuizTheme(course.slug) || undefined}}>Quiz du thème · 10 questions</Link></Button></div>

@@ -30,7 +30,7 @@ export function DriveEditor({ values: v, update, wiring, onViewChange }: { value
             {(v.connections.drivePE && v.connections.motorPE) && <circle cx={650} cy={95} r={3} fill={COLORS.PE} />}
             <text x={730} y={280} fontWeight="bold">COMMANDE NON CÂBLÉE</text><text x={730} y={310}>{v.commandMode === 'local' ? 'Clavier local déclaré' : v.commandMode === 'remote' ? 'Commande externe à étudier' : 'Mode à renseigner'}</text><text x={730} y={340}>Aucune borne ni pont supposé</text><text x={730} y={375}>STO / arrêt d’urgence non validés</text><text x={730} y={410}>Blindage et CEM selon notice</text><text x={730} y={445}>Bus continu : décharge à vérifier</text>
           </>}
-          <text x={25} y={height - 45}>PE indépendant · aucune liaison interne entrée-sortie · aucune commutation de démarrage en sortie</text><text x={25} y={height - 23}>Bornes pédagogiques à vérifier · protections, CEM, commande et sécurité à étudier · PDF : rapport sans dessin</text>
+          <text x={25} y={height - 45}>PE indépendant · aucune liaison interne entrée-sortie · aucune commutation de démarrage en sortie</text><text x={25} y={height - 23}>Bornes pédagogiques à vérifier · protections, CEM, commande et sécurité à étudier · PDF : vue actuelle jointe au rapport</text>
         </svg></TransformComponent></div></>}</TransformWrapper>
     </Panel>
     <Panel><h2 className="mb-3 font-semibold">Données déclarées du variateur et du moteur</h2><p className="mb-4 text-sm text-muted-foreground">Saisissez les valeurs assignées d’après vos notices. Le courant calculé du moteur n’est pas le courant réseau du variateur et ne suffit pas à sa sélection.</p><div className="grid gap-3 sm:grid-cols-2">

@@ -1,4 +1,5 @@
 import { CalcError, type CalcDef, type ReportBody } from './types';
+import { inspectSchemaLayout, schemaLayoutSteps, type SchemaLayout } from './schema-layout';
 
 export type Conductor = 'L1' | 'L2' | 'L3' | 'N' | 'PE';
 export interface SchemaCircuit {
@@ -11,7 +12,7 @@ export interface SchemaCircuit {
   neutralRequired?: boolean;
   drawingColumn?: number;
 }
-export interface SchemaPlacement { id: string; circuitId: string; label: string; x: string; y: string }
+export interface SchemaPlacement { id: string; circuitId: string; label: string; x: string; y: string; zoneId?: string }
 export interface SchemaFloor { name: string; width: string; depth: string; reference: string; points: SchemaPlacement[] }
 export interface SchemaDifferential { id: string; rating: string; sensitivity: string; type: string; reference: string }
 export interface SchemaValues {
@@ -21,6 +22,7 @@ export interface SchemaValues {
   terminalLabels?: Record<string, string>;
   terminalReference?: string;
   floor?: SchemaFloor;
+  layout?: SchemaLayout;
 }
 export const EMPTY_SCHEMA_FLOOR: SchemaFloor = { name: '', width: '', depth: '', reference: '', points: [] };
 /** Symbolic columns only, independent of all electrical connections. */
@@ -170,14 +172,15 @@ export function schemaReport(v: SchemaValues): ReportBody {
   const hasLabels = schedule.some(w => v.terminalLabels?.[w.from]?.trim() || v.terminalLabels?.[w.to]?.trim());
   const columns = schemaDrawingColumns(v);
   const floor = inspectSchemaFloor(v);
+  const layout = inspectSchemaLayout(v,floor.points);
   return {
     summary: [{ label: 'Départs représentés', value: String(v.circuits.length) }, { label: 'Groupes différentiels', value: String(t.groups.length) }, { label: 'Alimentation', value: v.system === 'mono' ? 'Monophasée · L1 + N + PE' : 'Triphasée · L1 + L2 + L3 + N + PE' }],
     checks: [{ label: 'Raccordements déclarés', status: t.issues.length ? 'warn' : 'info', detail: t.issues.join(' ') || 'Les conducteurs déclarés sont raccordés dans la représentation.' },
-      { label: 'Étude électrique', status: 'warn', detail: 'Calibres, sections, différentiel et régime de neutre à vérifier. Ce dessin ne valide ni la coordination ni la conformité.' }, ...(v.floor ? [{label:'Implantation déclarée',status:'warn' as const,detail:floor.issues.join(' ') || 'Positions déclarées, sans validation réglementaire ni métrés de câbles.'}] : [])],
-    steps: [{ title: 'Topologie des conducteurs', formula: 'Phase et N : arrivée → Q0 → différentiel affecté → départ → récepteur ; PE : borne de terre → récepteur', detail: 'Les bus de phase et de neutre en aval de chaque différentiel sont distincts. Aucune jonction N–PE n’est créée. Un croisement sans point de jonction ne représente pas une connexion. Décocher un raccordement retire la liaison correspondante.' }, ...(hasLabels ? schedule.map(w => ({ title: `Liaison ${w.id}`, formula: `${w.fromLabel} → ${w.toLabel}`, detail: `${w.documented ? 'Deux repères saisis, non vérifiés.' : 'Repérage incomplet : points logiques pour les valeurs absentes.'} Notice de repérage : ${v.terminalReference?.trim() || 'à renseigner'}. Aucun cheminement, serrage ou raccordement physique validé.` })) : []), ...(v.circuits.some(c => c.drawingColumn !== undefined) ? [{title:'Positions graphiques des départs',formula:v.circuits.map(c => `${c.id} : colonne ${columns[c.id]}`).join(' ; '),detail:'Colonnes symboliques, sans changement de groupe ni de connexion. Aucun métré physique.'}] : []), ...(v.floor ? [{title:'Implantation des récepteurs',formula:`Zone ${v.floor.name || 'à renseigner'} : ${v.floor.width || '?'} × ${v.floor.depth || '?'} m`,detail:`Source : ${v.floor.reference || 'à renseigner'}. ${floor.points.length} point(s) placé(s) sur ${v.floor.points.length}. Origine en haut à gauche ; X vers la droite, Y vers le bas. Aucun trajet de câble déduit.`}, ...floor.points.map(p => ({title:`Point ${p.id} · ${p.circuitId}`,formula:`X = ${p.x} m ; Y = ${p.y} m`,detail:`${p.label}. Association déclarée à un circuit, pas une liaison de câblage physique.`}))] : [])],
+      { label: 'Étude électrique', status: 'warn', detail: 'Calibres, sections, différentiel et régime de neutre à vérifier. Ce dessin ne valide ni la coordination ni la conformité.' }, ...(v.floor ? [{label:'Implantation déclarée',status:'warn' as const,detail:[...floor.issues,...layout.issues].join(' ') || 'Positions déclarées, sans validation réglementaire ni métrés de câbles.'}] : [])],
+    steps: [{ title: 'Topologie des conducteurs', formula: 'Phase et N : arrivée → Q0 → différentiel affecté → départ → récepteur ; PE : borne de terre → récepteur', detail: 'Les bus de phase et de neutre en aval de chaque différentiel sont distincts. Aucune jonction N–PE n’est créée. Un croisement sans point de jonction ne représente pas une connexion. Décocher un raccordement retire la liaison correspondante.' }, ...(hasLabels ? schedule.map(w => ({ title: `Liaison ${w.id}`, formula: `${w.fromLabel} → ${w.toLabel}`, detail: `${w.documented ? 'Deux repères saisis, non vérifiés.' : 'Repérage incomplet : points logiques pour les valeurs absentes.'} Notice de repérage : ${v.terminalReference?.trim() || 'à renseigner'}. Aucun cheminement, serrage ou raccordement physique validé.` })) : []), ...(v.circuits.some(c => c.drawingColumn !== undefined) ? [{title:'Positions graphiques des départs',formula:v.circuits.map(c => `${c.id} : colonne ${columns[c.id]}`).join(' ; '),detail:'Colonnes symboliques, sans changement de groupe ni de connexion. Aucun métré physique.'}] : []), ...(v.floor ? [{title:'Implantation des récepteurs',formula:`Zone ${v.floor.name || 'à renseigner'} : ${v.floor.width || '?'} × ${v.floor.depth || '?'} m`,detail:`Source : ${v.floor.reference || 'à renseigner'}. ${floor.points.length} point(s) placé(s) sur ${v.floor.points.length}. Origine en haut à gauche ; X vers la droite, Y vers le bas. Aucun trajet de câble déduit.`}, ...floor.points.map(p => ({title:`Point ${p.id} · ${p.circuitId}`,formula:`X = ${p.x} m ; Y = ${p.y} m`,detail:`${p.label}. Association déclarée à un circuit, pas une liaison de câblage physique.`}))] : []), ...schemaLayoutSteps(v,floor.points)],
     table: { head: ['Repère / différentiel', 'Circuit / équipement', 'Conducteurs actifs', 'Calibre', 'Section', 'Référence'], rows: v.circuits.map(c => [`${c.id} / ${c.differentialId ?? 'ID0'}`, `${c.name}${c.equipment ? ` / ${c.equipment}` : ''}`, [...schemaCircuitPhases(c), ...(schemaCircuitNeutral(c) ? ['N'] : [])].join(' + '), `${c.rating} A`, `${c.section} mm²`, c.reference || 'À renseigner']) },
     hypotheses: ['Architecture représentée avec neutre et PE séparés ; PEN et régimes nécessitant un autre raccordement non modélisés.', 'Q0 et les différentiels coupent les conducteurs actifs ; départs en 1P+N, 3P ou 3P+N suivant déclaration. En triphasé, les trois phases sont raccordées ou retirées ensemble. Neutre non dimensionné, charges déséquilibrées et harmoniques à étudier.', ...t.groups.map(g => `Différentiel ${g.id} : ${g.rating} A, ${g.sensitivity} mA, type ${g.type} ; notice : ${g.reference || 'à renseigner'}. Choix de l’utilisateur, sans recommandation automatique.`)],
-    limits: ['Schéma pédagogique de distribution : pas un plan d’exécution ni une certification.', 'Les symboles sont simplifiés ; aucune conformité à un catalogue de symboles normalisés n’est revendiquée.', 'Implantation limitée à une zone rectangulaire et des positions déclarées ; murs, obstacles, cheminements et câblage physique non modélisés. Édition libre de composants à traiter dans un lot ultérieur.'],
+    limits: ['Schéma pédagogique de distribution : pas un plan d’exécution ni une certification.', 'Les symboles sont simplifiés ; aucune conformité à un catalogue de symboles normalisés n’est revendiquée.', 'Implantation horizontale déclarée : zones rectangulaires, murs sans épaisseur ni ouvertures et cheminements géométriques. Hauteurs, obstacles, passages et câblage physique à valider ; aucune longueur de câble réelle déduite.'],
     references: [v.reference || 'Notices et référentiel du projet à renseigner par l’utilisateur.'],
   };
 }

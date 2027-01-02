@@ -1,0 +1,1427 @@
+[
+  {
+    "id": "q081",
+    "question": "En série, deux résistances de 6 Ω et 9 Ω ont une résistance totale de :",
+    "choices": [
+      "15 Ω",
+      "3 Ω",
+      "54 Ω",
+      "1,5 Ω"
+    ],
+    "answer": 0,
+    "why": "En série, les résistances s’additionnent : 6 + 9 = 15 Ω.",
+    "level": "intermediaire",
+    "kind": "QCM",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q082",
+    "question": "En parallèle, deux résistances de 12 Ω et 6 Ω ont une résistance équivalente de :",
+    "choices": [
+      "18 Ω",
+      "4 Ω",
+      "2 Ω",
+      "8 Ω"
+    ],
+    "answer": 1,
+    "why": "1/R = 1/12 + 1/6 = 3/12 ; R = 4 Ω.",
+    "level": "intermediaire",
+    "kind": "QCM",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q083",
+    "question": "En continu, pour U = 48 V et I = 3 A, P vaut :",
+    "choices": [
+      "16 W",
+      "144 W",
+      "51 W",
+      "45 W"
+    ],
+    "answer": 1,
+    "why": "P = U I = 48 × 3 = 144 W dans cet exemple continu.",
+    "level": "intermediaire",
+    "kind": "QCM",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q084",
+    "question": "Un appareil de 1,5 kW fonctionne 4 h à puissance constante. Son énergie est :",
+    "choices": [
+      "6 kWh",
+      "0,375 kWh",
+      "5,5 kWh",
+      "6 kW"
+    ],
+    "answer": 0,
+    "why": "E = P t = 1,5 × 4 = 6 kWh. La puissance et l’énergie ont des unités différentes.",
+    "level": "intermediaire",
+    "kind": "QCM",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q085",
+    "question": "À un nœud, 5 A arrivent ; 2 A repartent par une branche. Le courant de l’autre branche est :",
+    "choices": [
+      "7 A",
+      "10 A",
+      "3 A",
+      "2,5 A"
+    ],
+    "answer": 2,
+    "why": "Conservation des courants : 5 = 2 + I, donc I = 3 A.",
+    "level": "intermediaire",
+    "kind": "QCM",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q086",
+    "question": "En régime sinusoïdal, une puissance active de 900 W et apparente de 1 000 VA donnent cos φ = :",
+    "choices": [
+      "0,9",
+      "1,1",
+      "100",
+      "0,1"
+    ],
+    "answer": 0,
+    "why": "cos φ = P/S = 900/1000 = 0,9. Hors régime sinusoïdal, distinguer facteur de puissance et cos φ.",
+    "level": "intermediaire",
+    "kind": "QCM",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q087",
+    "question": "Une fréquence de 50 Hz correspond à une période de :",
+    "choices": [
+      "50 s",
+      "0,02 s",
+      "2 s",
+      "0,5 s"
+    ],
+    "answer": 1,
+    "why": "T = 1/f = 1/50 = 0,02 s = 20 ms.",
+    "level": "intermediaire",
+    "kind": "QCM",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q088",
+    "question": "Pour une sinusoïde de tension efficace 100 V, l’amplitude vaut environ :",
+    "choices": [
+      "100 V",
+      "70,7 V",
+      "141,4 V",
+      "200 V"
+    ],
+    "answer": 2,
+    "why": "Amplitude = √2 × valeur efficace ≈ 141,4 V, pour une sinusoïde.",
+    "level": "intermediaire",
+    "kind": "QCM",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q089",
+    "question": "En continu, une résistance de 10 Ω parcourue par 2 A dissipe :",
+    "choices": [
+      "20 W",
+      "40 W",
+      "5 W",
+      "400 W"
+    ],
+    "answer": 1,
+    "why": "P = R I² = 10 × 2² = 40 W dans ce modèle.",
+    "level": "intermediaire",
+    "kind": "QCM",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q090",
+    "question": "Sur un réseau triphasé équilibré, la puissance apparente pour U = 400 V et I = 10 A vaut environ :",
+    "choices": [
+      "4 000 VA",
+      "2 309 VA",
+      "6 928 VA",
+      "12 000 VA"
+    ],
+    "answer": 2,
+    "why": "S = √3 U I ≈ 1,732 × 400 × 10 = 6 928 VA.",
+    "level": "intermediaire",
+    "kind": "QCM",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q091",
+    "question": "Les blocs du dessin sont en série. Quelle résistance équivalente obtient-on ?",
+    "choices": [
+      "30 Ω",
+      "10 Ω",
+      "6,67 Ω",
+      "200 Ω"
+    ],
+    "answer": 0,
+    "why": "Les deux blocs sont déclarés en série ; Req = R1 + R2 = 30 Ω.",
+    "level": "avance",
+    "kind": "Lecture graphique",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": {
+      "caption": "Diagramme pédagogique fonctionnel, non normalisé",
+      "nodes": [
+        {
+          "id": "0",
+          "label": "R1 = 10 Ω",
+          "x": 130,
+          "y": 100
+        },
+        {
+          "id": "1",
+          "label": "R2 = 20 Ω",
+          "x": 400,
+          "y": 100
+        }
+      ],
+      "edges": [
+        {
+          "fromId": "0",
+          "toId": "1",
+          "label": "série"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q092",
+    "question": "Le dessin indique deux branches parallèles de 10 Ω. Leur résistance équivalente vaut :",
+    "choices": [
+      "20 Ω",
+      "5 Ω",
+      "10 Ω",
+      "100 Ω"
+    ],
+    "answer": 1,
+    "why": "Deux résistances identiques en parallèle donnent R/2 = 5 Ω.",
+    "level": "avance",
+    "kind": "Lecture graphique",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": {
+      "caption": "Diagramme pédagogique fonctionnel, non normalisé",
+      "nodes": [
+        {
+          "id": "0",
+          "label": "Nœud A",
+          "x": 50,
+          "y": 110
+        },
+        {
+          "id": "1",
+          "label": "R1 = 10 Ω",
+          "x": 260,
+          "y": 50
+        },
+        {
+          "id": "2",
+          "label": "R2 = 10 Ω",
+          "x": 260,
+          "y": 170
+        },
+        {
+          "id": "3",
+          "label": "Nœud B",
+          "x": 510,
+          "y": 110
+        }
+      ],
+      "edges": [
+        {
+          "fromId": "0",
+          "toId": "1",
+          "label": ""
+        },
+        {
+          "fromId": "1",
+          "toId": "3",
+          "label": ""
+        },
+        {
+          "fromId": "0",
+          "toId": "2",
+          "label": ""
+        },
+        {
+          "fromId": "2",
+          "toId": "3",
+          "label": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "q093",
+    "question": "Selon les flèches déclarées, 7 A arrivent et 3 A repartent. I vaut :",
+    "choices": [
+      "10 A",
+      "4 A",
+      "21 A",
+      "0 A"
+    ],
+    "answer": 1,
+    "why": "La conservation des courants donne 7 = 3 + I, donc I = 4 A.",
+    "level": "avance",
+    "kind": "Lecture graphique",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": {
+      "caption": "Diagramme pédagogique fonctionnel, non normalisé",
+      "nodes": [
+        {
+          "id": "0",
+          "label": "7 A entrant",
+          "x": 100,
+          "y": 100
+        },
+        {
+          "id": "1",
+          "label": "Nœud",
+          "x": 280,
+          "y": 100
+        },
+        {
+          "id": "2",
+          "label": "3 A sortant",
+          "x": 470,
+          "y": 50
+        },
+        {
+          "id": "3",
+          "label": "I sortant",
+          "x": 470,
+          "y": 170
+        }
+      ],
+      "edges": [
+        {
+          "fromId": "0",
+          "toId": "1",
+          "label": "7 A"
+        },
+        {
+          "fromId": "1",
+          "toId": "2",
+          "label": "3 A"
+        },
+        {
+          "fromId": "1",
+          "toId": "3",
+          "label": "I"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q094",
+    "question": "Le dessin décrit un circuit continu fictif 24 V / 12 Ω. Quel courant calcule-t-on ?",
+    "choices": [
+      "0,5 A",
+      "12 A",
+      "2 A",
+      "288 A"
+    ],
+    "answer": 2,
+    "why": "Le circuit fictif déclaré applique I = U/R = 24/12 = 2 A ; aucun câblage de chantier n’est proposé.",
+    "level": "avance",
+    "kind": "Lecture graphique",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": {
+      "caption": "Diagramme pédagogique fonctionnel, non normalisé",
+      "nodes": [
+        {
+          "id": "0",
+          "label": "Source 24 V CC",
+          "x": 120,
+          "y": 100
+        },
+        {
+          "id": "1",
+          "label": "Charge 12 Ω",
+          "x": 410,
+          "y": 100
+        }
+      ],
+      "edges": [
+        {
+          "fromId": "0",
+          "toId": "1",
+          "label": "circuit fictif"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q095",
+    "question": "Sur le parcours déclaré, les chutes sont 2 V et 3 V. La somme vaut :",
+    "choices": [
+      "1 V",
+      "5 V",
+      "6 V",
+      "2,5 V"
+    ],
+    "answer": 1,
+    "why": "Sur le même parcours et la même référence, ΔU totale = 2 + 3 = 5 V ; pas de limite réglementaire présumée.",
+    "level": "avance",
+    "kind": "Lecture graphique",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": {
+      "caption": "Diagramme pédagogique fonctionnel, non normalisé",
+      "nodes": [
+        {
+          "id": "0",
+          "label": "Origine",
+          "x": 70,
+          "y": 100
+        },
+        {
+          "id": "1",
+          "label": "Tronçon A",
+          "x": 270,
+          "y": 100
+        },
+        {
+          "id": "2",
+          "label": "Récepteur",
+          "x": 470,
+          "y": 100
+        }
+      ],
+      "edges": [
+        {
+          "fromId": "0",
+          "toId": "1",
+          "label": "ΔU = 2 V"
+        },
+        {
+          "fromId": "1",
+          "toId": "2",
+          "label": "ΔU = 3 V"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q096",
+    "question": "Le dessin distingue N et PE. Quelle liaison ne doit pas être ajoutée dans cette architecture séparée ?",
+    "choices": [
+      "Bus N vers borne N",
+      "Bus PE vers masse",
+      "Pont N–PE aval",
+      "Les deux liaisons dessinées"
+    ],
+    "answer": 2,
+    "why": "Dans cette architecture à N et PE séparés, ne pas ajouter de pont aval N–PE. Le schéma réel doit être étudié.",
+    "level": "avance",
+    "kind": "Lecture graphique",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": {
+      "caption": "Diagramme pédagogique fonctionnel, non normalisé",
+      "nodes": [
+        {
+          "id": "0",
+          "label": "Bus N",
+          "x": 120,
+          "y": 55
+        },
+        {
+          "id": "1",
+          "label": "Borne N charge",
+          "x": 450,
+          "y": 55
+        },
+        {
+          "id": "2",
+          "label": "Bus PE",
+          "x": 120,
+          "y": 165
+        },
+        {
+          "id": "3",
+          "label": "Masse charge",
+          "x": 450,
+          "y": 165
+        }
+      ],
+      "edges": [
+        {
+          "fromId": "0",
+          "toId": "1",
+          "label": "N"
+        },
+        {
+          "fromId": "2",
+          "toId": "3",
+          "label": "PE"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q097",
+    "question": "Les puissances par phase figurent dans le dessin. Quelle phase porte le plus de puissance ?",
+    "choices": [
+      "L1",
+      "L2",
+      "L3",
+      "Toutes égales"
+    ],
+    "answer": 1,
+    "why": "L2 porte 5 kW, contre 2 et 3 kW. La répartition nécessite une étude des courants et facteurs de puissance.",
+    "level": "avance",
+    "kind": "Lecture graphique",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": {
+      "caption": "Diagramme pédagogique fonctionnel, non normalisé",
+      "nodes": [
+        {
+          "id": "0",
+          "label": "L1 : 2 kW",
+          "x": 100,
+          "y": 100
+        },
+        {
+          "id": "1",
+          "label": "L2 : 5 kW",
+          "x": 280,
+          "y": 100
+        },
+        {
+          "id": "2",
+          "label": "L3 : 3 kW",
+          "x": 470,
+          "y": 100
+        }
+      ],
+      "edges": []
+    }
+  },
+  {
+    "id": "q098",
+    "question": "Quel bloc correspond à la conversion de puissance du variateur ?",
+    "choices": [
+      "Le réseau",
+      "Le variateur",
+      "Le moteur",
+      "Un pont direct réseau–moteur"
+    ],
+    "answer": 1,
+    "why": "Le variateur reçoit le réseau et fournit une sortie synthétisée. Il ne faut pas déduire une liaison interne traversante.",
+    "level": "avance",
+    "kind": "Lecture graphique",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": {
+      "caption": "Diagramme pédagogique fonctionnel, non normalisé",
+      "nodes": [
+        {
+          "id": "0",
+          "label": "Réseau",
+          "x": 70,
+          "y": 100
+        },
+        {
+          "id": "1",
+          "label": "Variateur",
+          "x": 280,
+          "y": 100
+        },
+        {
+          "id": "2",
+          "label": "Moteur",
+          "x": 490,
+          "y": 100
+        }
+      ],
+      "edges": [
+        {
+          "fromId": "0",
+          "toId": "1",
+          "label": "entrée"
+        },
+        {
+          "fromId": "1",
+          "toId": "2",
+          "label": "sortie synthétisée"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q099",
+    "question": "Le dessin présente deux branches de puissance mutuellement exclusives. Quelle interprétation est correcte ?",
+    "choices": [
+      "Alimenter les deux simultanément",
+      "Étudier des verrouillages pour exclure les deux états",
+      "Supprimer le PE",
+      "Relier les sorties sans étude"
+    ],
+    "answer": 1,
+    "why": "Les deux sens exigent une étude des verrouillages et transitions. Le diagramme fonctionnel ne démontre pas la sécurité machine.",
+    "level": "avance",
+    "kind": "Lecture graphique",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": {
+      "caption": "Diagramme pédagogique fonctionnel, non normalisé",
+      "nodes": [
+        {
+          "id": "0",
+          "label": "Alimentation",
+          "x": 80,
+          "y": 110
+        },
+        {
+          "id": "1",
+          "label": "KM avant",
+          "x": 290,
+          "y": 50
+        },
+        {
+          "id": "2",
+          "label": "KM arrière",
+          "x": 290,
+          "y": 170
+        },
+        {
+          "id": "3",
+          "label": "Moteur",
+          "x": 500,
+          "y": 110
+        }
+      ],
+      "edges": [
+        {
+          "fromId": "0",
+          "toId": "1",
+          "label": ""
+        },
+        {
+          "fromId": "0",
+          "toId": "2",
+          "label": ""
+        },
+        {
+          "fromId": "1",
+          "toId": "3",
+          "label": "avant"
+        },
+        {
+          "fromId": "2",
+          "toId": "3",
+          "label": "arrière"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q100",
+    "question": "Le plan fonctionnel donne deux points distants de 3 m en X et 4 m en Y. La distance directe horizontale est :",
+    "choices": [
+      "7 m",
+      "5 m",
+      "12 m",
+      "1 m"
+    ],
+    "answer": 1,
+    "why": "√(3² + 4²) = 5 m ; ce n’est pas une longueur de câble réelle, car hauteurs et cheminement ne sont pas donnés.",
+    "level": "avance",
+    "kind": "Lecture graphique",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": null,
+    "diagram": {
+      "caption": "Diagramme pédagogique fonctionnel, non normalisé",
+      "nodes": [
+        {
+          "id": "0",
+          "label": "P1 : (1 ; 1) m",
+          "x": 120,
+          "y": 60
+        },
+        {
+          "id": "1",
+          "label": "P2 : (4 ; 5) m",
+          "x": 450,
+          "y": 170
+        }
+      ],
+      "edges": [
+        {
+          "fromId": "0",
+          "toId": "1",
+          "label": "ΔX = 3 m ; ΔY = 4 m"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q101",
+    "question": "Quelles expressions sont des puissances actives en continu ?",
+    "choices": [
+      "U × I",
+      "R × I²",
+      "I / U",
+      "U² / R"
+    ],
+    "answer": 0,
+    "why": "P = UI = RI² = U²/R pour une résistance ohmique dans le modèle continu.",
+    "level": "professionnel",
+    "kind": "Réponses multiples",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": 11,
+    "diagram": null
+  },
+  {
+    "id": "q102",
+    "question": "Quelles unités désignent une énergie ?",
+    "choices": [
+      "kWh",
+      "J",
+      "W",
+      "VA"
+    ],
+    "answer": 0,
+    "why": "kWh et joule sont des unités d’énergie ; W et VA décrivent des puissances.",
+    "level": "professionnel",
+    "kind": "Réponses multiples",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": 3,
+    "diagram": null
+  },
+  {
+    "id": "q103",
+    "question": "Quelles informations sont nécessaires pour interpréter une mesure ?",
+    "choices": [
+      "Point mesuré",
+      "Unité et gamme",
+      "Conditions de fonctionnement",
+      "Couleur de l’écran uniquement"
+    ],
+    "answer": 0,
+    "why": "Point, unité/gamme et conditions donnent le contexte ; la couleur de l’écran ne suffit pas.",
+    "level": "professionnel",
+    "kind": "Réponses multiples",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": 7,
+    "diagram": null
+  },
+  {
+    "id": "q104",
+    "question": "Quelles grandeurs interviennent dans le courant triphasé à partir de P utile moteur ?",
+    "choices": [
+      "Tension entre phases",
+      "Rendement",
+      "Facteur de puissance sinusoïdal",
+      "Couleur de l’enveloppe"
+    ],
+    "answer": 0,
+    "why": "I = P utile/(√3 U η cos φ) dans le régime équilibré étudié.",
+    "level": "professionnel",
+    "kind": "Réponses multiples",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": 7,
+    "diagram": null
+  },
+  {
+    "id": "q105",
+    "question": "Quelles affirmations distinguent correctement N et PE ?",
+    "choices": [
+      "N a une fonction de conducteur actif",
+      "PE a une fonction de protection",
+      "N et PE sont toujours interchangeables",
+      "PEN combine deux fonctions dans certaines architectures"
+    ],
+    "answer": 0,
+    "why": "N et PE remplissent des fonctions distinctes ; PEN les combine sous conditions propres à l’architecture.",
+    "level": "professionnel",
+    "kind": "Réponses multiples",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": 11,
+    "diagram": null
+  },
+  {
+    "id": "q106",
+    "question": "Quelles données doivent être conservées avec une formule ?",
+    "choices": [
+      "Hypothèses",
+      "Unités",
+      "Limites du modèle",
+      "Une conclusion de conformité automatique"
+    ],
+    "answer": 0,
+    "why": "Hypothèses, unités et limites rendent le résultat traçable ; une formule isolée ne certifie pas une installation.",
+    "level": "professionnel",
+    "kind": "Réponses multiples",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": 7,
+    "diagram": null
+  },
+  {
+    "id": "q107",
+    "question": "Quelles relations concernent un régime sinusoïdal équilibré ?",
+    "choices": [
+      "S = √3 U I en triphasé",
+      "P = S cos φ",
+      "T = 1/f",
+      "P = S dans tous les cas"
+    ],
+    "answer": 0,
+    "why": "Les trois premières sont cohérentes dans leurs domaines. P = S seulement si le facteur considéré vaut 1.",
+    "level": "professionnel",
+    "kind": "Réponses multiples",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": 7,
+    "diagram": null
+  },
+  {
+    "id": "q108",
+    "question": "Quelles conséquences résultent de deux résistances égales en parallèle dans le modèle idéal ?",
+    "choices": [
+      "Résistance équivalente divisée par deux",
+      "Même tension aux deux branches",
+      "Courants égaux dans les branches",
+      "Résistance totale doublée"
+    ],
+    "answer": 0,
+    "why": "Deux résistances identiques en parallèle ont R/2, la même tension et des courants égaux.",
+    "level": "professionnel",
+    "kind": "Réponses multiples",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": 7,
+    "diagram": null
+  },
+  {
+    "id": "q109",
+    "question": "Quelles démarches sont adaptées lorsque des données techniques manquent ?",
+    "choices": [
+      "Signaler les données absentes",
+      "Consulter la notice exacte",
+      "Inventer une valeur probable",
+      "Limiter explicitement la conclusion"
+    ],
+    "answer": 0,
+    "why": "Signaler, chercher les notices et limiter la conclusion ; ne pas inventer de valeur.",
+    "level": "professionnel",
+    "kind": "Réponses multiples",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": 11,
+    "diagram": null
+  },
+  {
+    "id": "q110",
+    "question": "Quelles valeurs caractérisent une sinusoïde ?",
+    "choices": [
+      "Fréquence",
+      "Amplitude",
+      "Valeur efficace",
+      "Une fréquence toujours égale à 50 Hz"
+    ],
+    "answer": 0,
+    "why": "Fréquence, amplitude et valeur efficace caractérisent la sinusoïde ; 50 Hz n’est pas universel.",
+    "level": "professionnel",
+    "kind": "Réponses multiples",
+    "resource": "grandeurs-loi-ohm",
+    "theme": "bases",
+    "answer_mask": 7,
+    "diagram": null
+  },
+  {
+    "id": "q111",
+    "question": "Un contacteur sert principalement à :",
+    "choices": [
+      "Commander un circuit par ses contacts",
+      "Mesurer la terre",
+      "Produire une tension stable",
+      "Définir à lui seul la protection complète"
+    ],
+    "answer": 0,
+    "why": "Le contacteur commande un circuit ; la protection complète requiert d’autres fonctions et une étude.",
+    "level": "debutant",
+    "kind": "QCM",
+    "resource": "moteur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q112",
+    "question": "Un relais thermique surveille principalement :",
+    "choices": [
+      "Les surcharges dans son domaine",
+      "Toutes les surtensions",
+      "La qualité du neutre",
+      "La foudre directe"
+    ],
+    "answer": 0,
+    "why": "Le relais thermique intervient contre les surcharges selon ses caractéristiques ; il ne remplace pas la protection contre les courts-circuits.",
+    "level": "debutant",
+    "kind": "QCM",
+    "resource": "moteur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q113",
+    "question": "Une bobine assignée à 24 V CC doit être vérifiée à partir de :",
+    "choices": [
+      "Sa notice et la source de commande",
+      "La puissance moteur seule",
+      "La couleur des fils",
+      "Le calibre général seul"
+    ],
+    "answer": 0,
+    "why": "Tension, nature CC/CA et tolérances de la bobine et de la source sont à vérifier dans les notices.",
+    "level": "debutant",
+    "kind": "QCM",
+    "resource": "moteur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q114",
+    "question": "Un contact NO est décrit par rapport à :",
+    "choices": [
+      "Un état de référence défini",
+      "Toute tension présente",
+      "La position du câble",
+      "La vitesse du moteur"
+    ],
+    "answer": 0,
+    "why": "NO signifie ouvert dans l’état de référence de l’appareil ; les conditions exactes doivent être documentées.",
+    "level": "debutant",
+    "kind": "QCM",
+    "resource": "moteur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q115",
+    "question": "Le maintien d’un contacteur classique utilise généralement :",
+    "choices": [
+      "Un contact auxiliaire NO",
+      "Le PE comme retour",
+      "Un pont du relais thermique",
+      "Une suppression du bouton arrêt"
+    ],
+    "answer": 0,
+    "why": "Un contact auxiliaire NO assure classiquement le maintien. La sécurité et les circuits réels restent à étudier.",
+    "level": "debutant",
+    "kind": "QCM",
+    "resource": "moteur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q116",
+    "question": "La plaque moteur fournit notamment :",
+    "choices": [
+      "Tension et couplage assignés",
+      "La longueur de tous les câbles",
+      "Le prix du chantier",
+      "Toutes les protections déjà validées"
+    ],
+    "answer": 0,
+    "why": "Tension et couplage figurent parmi les caractéristiques de plaque ; ils ne suffisent pas à une étude complète.",
+    "level": "debutant",
+    "kind": "QCM",
+    "resource": "moteur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q117",
+    "question": "Pour une inversion de sens triphasée, le principe est :",
+    "choices": [
+      "Permuter deux phases",
+      "Échanger N et PE",
+      "Relier l’étoile à la terre",
+      "Doubler toujours la tension"
+    ],
+    "answer": 0,
+    "why": "La permutation de deux phases change l’ordre des phases ; l’arrêt et les verrouillages doivent être étudiés.",
+    "level": "debutant",
+    "kind": "QCM",
+    "resource": "moteur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q118",
+    "question": "Un variateur modifie notamment :",
+    "choices": [
+      "La fréquence et la tension de sortie selon sa commande",
+      "La couleur du cuivre",
+      "Le rôle de PE en neutre",
+      "La norme applicable automatiquement"
+    ],
+    "answer": 0,
+    "why": "La commande du variateur détermine sa sortie ; les paramètres et la compatibilité doivent être documentés.",
+    "level": "debutant",
+    "kind": "QCM",
+    "resource": "moteur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q119",
+    "question": "Un fusible aM nécessite généralement :",
+    "choices": [
+      "Une protection de surcharge complémentaire étudiée",
+      "Aucun autre contrôle",
+      "Un remplacement par un pont",
+      "Une confusion avec gG"
+    ],
+    "answer": 0,
+    "why": "aM couvre une fonction de protection dans son domaine ; la surcharge moteur requiert une étude complémentaire.",
+    "level": "debutant",
+    "kind": "QCM",
+    "resource": "moteur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q120",
+    "question": "En maintenance, une anomalie doit être :",
+    "choices": [
+      "Documentée avant conclusion",
+      "Effacée sans investigation",
+      "Contournée par shunt",
+      "Considérée comme une certification"
+    ],
+    "answer": 0,
+    "why": "Relever symptômes et mesures, puis étudier les causes, sans contourner une protection.",
+    "level": "debutant",
+    "kind": "QCM",
+    "resource": "moteur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q121",
+    "question": "Une association moteur-variateur n’a que la puissance en kW connue. Peut-on la valider ?",
+    "choices": [
+      "Non, autres caractéristiques nécessaires",
+      "Oui sans notice",
+      "Oui si couleur identique",
+      "Oui si câble court"
+    ],
+    "answer": 0,
+    "why": "Courant, tension, couplage, surcharge, déclassements, CEM et aptitude moteur restent à examiner.",
+    "level": "avance",
+    "kind": "QCM",
+    "resource": "variateur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q122",
+    "question": "Le courant calculé à pleine charge moteur permet-il de déduire son courant de démarrage ?",
+    "choices": [
+      "Non",
+      "Oui il est identique",
+      "Oui toujours × 2",
+      "Oui toujours × 7"
+    ],
+    "answer": 0,
+    "why": "Le démarrage dépend du moteur, de la charge et du mode ; aucun multiplicateur universel ne doit être supposé.",
+    "level": "avance",
+    "kind": "QCM",
+    "resource": "variateur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q123",
+    "question": "Une commande externe variateur peut être dessinée sans notice de bornes si :",
+    "choices": [
+      "Jamais sur cette seule base",
+      "On choisit un commun arbitraire",
+      "On utilise PE comme commun",
+      "On copie tout autre variateur"
+    ],
+    "answer": 0,
+    "why": "Notices exactes, logique source/puits et alimentations sont nécessaires ; aucun pont ou commun ne doit être inventé.",
+    "level": "avance",
+    "kind": "QCM",
+    "resource": "variateur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q124",
+    "question": "Une fonction STO est-elle une preuve de consignation complète de la machine ?",
+    "choices": [
+      "Non",
+      "Oui elle coupe toutes les énergies",
+      "Oui elle mesure la terre",
+      "Oui elle décharge tout bus instantanément"
+    ],
+    "answer": 0,
+    "why": "STO et consignation ne sont pas interchangeables ; autres énergies et conditions de sécurité exigent l’étude applicable.",
+    "level": "avance",
+    "kind": "QCM",
+    "resource": "variateur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q125",
+    "question": "Un temps mort nul entre étoile et triangle est déclaré. Que faire ?",
+    "choices": [
+      "Signaler et étudier une transition compatible",
+      "Le valider automatiquement",
+      "Alimenter étoile et triangle ensemble",
+      "Relier le point étoile à N"
+    ],
+    "answer": 0,
+    "why": "Le modèle de transition ouverte exige un temps mort positif documenté ; les conditions constructeur sont à vérifier.",
+    "level": "avance",
+    "kind": "QCM",
+    "resource": "variateur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q126",
+    "question": "Une référence de contacteur est choisie seulement à partir de son courant thermique. Est-ce suffisant pour un moteur ?",
+    "choices": [
+      "Non, catégorie d’emploi et contraintes à vérifier",
+      "Oui toujours",
+      "Oui si bornes nombreuses",
+      "Oui sans tension"
+    ],
+    "answer": 0,
+    "why": "Le courant thermique ne remplace pas les caractéristiques de catégorie d’emploi, tension, cadence et environnement.",
+    "level": "avance",
+    "kind": "QCM",
+    "resource": "variateur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q127",
+    "question": "Deux verrouillages électriques sont présents. Cela certifie-t-il la sécurité machine ?",
+    "choices": [
+      "Non",
+      "Oui sans essais",
+      "Oui sans mécanique",
+      "Oui avec n’importe quels contacts"
+    ],
+    "answer": 0,
+    "why": "Les fonctions de sécurité exigent une étude, des données et des vérifications dédiées.",
+    "level": "avance",
+    "kind": "QCM",
+    "resource": "variateur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q128",
+    "question": "Un moteur déclenche son relais thermique après modification de charge. La première conclusion correcte est :",
+    "choices": [
+      "Étudier les causes avec données et mesures",
+      "Augmenter arbitrairement le réglage",
+      "Shunter le relais",
+      "Supprimer le PE"
+    ],
+    "answer": 0,
+    "why": "Charge, réglages documentés, température et alimentation doivent être examinés sans contourner la protection.",
+    "level": "avance",
+    "kind": "QCM",
+    "resource": "variateur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q129",
+    "question": "Le blindage d’un câble variateur remplace-t-il automatiquement le PE ?",
+    "choices": [
+      "Non",
+      "Oui toujours",
+      "Oui si métallique",
+      "Oui si moteur faible"
+    ],
+    "answer": 0,
+    "why": "Blindage et PE ont des fonctions différentes ; CEM et protection des personnes doivent être étudiées séparément.",
+    "level": "avance",
+    "kind": "QCM",
+    "resource": "variateur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q130",
+    "question": "Un contact NO logique dans un programme indique-t-il la tension réelle d’une borne ?",
+    "choices": [
+      "Non, distinguer logique et câblage",
+      "Oui toujours",
+      "Oui si la sortie est verte",
+      "Oui sans affectation"
+    ],
+    "answer": 0,
+    "why": "Une variable logique ne démontre pas l’état électrique ; affectations, capteurs et mesures doivent être documentés.",
+    "level": "avance",
+    "kind": "QCM",
+    "resource": "variateur",
+    "theme": "industrie",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q131",
+    "question": "Ib = 25 A, In = 20 A et Iz = 32 A. Quel contrôle échoue ?",
+    "choices": [
+      "Ib ≤ In",
+      "In ≤ Iz",
+      "Tous satisfaits",
+      "La somme des calibres"
+    ],
+    "answer": 0,
+    "why": "25 ≤ 20 est faux ; le premier contrôle de surcharge échoue. Aucun réglage arbitraire n’est proposé.",
+    "level": "professionnel",
+    "kind": "QCM",
+    "resource": "normes",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q132",
+    "question": "Ib = 16 A, In = 20 A et Iz = 18 A. Quel contrôle échoue ?",
+    "choices": [
+      "In ≤ Iz",
+      "Ib ≤ In",
+      "Aucun",
+      "Le nombre de phases"
+    ],
+    "answer": 0,
+    "why": "20 ≤ 18 est faux : la protection proposée dépasse le courant admissible donné.",
+    "level": "professionnel",
+    "kind": "QCM",
+    "resource": "normes",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q133",
+    "question": "Deux chutes sur le même parcours valent 1,15 V et 2,30 V pour une référence 230 V. Le total en % est :",
+    "choices": [
+      "1,5 %",
+      "3 %",
+      "0,5 %",
+      "15 %"
+    ],
+    "answer": 0,
+    "why": "Total = 3,45 V ; 100 × 3,45/230 = 1,5 %. La limite applicable reste à documenter.",
+    "level": "professionnel",
+    "kind": "QCM",
+    "resource": "normes",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q134",
+    "question": "Un coffret 3 × 18 modules occupe 45 modules. Le nombre libre est :",
+    "choices": [
+      "9",
+      "18",
+      "45",
+      "54"
+    ],
+    "answer": 0,
+    "why": "Capacité 54 ; libres 54 − 45 = 9 modules. La conformité électrique n’est pas établie.",
+    "level": "professionnel",
+    "kind": "QCM",
+    "resource": "normes",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q135",
+    "question": "Dans un exercice TT, RA = 100 Ω et IΔn = 0,3 A. Le produit RA IΔn vaut :",
+    "choices": [
+      "30 V",
+      "300 V",
+      "0,3 V",
+      "333 V"
+    ],
+    "answer": 0,
+    "why": "100 × 0,3 = 30 V. Comparer à UL explicitement retenue et vérifier les autres conditions.",
+    "level": "professionnel",
+    "kind": "QCM",
+    "resource": "normes",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q136",
+    "question": "Un pouvoir de coupure est inférieur au court-circuit présumé donné. Quelle conclusion est adaptée ?",
+    "choices": [
+      "Association à corriger ou à étudier avec données exactes",
+      "Valider si le calibre est grand",
+      "Ignorer le court-circuit",
+      "Choisir un calibre au hasard"
+    ],
+    "answer": 0,
+    "why": "Le pouvoir de coupure doit être adapté dans le cadre étudié ; éventuelle coordination/filiation à démontrer par documents constructeur.",
+    "level": "professionnel",
+    "kind": "QCM",
+    "resource": "normes",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q137",
+    "question": "Une réserve géométrique atteint la valeur demandée. Qu’est-ce qui reste à vérifier ?",
+    "choices": [
+      "Thermique et caractéristiques de l’ensemble notamment",
+      "Rien",
+      "Seulement le nom",
+      "Uniquement la couleur"
+    ],
+    "answer": 0,
+    "why": "La capacité ne valide ni dissipation, tenue au court-circuit, protection contre les contacts ni connexions.",
+    "level": "professionnel",
+    "kind": "QCM",
+    "resource": "normes",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q138",
+    "question": "Un parcours horizontal mesure 12 m. Peut-on acheter exactement 12 m de câble sans autre donnée ?",
+    "choices": [
+      "Non",
+      "Oui toujours",
+      "Oui sans descentes",
+      "Oui si SVG disponible"
+    ],
+    "answer": 0,
+    "why": "Hauteurs, descentes, raccordements, surplus et conditionnement ne sont pas compris automatiquement.",
+    "level": "professionnel",
+    "kind": "QCM",
+    "resource": "normes",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q139",
+    "question": "Un dispositif différentiel détecte un courant résiduel. Est-il toujours une protection de surcharge intégrée ?",
+    "choices": [
+      "Non",
+      "Oui pour tout interrupteur différentiel",
+      "Oui selon couleur",
+      "Oui si sensibilité 30 mA"
+    ],
+    "answer": 0,
+    "why": "Distinguer interrupteur différentiel et disjoncteur différentiel ; la sensibilité ne prouve pas la protection de surcharge.",
+    "level": "professionnel",
+    "kind": "QCM",
+    "resource": "normes",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null
+  },
+  {
+    "id": "q140",
+    "question": "Une norme IEC et une norme NF portent sur un domaine proche. Peut-on supposer leur équivalence intégrale ?",
+    "choices": [
+      "Non",
+      "Oui sans édition",
+      "Oui par les chiffres seuls",
+      "Oui pour tout chantier"
+    ],
+    "answer": 0,
+    "why": "Éditions, transpositions nationales et domaine applicable doivent être vérifiés ; aucune équivalence intégrale implicite.",
+    "level": "professionnel",
+    "kind": "QCM",
+    "resource": "normes",
+    "theme": "dimensionnement",
+    "answer_mask": null,
+    "diagram": null
+  }
+]

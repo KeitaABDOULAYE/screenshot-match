@@ -18,6 +18,7 @@ import type { Report } from "@/lib/calc/types";
 import { exportReportsPdf, slugify } from "@/lib/pdf";
 import { setPendingCalc } from "@/lib/pending-calc";
 import { installationLines, projectQuery, type Installation } from "@/lib/projects";
+import { ReportPdfButton } from '@/components/report-pdf-button';
 import { seo } from "@/lib/seo";
 import { effectiveWorkflow, PROJECT_STEPS, type Workflow } from "@/lib/project-workflow";
 
@@ -93,7 +94,7 @@ function Page() {
   const lines = installationLines(installation);
   const calcs = project.calculations.map((c) => ({ ...c, report: c.report as unknown as Report }));
   const workflow = effectiveWorkflow(installation.workflow, calcs);
-  const workflowReport: Report = { title: "Avancement et observations du projet", inputs: lines, summary: [{ label: "Étapes déclarées terminées", value: `${workflow.steps.filter(s => s.status === 'Terminée').length} / 10` }], checks: [{ label: "Validation humaine", status: "warn", detail: "Les états sont déclarés par l’utilisateur et ne constituent pas une certification de conformité. Les étapes à corriger doivent être revérifiées." }], steps: PROJECT_STEPS.map((s, i) => ({ title: `${i + 1}. ${s.title}`, formula: workflow.steps[i]!.status, detail: workflow.steps[i]!.notes || "Notes non renseignées." })), hypotheses: ["Documents enregistrés à vérifier dans leurs modules respectifs."], limits: ["Les dessins des schémas et coffrets ne sont pas intégrés au PDF global."], references: ["Notes de projet saisies par l’utilisateur."] };
+  const workflowReport: Report = { title: "Avancement et observations du projet", inputs: lines, summary: [{ label: "Étapes déclarées terminées", value: `${workflow.steps.filter(s => s.status === 'Terminée').length} / 10` }], checks: [{ label: "Validation humaine", status: "warn", detail: "Les états sont déclarés par l’utilisateur et ne constituent pas une certification de conformité. Les étapes à corriger doivent être revérifiées." }], steps: PROJECT_STEPS.map((s, i) => ({ title: `${i + 1}. ${s.title}`, formula: workflow.steps[i]!.status, detail: workflow.steps[i]!.notes || "Notes non renseignées." })), hypotheses: ["Documents enregistrés à vérifier dans leurs modules respectifs."], limits: ["Seuls les dessins capturés dans les rapports enregistrés sont inclus. Rouvrez et mettez à jour les anciens schémas pour ajouter leur vue actuelle."], references: ["Notes de projet saisies par l’utilisateur."] };
 
   return (
     <div>
@@ -103,17 +104,16 @@ function Page() {
       <PageHeader eyebrow="Projet" title={project.name} description={project.description}>
         {isPro ? (
           <>
-            <Button
-              onClick={() => void exportReportsPdf({ filename: `xynergix-${slugify(project.name)}.pdf`, title: project.name, subtitle: project.description, meta: lines, reports: [workflowReport, ...calcs.map((c) => c.report)] }).catch(() => toast.error("L’export PDF a échoué."))}
-            >
-              <FileDown /> Exporter en PDF
-            </Button>
+            <ReportPdfButton label="Préparer le rapport final PDF" options={()=>({filename:`xynergix-${slugify(project.name)}.pdf`,title:project.name,subtitle:project.description,meta:lines,reports:[workflowReport,...calcs.map(c=>c.report)]})}/>
+
             <Button variant="outline" onClick={() => setEditing(!editing)}><Pencil /> Modifier</Button>
           </>
         ) : (
           <Button variant="outline" asChild><Link to="/abonnement"><Crown /> PRO requis pour modifier et exporter</Link></Button>
         )}
       </PageHeader>
+
+      <p className="mb-4 text-sm text-muted-foreground">Le PDF inclut les dessins capturés lors des nouveaux enregistrements ou mises à jour. Pour un ancien document sans dessin, rouvrez son éditeur puis mettez-le à jour ; vos données restent conservées. Préparez le PDF puis téléchargez le fichier prêt.</p>
 
       {editing && (
         <Panel className="mb-5">

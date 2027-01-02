@@ -23,6 +23,7 @@ import { Route as SchemasRouteImport } from './routes/schemas'
 import { Route as SchemasEtoileTriangleRouteImport } from './routes/schemas-etoile-triangle'
 import { Route as SchemasIndustrielsRouteImport } from './routes/schemas-industriels'
 import { Route as SchemasInversionRouteImport } from './routes/schemas-inversion'
+import { Route as SchemasLibresRouteImport } from './routes/schemas-libres'
 import { Route as SchemasVariateurRouteImport } from './routes/schemas-variateur'
 import { Route as AuthenticatedCompteRouteImport } from './routes/_authenticated/compte'
 import { Route as AuthenticatedDevisGenerateurRouteImport } from './routes/_authenticated/devis-generateur'
@@ -112,6 +113,11 @@ const SchemasIndustrielsRoute = SchemasIndustrielsRouteImport.update({
 const SchemasInversionRoute = SchemasInversionRouteImport.update({
   id: '/schemas-inversion',
   path: '/schemas-inversion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchemasLibresRoute = SchemasLibresRouteImport.update({
+  id: '/schemas-libres',
+  path: '/schemas-libres',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SchemasVariateurRoute = SchemasVariateurRouteImport.update({
@@ -241,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/schemas-etoile-triangle': typeof SchemasEtoileTriangleRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
   '/schemas-inversion': typeof SchemasInversionRoute
+  '/schemas-libres': typeof SchemasLibresRoute
   '/schemas-variateur': typeof SchemasVariateurRoute
   '/compte': typeof AuthenticatedCompteRoute
   '/devis-generateur': typeof AuthenticatedDevisGenerateurRoute
@@ -277,6 +284,7 @@ export interface FileRoutesByTo {
   '/schemas-etoile-triangle': typeof SchemasEtoileTriangleRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
   '/schemas-inversion': typeof SchemasInversionRoute
+  '/schemas-libres': typeof SchemasLibresRoute
   '/schemas-variateur': typeof SchemasVariateurRoute
   '/compte': typeof AuthenticatedCompteRoute
   '/devis-generateur': typeof AuthenticatedDevisGenerateurRoute
@@ -315,6 +323,7 @@ export interface FileRoutesById {
   '/schemas-etoile-triangle': typeof SchemasEtoileTriangleRoute
   '/schemas-industriels': typeof SchemasIndustrielsRoute
   '/schemas-inversion': typeof SchemasInversionRoute
+  '/schemas-libres': typeof SchemasLibresRoute
   '/schemas-variateur': typeof SchemasVariateurRoute
   '/_authenticated/compte': typeof AuthenticatedCompteRoute
   '/_authenticated/devis-generateur': typeof AuthenticatedDevisGenerateurRoute
@@ -353,6 +362,7 @@ export interface FileRouteTypes {
     | '/schemas-etoile-triangle'
     | '/schemas-industriels'
     | '/schemas-inversion'
+    | '/schemas-libres'
     | '/schemas-variateur'
     | '/compte'
     | '/devis-generateur'
@@ -389,6 +399,7 @@ export interface FileRouteTypes {
     | '/schemas-etoile-triangle'
     | '/schemas-industriels'
     | '/schemas-inversion'
+    | '/schemas-libres'
     | '/schemas-variateur'
     | '/compte'
     | '/devis-generateur'
@@ -426,6 +437,7 @@ export interface FileRouteTypes {
     | '/schemas-etoile-triangle'
     | '/schemas-industriels'
     | '/schemas-inversion'
+    | '/schemas-libres'
     | '/schemas-variateur'
     | '/_authenticated/compte'
     | '/_authenticated/devis-generateur'
@@ -464,6 +476,7 @@ export interface RootRouteChildren {
   SchemasEtoileTriangleRoute: typeof SchemasEtoileTriangleRoute
   SchemasIndustrielsRoute: typeof SchemasIndustrielsRoute
   SchemasInversionRoute: typeof SchemasInversionRoute
+  SchemasLibresRoute: typeof SchemasLibresRoute
   SchemasVariateurRoute: typeof SchemasVariateurRoute
   DimensionnementBilanPuissanceRoute: typeof DimensionnementBilanPuissanceRoute
   DimensionnementCablesRoute: typeof DimensionnementCablesRoute
@@ -580,6 +593,13 @@ declare module '@tanstack/react-router' {
       path: '/schemas-inversion'
       fullPath: '/schemas-inversion'
       preLoaderRoute: typeof SchemasInversionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schemas-libres': {
+      id: '/schemas-libres'
+      path: '/schemas-libres'
+      fullPath: '/schemas-libres'
+      preLoaderRoute: typeof SchemasLibresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/schemas-variateur': {
@@ -766,6 +786,7 @@ const rootRouteChildren: RootRouteChildren = {
   SchemasEtoileTriangleRoute: SchemasEtoileTriangleRoute,
   SchemasIndustrielsRoute: SchemasIndustrielsRoute,
   SchemasInversionRoute: SchemasInversionRoute,
+  SchemasLibresRoute: SchemasLibresRoute,
   SchemasVariateurRoute: SchemasVariateurRoute,
   DimensionnementBilanPuissanceRoute: DimensionnementBilanPuissanceRoute,
   DimensionnementCablesRoute: DimensionnementCablesRoute,

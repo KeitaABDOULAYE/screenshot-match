@@ -18,9 +18,11 @@ import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
 import { DEFAULT_SCHEMA, schemaDef, schemaDifferentials, removeSchemaDifferential, schemaDrawingColumns, moveSchemaCircuit, type SchemaDifferential, type SchemaCircuit, type SchemaValues } from '@/lib/calc/schema';
 import { RATINGS, SECTION_OPTIONS } from '@/lib/calc/tables';
-import type { Report } from '@/lib/calc/types';
+import type { Report, ReportDrawing } from '@/lib/calc/types';
 import { exportReportsPdf } from '@/lib/pdf';
 import { takePendingCalc, takePendingSchemaDraft, type PendingCalc } from '@/lib/pending-calc';
+import { captureReportDrawings } from '@/lib/report-drawings';
+import { ReportPdfButton } from '@/components/report-pdf-button';
 import { seo } from '@/lib/seo';
 
 export const Route = createFileRoute('/schemas')({
@@ -39,6 +41,8 @@ function Page() {
   const [editing, setEditing] = useState<PendingCalc | null>(null);
   const [generated, setGenerated] = useState(false);
   const svg = useRef<SVGSVGElement>(null);
+  const root=useRef<HTMLDivElement>(null);
+  const [drawings,setDrawings]=useState<ReportDrawing[]>([]);
   const { isPro } = useSubscription();
   const queryClient = useQueryClient();
   useEffect(() => { setReady(true); const draft = takePendingSchemaDraft(); if (draft) { setValues(draft); setGenerated(true); return; } const p = takePendingCalc('schema'); if (p) { setValues(p.inputs as SchemaValues); setEditing(p); } }, []);
@@ -55,7 +59,7 @@ function Page() {
   const update = useMutation({
     mutationFn: async () => {
       if (!isPro || !editing || !report) throw new Error('Accès PRO requis.');
-      const { error } = await supabase.from('calculations').update({ inputs: values as unknown as NonNullable<Json>, report: { ...report, title: editing.title } as unknown as NonNullable<Json> }).eq('id', editing.id).select('id').single();
+      const { error } = await supabase.from('calculations').update({ inputs: values as unknown as NonNullable<Json>, report: { ...report, title: editing.title, drawings:captureReportDrawings(root.current) } as unknown as NonNullable<Json> }).eq('id', editing.id).select('id').single();
       if (error) throw error;
     },
     onSuccess: async () => { await queryClient.invalidateQueries({ queryKey: ['projects'] }); toast.success('Schéma mis à jour.'); },
@@ -66,11 +70,12 @@ function Page() {
     const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg.current)], { type: 'image/svg+xml;charset=utf-8' }));
     const a = document.createElement('a'); a.href = url; a.download = `xynergix-schema-${multi ? 'multifilaire' : 'unifilaire'}.svg`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30_000);
   };
-  return <div className="space-y-5">
+  return <div ref={root} className="space-y-5">
     <PageHeader eyebrow="Schémas · distribution" title="Schémas électriques" description="Une même installation, deux représentations. Renseignez les départs et leurs raccordements ; calibres, sections et choix des appareils restent à vérifier.">
+      <Button variant="outline" asChild><Link to="/schemas-libres">Édition libre des composants</Link></Button>
       <Button variant="outline" asChild><Link to="/coffrets">Vue de face du coffret</Link></Button>
       <Button disabled={!ready || !report} onClick={download}><Download /> Télécharger le schéma</Button>
-      {isPro ? <><Button disabled={!report} variant="outline" onClick={() => setDialog(true)}><Save /> Enregistrer dans un projet</Button><Button variant="outline" disabled={!report} onClick={() => report && void exportReportsPdf({ filename: 'xynergix-schema-rapport.pdf', title: schemaDef.title, reports: [report] }).catch(() => toast.error('L’export PDF a échoué.'))}>Rapport PDF</Button></> : <Button asChild variant="outline"><Link to="/abonnement">Sauvegarde et rapport PDF : PRO</Link></Button>}
+      {isPro ? <><Button disabled={!report} variant="outline" onClick={() => {setDrawings(captureReportDrawings(root.current));setDialog(true);}}><Save /> Enregistrer dans un projet</Button><ReportPdfButton disabled={!report} label="Préparer le rapport et les dessins PDF" options={()=>({filename:'xynergix-schema-rapport.pdf',title:schemaDef.title,reports:report?[{...report,drawings:captureReportDrawings(root.current)}]:[]})}/></> : <Button asChild variant="outline"><Link to="/abonnement">Sauvegarde et rapport PDF : PRO</Link></Button>}
     </PageHeader>
     <Panel><div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]"><div className="min-w-0"><h2 className="font-semibold">Commande et puissance industrielles</h2><p className="mt-1 text-sm text-muted-foreground">Démarrage direct d’un moteur triphasé : arrêt, marche, auto-maintien et raccordements modifiables. Modèle pédagogique à vérifier.</p></div><Button variant="outline" asChild><Link to="/schemas-industriels">Ouvrir le démarrage direct</Link></Button></div></Panel>
     {editing && <Panel><p className="mb-3 text-sm">Modification de <strong>{editing.title}</strong> · {editing.projectName}</p><div className="flex flex-wrap gap-2"><Button disabled={!isPro || !report || update.isPending} onClick={() => update.mutate()}>Mettre à jour</Button><Button variant="outline" asChild><Link to="/projets/$id" params={{ id: editing.projectId }}>Retour au projet</Link></Button></div></Panel>}
@@ -128,6 +133,6 @@ function Page() {
     <SchemaFloorEditor values={values} onChange={setValues}/>
     {report && <SchemaConnections values={values} filter={filter} onChange={setValues} />}
     {report && <ReportView report={report} />}
-    {dialog && report && isPro && <SaveDialog kind="schema" inputs={values} report={report} onClose={() => setDialog(false)} />}
+    {dialog && report && isPro && <SaveDialog kind="schema" inputs={values} report={{...report,drawings}} onClose={() => setDialog(false)} />}
   </div>;
 }

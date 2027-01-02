@@ -4,8 +4,8 @@ describe('Catalogue de cours', () => {
   it('combine catégorie, niveau et recherche pour une même page', () => {
     expect(normalizeCourseFilters({q:'  moteur  ', cat:'industrie',niveau:'Intermédiaire',page:2})).toEqual({q:'moteur',cat:'industrie',niveau:'Intermédiaire',page:2});
   });
-  it('ignore les filtres inconnus sans rendre un niveau payant accessible', () => {
-    expect(normalizeCourseFilters({cat:'inconnu',niveau:'Professionnel',page:-2})).toEqual({q:'',cat:'',niveau:'',page:1});
+  it('reconnaît le niveau professionnel sans accorder un accès au contenu', () => {
+    expect(normalizeCourseFilters({cat:'inconnu',niveau:'Professionnel',page:-2})).toEqual({q:'',cat:'',niveau:'Professionnel',page:1});
   });
   it('borne la recherche et la pagination et conserve six éléments par page', () => {
     expect(normalizeCourseFilters({q:'x'.repeat(200),page:999999}).q).toHaveLength(120);

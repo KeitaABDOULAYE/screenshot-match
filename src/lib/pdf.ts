@@ -11,15 +11,17 @@ function plain(text: string): string {
   return REPLACEMENTS.reduce((t, [re, to]) => t.replace(re, to), text);
 }
 
-const STATUS_LABEL = { ok: "Conforme", warn: "Attention", fail: "Non conforme", info: "Information" } as const;
+const STATUS_LABEL = { ok: "Critère satisfait", warn: "Attention", fail: "Critère non satisfait", info: "Information" } as const;
 
-export async function exportReportsPdf(opts: {
+export interface ReportsPdfOptions {
   filename: string;
   title: string;
   subtitle?: string;
   meta?: ReportLine[];
   reports: Report[];
-}) {
+}
+
+export async function buildReportsPdf(opts: ReportsPdfOptions) {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const W = 210;
@@ -99,7 +101,29 @@ export async function exportReportsPdf(opts: {
 
   y += 6;
   text(DISCLAIMER, 8.5, "normal", 0, [90, 100, 130]);
-  doc.save(opts.filename);
+  for(const r of opts.reports) for(const drawing of r.drawings??[]) {
+    const {drawingPngTiles}=await import('@/lib/report-drawings');
+    const tiles=await drawingPngTiles(drawing);
+    for(let i=0;i<tiles.length;i++) {
+      const tile=tiles[i]!;
+      doc.addPage('a4','landscape');
+      doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(25,32,60);
+      doc.text(doc.splitTextToSize(plain(`${r.title} · ${drawing.title} · planche ${i+1}/${tiles.length}`),270),12,12);
+      doc.setFont('helvetica','normal');doc.setFontSize(8);
+      doc.text(plain(`Dessin déclaré · fenêtre graphique X=${tile.x}, Y=${tile.y} · non validé pour exécution`),12,24);
+      const scale=Math.min(273/tile.width,162/tile.height,0.4);
+      doc.addImage(tile.png,'PNG',12,30,tile.width*scale,tile.height*scale);
+      doc.text(plain('Les croisements ne sont pas des connexions. Notices, raccordements et sécurité à vérifier.'),12,202);
+    }
+  }
+  return doc.output('blob');
+}
+
+export async function exportReportsPdf(opts: ReportsPdfOptions) {
+  const blob=await buildReportsPdf(opts);
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=opts.filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 
 export function slugify(name: string): string {

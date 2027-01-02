@@ -66,7 +66,7 @@ export function ReversingEditor({ values: v, update, wiring, onViewChange }: { v
               <text x={1010} y={717} fill={COLORS.R}>{v.commandType === 'dc' ? '0 V · retour' : 'Retour de source CA'}</text>
             </>}
             <text x={25} y={height - 48}>Arrêt avant changement de sens · verrouillages distincts à vérifier · PE ne traverse aucun contacteur</text>
-            <text x={25} y={height - 25}>Bornes, sections, protections, couplage et compatibilité fabricant à documenter · PDF : rapport sans dessin</text>
+            <text x={25} y={height - 25}>Bornes, sections, protections, couplage et compatibilité fabricant à documenter · PDF : vue actuelle jointe au rapport</text>
           </svg>
         </TransformComponent></div>
       </>}</TransformWrapper>

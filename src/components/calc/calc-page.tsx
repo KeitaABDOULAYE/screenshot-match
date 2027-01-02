@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Crown, FileDown, RotateCcw, Save } from "lucide-react";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { PageHeader, Panel } from "@/components/app-shell";
@@ -13,9 +13,11 @@ import { Label } from "@/components/ui/label";
 import { useAuth, useSubscription } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
-import { CalcError, fmt, type CalcDef, type FieldDef, type Report, type ReportLine } from "@/lib/calc/types";
+import { CalcError, fmt, type CalcDef, type FieldDef, type Report, type ReportDrawing, type ReportLine } from "@/lib/calc/types";
 import { exportReportsPdf, slugify } from "@/lib/pdf";
 import { takePendingCalc, type PendingCalc } from "@/lib/pending-calc";
+import { captureReportDrawings } from '@/lib/report-drawings';
+import { ReportPdfButton } from '@/components/report-pdf-button';
 import { projectsQuery } from "@/lib/projects";
 
 export function NumberInput({ id, value, onChange, step }: { id?: string; value: number; onChange: (n: number) => void; step?: number | undefined }) {
@@ -50,6 +52,8 @@ export function CalcPage<T extends object>({ def, extra, visualization }: { def:
   const [values, setValues] = useState<T>(def.defaults);
   const [editing, setEditing] = useState<PendingCalc | null>(null);
   const [dialog, setDialog] = useState(false);
+  const visualizationRoot = useRef<HTMLDivElement>(null);
+  const [drawings,setDrawings] = useState<ReportDrawing[]>([]);
   const { user } = useAuth();
   const { isPro } = useSubscription();
   const queryClient = useQueryClient();
@@ -79,7 +83,7 @@ export function CalcPage<T extends object>({ def, extra, visualization }: { def:
       if (!editing || !report) return;
       const { error } = await supabase
         .from("calculations")
-        .update({ inputs: values as unknown as NonNullable<Json>, report: { ...report, title: editing.title } as unknown as NonNullable<Json> })
+        .update({ inputs: values as unknown as NonNullable<Json>, report: { ...report, title: editing.title, drawings: captureReportDrawings(visualizationRoot.current) } as unknown as NonNullable<Json> })
         .eq("id", editing.id);
       if (error) throw error;
     },
@@ -113,7 +117,7 @@ export function CalcPage<T extends object>({ def, extra, visualization }: { def:
         </div>
       )}
 
-      {visualization && <div className="mb-6 min-w-0">{visualization(values, update)}</div>}
+      {visualization && <div ref={visualizationRoot} className="mb-6 min-w-0">{visualization(values, update)}</div>}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <Panel className="h-fit">
           <div className="mb-4 flex items-center justify-between">
@@ -155,16 +159,11 @@ export function CalcPage<T extends object>({ def, extra, visualization }: { def:
               <div className="flex flex-wrap gap-2">
                 {isPro ? (
                   <>
-                    <Button size="sm" onClick={() => setDialog(true)}>
+                    <Button size="sm" onClick={() => {setDrawings(captureReportDrawings(visualizationRoot.current));setDialog(true);}}>
                       <Save /> Enregistrer dans un projet
                     </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => void exportReportsPdf({ filename: `xynergix-${slugify(def.title)}.pdf`, title: def.title, reports: [report] })}
-                    >
-                      <FileDown /> Exporter en PDF
-                    </Button>
+                    <ReportPdfButton label="Préparer le rapport et les dessins PDF" options={()=>({filename:`xynergix-${slugify(def.title)}.pdf`,title:def.title,reports:[{...report,drawings:captureReportDrawings(visualizationRoot.current)}]})}/>
+
                   </>
                 ) : (
                   <Button size="sm" variant="outline" asChild>
@@ -186,7 +185,7 @@ export function CalcPage<T extends object>({ def, extra, visualization }: { def:
         </div>
       </div>
 
-      {report && dialog && <SaveDialog report={report} inputs={values} kind={def.kind} onClose={() => setDialog(false)} />}
+      {report && dialog && <SaveDialog report={{...report,drawings}} inputs={values} kind={def.kind} onClose={() => setDialog(false)} />}
     </div>
   );
 }

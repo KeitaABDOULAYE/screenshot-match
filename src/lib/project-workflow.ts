@@ -8,11 +8,11 @@ export const PROJECT_STEPS = [
   { title: 'Bilan de puissance', detail: 'Puissances installées et appelées, coefficients ku/ks et courant d’emploi.', kinds: ['bilan-puissance'] },
   { title: 'Conception de l’installation', detail: 'Organisation des circuits, architecture de distribution et répartition des phases.', kinds: ['schema'] },
   { title: 'Dimensionnement', detail: 'Câbles, protections, chutes de tension, éclairage, moteurs et mise à la terre.', kinds: ['cables', 'protections', 'chute-tension', 'terre', 'eclairage', 'moteurs'] },
-  { title: 'Réalisation des schémas', detail: 'Schémas de distribution, commande/puissance industrielle et implantation des appareils dans les coffrets.', kinds: ['schema', 'schema-industriel', 'schema-inversion', 'schema-etoile-triangle', 'schema-variateur', 'coffret'] },
+  { title: 'Réalisation des schémas', detail: 'Schémas de distribution, commande/puissance industrielle et implantation des appareils dans les coffrets.', kinds: ['schema', 'schema-libre', 'schema-industriel', 'schema-inversion', 'schema-etoile-triangle', 'schema-variateur', 'coffret'] },
   { title: 'Quantitatif et matériel', detail: 'Matériels, câbles, accessoires, quantités et références techniques à vérifier.', kinds: ['devis'] },
   { title: 'Devis', detail: 'Prix fournisseurs, main-d’œuvre, frais et conditions commerciales.', kinds: ['devis'] },
   { title: 'Vérifications finales', detail: 'Relisez les résultats et hypothèses, identifiez les données manquantes et consignez votre vérification humaine.', kinds: ['*'] },
-  { title: 'Rapport final', detail: 'Rassemblez les informations générales, notes, résultats et devis. Les dessins ne sont pas encore inclus dans le PDF global.', kinds: ['*'] },
+  { title: 'Rapport final', detail: 'Rassemblez les informations générales, notes, résultats et devis. Les vues capturées dans les rapports enregistrés sont reprises dans le PDF global.', kinds: ['*'] },
 ] as const;
 export interface WorkflowDocument { id: string; kind: string; updated_at: string }
 export function readWorkflow(raw: unknown): Workflow {

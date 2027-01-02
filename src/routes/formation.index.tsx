@@ -15,7 +15,7 @@ export const Route = createFileRoute('/formation/')({
   validateSearch: z.object({ q: z.string().optional(), cat: z.string().optional(), niveau: z.string().optional(), page: z.number().optional() }),
   loaderDeps: ({ search }) => normalizeCourseFilters(search),
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(coursesQuery(deps)),
-  head: () => seo('Cours et formations', 'Cours gratuits structurés en électricité, dimensionnement et commande moteur, avec exemples, exercices corrigés et quiz.'),
+  head: () => seo('Cours et formations', 'Cours gratuits et aperçus des cours approfondis PRO en électricité, dimensionnement et commande moteur, avec exercices et quiz gratuits.'),
   component: Page, errorComponent: RouteError, notFoundComponent: RouteNotFound,
 });
 function Page() {
@@ -24,7 +24,7 @@ function Page() {
   const { data } = useSuspenseQuery(coursesQuery(filters));
   const search = { q: filters.q || undefined, cat: filters.cat || undefined, niveau: filters.niveau || undefined };
   return <div>
-    <PageHeader eyebrow="Formation · Gratuit" title="Cours et formations" description="Comprendre, pratiquer puis tester ses connaissances. Les cours existants sont conservés et complétés par des exercices corrigés." />
+    <PageHeader eyebrow="Formation · FREE et PRO" title="Cours et formations" description="Comprendre, pratiquer puis tester ses connaissances. Les cours existants sont conservés et complétés par des exercices corrigés." />
     <FormationNav />
     <form className="mb-4 flex flex-wrap gap-2" onSubmit={e => {
       e.preventDefault();
@@ -49,7 +49,7 @@ function Page() {
     <ul className="grid gap-4 sm:grid-cols-2">
       {data.items.map(c => <li key={c.slug}>
         <Link to="/formation/cours/$slug" params={{ slug:c.slug }} className="flex h-full flex-col rounded-xl border bg-card p-5 shadow-card transition-colors hover:border-primary">
-          <span className="flex flex-wrap items-center gap-3 text-xs font-semibold text-cyan-deep"><span className="rounded bg-accent px-2 py-0.5">{c.level}</span><span className="inline-flex items-center gap-1 text-muted-foreground"><Clock className="size-3.5" /> {c.minutes} min</span><span>Gratuit</span></span>
+          <span className="flex flex-wrap items-center gap-3 text-xs font-semibold text-cyan-deep"><span className="rounded bg-accent px-2 py-0.5">{c.level}</span><span className="inline-flex items-center gap-1 text-muted-foreground"><Clock className="size-3.5" /> {c.minutes} min</span><span>{c.access==='PRO'?'Réservé à PRO · aperçu':'Gratuit'}</span></span>
           <h2 className="mt-3 text-lg font-semibold">{c.title}</h2><p className="mt-1 text-sm text-muted-foreground">{c.summary}</p>
           <p className="mt-4 text-xs font-medium text-primary">Exercices corrigés · Quiz associé</p>
         </Link>
@@ -60,6 +60,6 @@ function Page() {
       <span className="text-sm">Page {filters.page}</span>
       {filters.page * COURSE_PAGE_SIZE < data.total && <Button variant="outline" asChild><Link to="/formation" search={{ ...search, page:filters.page+1 }}>Page suivante</Link></Button>}
     </nav>
-    <Panel className="mt-6"><h2 className="flex items-center gap-2 text-lg font-semibold"><Lightbulb className="size-5 text-cyan-deep" /> Conseils pratiques</h2><ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm">{TIPS.map(t => <li key={t}>{t}</li>)}</ul><p className="mt-4 text-sm text-muted-foreground">Formation pédagogique, sans certification ni validation réglementaire. Les contenus avancés et professionnels restent à enrichir.</p></Panel>
+    <Panel className="mt-6"><h2 className="flex items-center gap-2 text-lg font-semibold"><Lightbulb className="size-5 text-cyan-deep" /> Conseils pratiques</h2><ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm">{TIPS.map(t => <li key={t}>{t}</li>)}</ul><p className="mt-4 text-sm text-muted-foreground">Formation pédagogique, sans certification ni validation réglementaire. Les cours approfondis PRO affichent un aperçu public ; tous les quiz restent gratuits et illimités.</p></Panel>
   </div>;
 }

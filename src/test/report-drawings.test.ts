@@ -1,0 +1,9 @@
+import { describe,expect,it } from 'vitest';
+import { captureReportDrawings,drawingTiles,validatedDrawingSvg } from '@/lib/report-drawings';
+describe('dessins des rapports PDF',()=>{
+ it('capture les vues actuelles uniquement, sans les icônes',()=>{const root=document.createElement('div');root.innerHTML='<svg width="24" height="24"></svg><svg role="img" aria-label="Plan fictif" width="1000" height="700"><rect width="10" height="10" /></svg>';expect(captureReportDrawings(root)).toHaveLength(1);expect(captureReportDrawings(root)[0]?.title).toBe('Plan fictif');expect(captureReportDrawings(null)).toEqual([]);});
+ it('découpe sans perte les plans étendus',()=>{const tiles=drawingTiles(2501,1901);expect(tiles).toHaveLength(9);expect(tiles.at(-1)).toEqual({x:2500,y:1900,width:1,height:1});expect(tiles.reduce((n,t)=>n+t.width*t.height,0)).toBe(2501*1901);});
+ it('refuse dimensions absentes, non finies et documents excessifs',()=>{for(const w of [0,-1,NaN,Infinity,12001])expect(()=>drawingTiles(w,700)).toThrow();expect(()=>drawingTiles(12000,16000)).toThrow('trop étendu');});
+ it('refuse contenu actif et média distant dans un instantané enregistré',()=>{for(const raw of ['<svg width="100" height="100"><script>bad</script></svg>','<svg width="100" height="100"><image href="https://example.com/private"/></svg>','<svg width="100" height="100" onload="bad"/>','<svg width="100" height="100"><rect fill="url(https://example.com/a)"/></svg>','<svg width="100" height="100"><foreignObject/></svg>'])expect(()=>validatedDrawingSvg(raw)).toThrow();});
+ it('préserve un SVG autonome et la géométrie du dessin',()=>{const safe=validatedDrawingSvg('<svg width="1000" height="700" viewBox="0 0 1000 700"><polyline points="10,10 100,100" stroke="#176bd1"/></svg>');expect(safe.tiles).toHaveLength(1);expect(safe.svg).toContain('10,10 100,100');expect(safe.width).toBe(1000);});
+});

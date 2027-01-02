@@ -78,6 +78,27 @@
       "when": 1798858409330,
       "tag": "0010_quiz_four_free_difficulty_levels",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798859560796,
+      "tag": "0011_advanced_courses_with_secure_pro_content",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1798859587024,
+      "tag": "0012_pro_course_access_query_once",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798859612865,
+      "tag": "0013_restrict_complete_course_grants",
+      "breakpoints": true
     }
   ]
 }

@@ -3,7 +3,7 @@ export function helpTopicForPath(path: string): string | undefined {
   const p = path.replace(/\/+$/, '') || '/';
   const exact: Record<string, string> = {
     '/': 'bienvenue', '/dimensionnement': 'dimensionnement', '/calculatrices': 'calculatrices',
-    '/schemas': 'schemas', '/coffrets': 'coffrets', '/schemas-industriels': 'demarrage-direct',
+    '/schemas': 'schemas', '/schemas-libres': 'schemas-libres', '/coffrets': 'coffrets', '/schemas-industriels': 'demarrage-direct',
     '/schemas-inversion': 'inversion', '/schemas-etoile-triangle': 'etoile-triangle',
     '/schemas-variateur': 'variateur', '/generateur': 'generateur', '/bibliotheque': 'bibliotheque',
     '/abonnement': 'offre', '/auth': 'connexion', '/reset-password': 'connexion', '/compte': 'connexion',

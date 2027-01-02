@@ -17,6 +17,8 @@ export interface ReportStep {
   detail: string;
 }
 
+export interface ReportDrawing { title: string; svg: string }
+
 /** Résultat normalisé d'un calcul : affiché à l'écran, enregistré dans un projet et exporté en PDF. */
 export interface Report {
   title: string;
@@ -28,6 +30,7 @@ export interface Report {
   hypotheses: string[];
   limits: string[];
   references: string[];
+  drawings?: ReportDrawing[];
 }
 
 export type ReportBody = Omit<Report, "title" | "inputs">;

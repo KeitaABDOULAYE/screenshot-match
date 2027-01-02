@@ -1,3 +1,6 @@
+import { addFreeWire, inspectFreeSchema, freeTerminals, freeSchemaReport, removeFreeDevice, removeFreeTerminal, EMPTY_FREE_SCHEMA, type FreeDevice, type FreeSchemaValues, type FreeWire } from '@/lib/calc/free-schema';
+import { inspectSchemaLayout, planPathLength, type SchemaLayout } from '@/lib/calc/schema-layout';
+import type { SchemaValues } from '@/lib/calc/schema';
 import { describe, expect, it } from "vitest";
 
 import { sizeCable } from "@/lib/calc/cable";
@@ -1188,4 +1191,30 @@ describe('variateur triphasé pédagogique', () => {
     expect(calcMeta('schema-etoile-triangle')?.path).toBe('/schemas-etoile-triangle');
     expect(stepEvidence(5, [{ id: 'drive1', kind: 'schema-variateur', updated_at: '2027-01-02' }])).toBe('drive1:2027-01-02');
   });
+});
+
+describe('édition libre des schémas',()=>{
+  const devices:FreeDevice[]=[{id:'C1',kind:'Alimentation',label:'Source fictive',x:80,y:100,characteristics:'',reference:'Notice fictive',terminals:[{id:'T1',label:'L',conductor:'L1'},{id:'T2',label:'N',conductor:'N'}]},{id:'C2',kind:'Récepteur',label:'Charge fictive',x:500,y:100,characteristics:'',reference:'Notice fictive',terminals:[{id:'T1',label:'L',conductor:'L1'},{id:'T2',label:'N',conductor:'N'}]}];
+  const base:FreeSchemaValues={name:'Exemple',reference:'Plan fictif',devices,wires:[]};
+  const wire:FreeWire={id:'W1',from:'C1:T1',to:'C2:T1',conductor:'L1',label:'Phase',section:'2.5',length:'',reference:'Plan fictif',bends:[]};
+  it('ne crée aucune liaison interne ni jonction aux croisements',()=>{expect(inspectFreeSchema(base).terminals).toHaveLength(4);expect(base.wires).toEqual([]);const v=addFreeWire(addFreeWire(base,wire),{...wire,id:'W2',from:'C1:T2',to:'C2:T2',conductor:'N',bends:[{x:300,y:300}]});expect(v.wires).toHaveLength(2);expect(freeSchemaReport(v).summary[1]?.value).toBe('2');expect(freeSchemaReport(v).hypotheses.join(' ')).toContain('croisements');});
+  it('refuse les rôles incompatibles et ne confond jamais N et PE',()=>{for(const conductor of ['N','PE','commande','L2'] as const)expect(()=>addFreeWire(base,{...wire,conductor})).toThrow('rôles incompatibles');expect(()=>addFreeWire(base,{...wire,from:'C1:T2',conductor:'PE'})).toThrow('rôles incompatibles');});
+  it('refuse borne absente, auto-liaison et doublon inversé',()=>{expect(()=>addFreeWire(base,{...wire,to:'C9:T1'})).toThrow('borne absente');expect(()=>addFreeWire(base,{...wire,to:wire.from})).toThrow('distinctes');expect(()=>addFreeWire(addFreeWire(base,wire),{...wire,id:'W2',from:wire.to,to:wire.from})).toThrow('dupliquée');});
+  it('supprime uniquement les fils incidents sans renuméroter les autres',()=>{const v=addFreeWire(addFreeWire(base,wire),{...wire,id:'W2',from:'C1:T2',to:'C2:T2',conductor:'N'});const removed=removeFreeTerminal(v,'C1','T1');expect(removed.wires.map(w=>w.id)).toEqual(['W2']);expect(removed.devices[0]?.terminals.map(t=>t.id)).toEqual(['T2']);expect(removeFreeDevice(v,'C1').wires).toEqual([]);expect(removeFreeDevice(v,'C1').devices[0]?.id).toBe('C2');expect(v.devices).toHaveLength(2);});
+  it('déplace les blocs et coudes sans modifier la topologie et sans longueur déduite',()=>{const v=addFreeWire(base,wire);const moved={...v,devices:v.devices.map(d=>({...d,x:d.x+20})),wires:v.wires.map(w=>({...w,bends:[{x:300,y:500}]}))};expect(freeTerminals(moved)[0]?.x).toBe(freeTerminals(v)[0]!.x+20);expect(moved.wires.map(w=>[w.from,w.to])).toEqual(v.wires.map(w=>[w.from,w.to]));expect(freeSchemaReport(moved).steps.at(-1)?.detail).toContain('longueur déclarée : non renseignée');});
+  it('contrôle les coordonnées, textes, identifiants et sections sans valeurs implicites',()=>{expect(()=>inspectFreeSchema({...base,devices:[{...devices[0]!,x:NaN}]})).toThrow('position invalide');expect(()=>addFreeWire(base,{...wire,section:'-1'})).toThrow('section positive');expect(()=>inspectFreeSchema({...base,devices:[devices[0]!,devices[0]!]})).toThrow('dupliqués');expect(inspectFreeSchema(EMPTY_FREE_SCHEMA).issues).toContain('Ajoutez des composants et leurs bornes explicites.');});
+  it('inclut le schéma libre dans les projets et leurs dépendances',()=>{expect(calcMeta('schema-libre')?.path).toBe('/schemas-libres');expect(stepEvidence(5,[{id:'libre',kind:'schema-libre',updated_at:'2027-01-02'}])).toBe('libre:2027-01-02');});
+});
+
+describe('implantation multizones et cheminements',()=>{
+  const floor={...EMPTY_SCHEMA_FLOOR,name:'Plan fictif',reference:'Exemple',width:'10',depth:'6',points:[{id:'P1',circuitId:'Q1',label:'Origine fictive',x:'1',y:'1',zoneId:'Z1'},{id:'P2',circuitId:'Q1',label:'Récepteur fictif',x:'4',y:'5'}]};
+  const layout:SchemaLayout={zones:[{id:'Z1',name:'Local fictif',reference:'Plan exemple',x:'0',y:'0',width:'5',depth:'6'}],walls:[{id:'M1',label:'Cloison fictive',reference:'Plan exemple',from:{x:'3',y:'0'},to:{x:'3',y:'6'}}],routes:[{id:'R1',circuitId:'Q1',fromPoint:'P1',toPoint:'P2',label:'Parcours fictif',reference:'Plan exemple',via:[]}]};
+  const value={...DEFAULT_SCHEMA,floor,layout};
+  const inspect=(v:SchemaValues)=>inspectSchemaLayout(v,inspectSchemaFloor(v).points);
+  it('conserve les anciens plans sans zones et sans modifier leur topologie',()=>{expect(inspect({...DEFAULT_SCHEMA,floor})).toEqual({zones:[],walls:[],routes:[],issues:['P1 : zone absente ou invalide.']});expect(inspect(DEFAULT_SCHEMA)).toEqual({zones:[],walls:[],routes:[],issues:[]});expect(schemaTopology(value).wires).toEqual(schemaTopology(DEFAULT_SCHEMA).wires);});
+  it('calcule uniquement la longueur horizontale entre positions documentées',()=>{expect(planPathLength([{x:1,y:1},{x:4,y:5}])).toBe(5);expect(inspect(value).routes[0]?.length).toBe(5);expect(inspect({...value,layout:{...layout,routes:[{...layout.routes[0]!,via:[{x:'1',y:'5'}]}]}}).routes[0]?.length).toBe(7);expect(schemaReport(value).steps.find(s=>s.title==='Cheminement R1 · Q1')?.detail).toContain('pas une quantité d’achat');});
+  it('signale les rencontres de murs y compris contact et superposition',()=>{expect(inspect(value).issues).toContain('R1 : rencontre M1 ; passage, percement ou contournement à étudier.');const v={...value,layout:{...layout,walls:[{...layout.walls[0]!,from:{x:'1',y:'1'},to:{x:'4',y:'5'}}]}};expect(inspect(v).routes[0]?.crossings).toEqual(['M1']);});
+  it('signale les zones superposées, absentes et points hors de leur zone',()=>{expect(inspect({...value,layout:{...layout,zones:[layout.zones[0]!,{...layout.zones[0]!,id:'Z2',x:'1'}]}}).issues).toContain('Z1 / Z2 : zones superposées.');expect(inspect({...value,layout:{...layout,zones:[]}}).issues).toContain('P1 : zone absente ou invalide.');expect(inspect({...value,floor:{...floor,points:[{...floor.points[0]!,x:'9'},floor.points[1]!]}}).issues).toContain('P1 : point hors de sa zone Z1.');});
+  it('ne conserve pas de longueur pour points absents, mauvais départ ou coordonnées hors plan',()=>{for(const route of [{...layout.routes[0]!,toPoint:'P9'},{...layout.routes[0]!,circuitId:'Q2'},{...layout.routes[0]!,via:[{x:'11',y:'2'}]}])expect(inspect({...value,layout:{...layout,routes:[route]}}).routes).toEqual([]);expect(inspect({...value,floor:{...floor,points:[floor.points[0]!]}}).routes).toEqual([]);});
+  it('refuse doublons, trop de données et points non finis',()=>{expect(()=>inspect({...value,layout:{...layout,zones:[layout.zones[0]!,layout.zones[0]!]}})).toThrow('dupliqués');expect(()=>planPathLength([{x:0,y:0},{x:NaN,y:1}])).toThrow('finies');expect(()=>inspect({...value,layout:{...layout,routes:Array.from({length:61},()=>layout.routes[0]!)}})).toThrow('maximum');});
 });

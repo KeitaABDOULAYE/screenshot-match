@@ -1,0 +1,1 @@
+ALTER POLICY "Active PRO can read published complete courses" ON public.course_content_pro USING ((SELECT public.is_pro((SELECT auth.uid()))) AND EXISTS (SELECT 1 FROM public.course_library c WHERE c.slug=course_content_pro.slug AND c.published AND c.access='PRO'));

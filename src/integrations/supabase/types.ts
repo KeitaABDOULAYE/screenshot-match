@@ -59,8 +59,33 @@ export type Database = {
           },
         ]
       }
+      course_content_pro: {
+        Row: {
+          content: NonNullable<Json>
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: NonNullable<Json>
+          slug: string
+        }
+        Update: {
+          content?: NonNullable<Json>
+          slug?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_content_pro_slug_fkey"
+            columns: ["slug"]
+            isOneToOne: true
+            referencedRelation: "course_library"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
       course_library: {
         Row: {
+          access: string
           category: string
           content: NonNullable<Json>
           level: string
@@ -73,6 +98,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          access?: string
           category: string
           content: NonNullable<Json>
           level: string
@@ -84,6 +110,7 @@ export type Database = {
           title: string
         }
         Update: {
+          access?: string
           category?: string
           content?: NonNullable<Json>
           level?: string

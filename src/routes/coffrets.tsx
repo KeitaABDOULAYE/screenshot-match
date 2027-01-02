@@ -15,9 +15,11 @@ import { useSubscription } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
 import { autoArrange, coffretDef, EMPTY_COFFRET, inspectCoffret, type CoffretValues, type DinDevice } from "@/lib/calc/coffret";
-import { CalcError, type Report } from "@/lib/calc/types";
+import { CalcError, type Report, type ReportDrawing } from "@/lib/calc/types";
 import { exportReportsPdf } from "@/lib/pdf";
 import { takePendingCalc, takePendingCoffretDraft, type PendingCalc } from "@/lib/pending-calc";
+import { captureReportDrawings } from '@/lib/report-drawings';
+import { ReportPdfButton } from '@/components/report-pdf-button';
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/coffrets")({
@@ -33,6 +35,8 @@ function Page() {
   const [hydrated, setHydrated] = useState(false);
   const [generated, setGenerated] = useState(false);
   const svg = useRef<SVGSVGElement>(null);
+  const root=useRef<HTMLDivElement>(null);
+  const [drawings,setDrawings]=useState<ReportDrawing[]>([]);
   const { isPro } = useSubscription();
   const queryClient = useQueryClient();
 
@@ -53,7 +57,7 @@ function Page() {
   const updateSaved = useMutation({
     mutationFn: async () => {
       if (!editing || !report || !isPro) throw new Error("Accès PRO requis.");
-      const { data, error } = await supabase.from("calculations").update({ inputs: values as unknown as NonNullable<Json>, report: { ...report, title: editing.title } as unknown as NonNullable<Json> }).eq("id", editing.id).select("id").single();
+      const { data, error } = await supabase.from("calculations").update({ inputs: values as unknown as NonNullable<Json>, report: { ...report, title: editing.title, drawings:captureReportDrawings(root.current) } as unknown as NonNullable<Json> }).eq("id", editing.id).select("id").single();
       if (error) throw error;
       return data;
     },
@@ -79,13 +83,13 @@ function Page() {
   const geometricIssues = report ? inspectCoffret(values).issues : [];
 
   return (
-    <div className="space-y-5">
+    <div ref={root} className="space-y-5">
       <Link to="/schemas" className="text-sm font-medium text-primary hover:underline">← Schémas électriques</Link>
       <PageHeader eyebrow="Schémas · implantation" title="Vue de face du coffret" description="Renseignez les largeurs depuis les notices, placez les appareils et contrôlez l’espace disponible. Aucun appareil ni raccordement n’est ajouté automatiquement.">
         <Button disabled={!hydrated || !report} variant="outline" onClick={download}><Download /> Exporter l’image SVG</Button>
         {isPro ? <>
-          <Button disabled={!report} onClick={() => setDialog(true)}><Save /> Enregistrer dans un projet</Button>
-          <Button variant="outline" disabled={!report} onClick={() => report && void exportReportsPdf({ filename: "xynergix-coffret-implantation.pdf", title: "Rapport d’implantation du coffret", reports: [report] }).catch(() => toast.error("L’export PDF a échoué."))}>Rapport PDF</Button>
+          <Button disabled={!report} onClick={() => {setDrawings(captureReportDrawings(root.current));setDialog(true);}}><Save /> Enregistrer dans un projet</Button>
+          <ReportPdfButton disabled={!report} label="Préparer le rapport et le dessin PDF" options={()=>({filename:"xynergix-coffret-implantation.pdf",title:"Rapport d’implantation du coffret",reports:report?[{...report,drawings:captureReportDrawings(root.current)}]:[]})}/>
         </> : <Button asChild variant="outline"><Link to="/abonnement">Sauvegarde et rapport PDF : PRO</Link></Button>}
       </PageHeader>
       {editing && <Panel><div className="flex flex-wrap items-center gap-3"><p className="text-sm">Modification de <strong>{editing.title}</strong> · {editing.projectName}</p><Button disabled={!isPro || !report || updateSaved.isPending} onClick={() => updateSaved.mutate()}>Mettre à jour</Button><Button asChild variant="outline"><Link to="/projets/$id" params={{ id: editing.projectId }}>Retour au projet</Link></Button></div></Panel>}
@@ -153,7 +157,7 @@ function Page() {
         </li>)}</ul>
       </Panel>
       {report ? <ReportView report={report} /> : <p role="alert" className="rounded border border-destructive bg-danger-soft p-4 text-destructive">{error}</p>}
-      {dialog && report && isPro && <SaveDialog kind="coffret" report={report} inputs={values} onClose={() => setDialog(false)} />}
+      {dialog && report && isPro && <SaveDialog kind="coffret" report={{...report,drawings}} inputs={values} onClose={() => setDialog(false)} />}
     </div>
   );
 }
