@@ -6,7 +6,9 @@
   "migrations": [],
   "tests": {
     "files": 25,
-    "passed": 393
+    "passed": 393,
+    "executedAt": "2027-01-02T04:29:46Z",
+    "rerunDuringDocumentCorrection": false
   },
   "tables": {
     "projects": {
@@ -45,12 +47,32 @@
     "Compte disponible sans PRO actif",
     "Aucun test d’écriture métier",
     "Pas de scan sécurité profond disponible",
-    "Réglages fournisseurs de connexion non vérifiés"
+    "Réglages fournisseurs de connexion non vérifiés",
+    "Décompte total des comptes d’authentification non établi",
+    "Empreintes des catalogues relevées seulement au départ",
+    "Historique des migrations Cloud non consulté",
+    "Revue indépendante limitée au dernier diff"
   ],
   "accessDecision": {
     "drawing2d": "FREE",
     "view3d": "FREE",
     "planPersistence": "PRO",
-    "agenda": "FREE_AUTHENTICATED"
+    "agenda": "FREE_AUTHENTICATED",
+    "existingProjectReadAfterProExpiry": "Conserver la lecture propriétaire actuelle"
+  },
+  "reportRevision": 2,
+  "status": "Bilan corrigé, développement non approuvé",
+  "comparisonCoverage": {
+    "beforeAfterFingerprints": [
+      "projects",
+      "calculations",
+      "quiz_attempts"
+    ],
+    "initialFingerprintsOnly": [
+      "course_library",
+      "material_library",
+      "standards_library",
+      "quiz_questions"
+    ]
   }
 }

@@ -2,11 +2,13 @@
 
 ## Deuxième évolution — audit préalable
 - [x] Lire les neuf pages du nouveau document ; mémoriser les contraintes sans modifier les modules existants.
-- [x] Auditer architecture, pages, éditeurs, Cloud/RLS, comptes, FREE/PRO, échanges et PDF ; bilan dans .lovable/reviews/deuxieme-evolution-audit.md.
-- [x] Établir l’état de référence : 393 tests réussis, parcours publics et connectés, téléphone et empreintes des données inchangées.
+- [x] Inventorier architecture, pages et éditeurs, lire Cloud/RLS et effectuer une revue ciblée ; ce préalable n’est pas une validation exhaustive de l’application.
+- [x] Établir l’état de référence de l’audit initial : 393 tests réussis, parcours ciblés et cours sur téléphone ; empreintes projets/calculs/tentatives identiques avant/après, catalogues relevés au départ seulement.
+- [x] Corriger le bilan : erreurs de qualification, sauvegarde d’implantation existante, défauts sourcés, matrice des fonctions manquantes, limites de tests et préservation des lectures existantes après expiration PRO.
 - [x] Accès choisis : dessin 2D et 3D gratuits, sauvegarde/reprise des plans PRO, agenda gratuit avec compte ; anciens droits inchangés.
 - [ ] Validation du bilan préalable par le propriétaire avant les modifications applicatives.
 - [ ] Vérifications réelles d’écriture/reprise/export PRO : attendent un compte autorisé avec accès PRO actif.
+- [ ] Vérification exhaustive de sécurité et d’authentification hébergée : attend les résultats de scan profond et des parcours dédiés autorisés.
 - La séquence de réalisation et les dix modules sont décrits dans le bilan ; aucun nouveau module livré pendant l’audit.
 
 ## Lots de clôture réalisés et vérifiés
