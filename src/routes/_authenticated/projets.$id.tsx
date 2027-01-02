@@ -17,6 +17,7 @@ import type { Report } from "@/lib/calc/types";
 import { exportReportsPdf, slugify } from "@/lib/pdf";
 import { setPendingCalc } from "@/lib/pending-calc";
 import { installationLines, projectQuery, type Installation } from "@/lib/projects";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/_authenticated/projets/$id")({
   loader: async ({ context, params }) => {
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/_authenticated/projets/$id")({
     const project = await context.queryClient.ensureQueryData(projectQuery(params.id));
     if (!project) throw notFound();
   },
-  head: () => ({ meta: [{ title: "Projet — XYNERGIX CI" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [...seo("Projet", "Retrouvez les calculs, schémas et devis de votre projet électrique.").meta, { name: "robots", content: "noindex" }] }),
   component: Page,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
@@ -120,6 +121,13 @@ function Page() {
         )}
       </Panel>
 
+      <Panel className="mb-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0"><h2 className="font-semibold">Quantitatif et devis</h2><p className="mt-1 text-sm text-muted-foreground">Articles, quantités, prix fournisseurs, main-d’œuvre et frais. Aucun prix ajouté automatiquement.</p></div>
+          <Button variant="outline" asChild><Link to="/projets/$id/devis" params={{ id }}>{isPro ? "Ouvrir le devis" : "Devis : accès PRO"}</Link></Button>
+        </div>
+      </Panel>
+
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-semibold">Calculs enregistrés ({calcs.length})</h2>
         <Button variant="outline" size="sm" asChild><Link to="/dimensionnement"><Plus /> Ajouter un calcul</Link></Button>
@@ -139,6 +147,7 @@ function Page() {
                 </summary>
                 <div className="border-t p-4">
                   <div className="mb-4 flex flex-wrap gap-2">
+                    {isPro && c.kind === "devis" && <Button size="sm" variant="outline" asChild><Link to="/projets/$id/devis" params={{ id }}>Rouvrir le devis</Link></Button>}
                     {isPro && meta && (
                       <Button
                         size="sm"

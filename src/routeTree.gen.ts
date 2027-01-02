@@ -34,6 +34,7 @@ import { Route as FormationQuizRouteImport } from './routes/formation.quiz'
 import { Route as AuthenticatedProjetsIndexRouteImport } from './routes/_authenticated/projets.index'
 import { Route as AuthenticatedProjetsIdRouteImport } from './routes/_authenticated/projets.$id'
 import { Route as FormationCoursSlugRouteImport } from './routes/formation.cours.$slug'
+import { Route as AuthenticatedProjetsIdDevisRouteImport } from './routes/_authenticated/projets.$id_.devis'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -164,6 +165,12 @@ const FormationCoursSlugRoute = FormationCoursSlugRouteImport.update({
   path: '/formation/cours/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedProjetsIdDevisRoute =
+  AuthenticatedProjetsIdDevisRouteImport.update({
+    id: '/projets/$id_/devis',
+    path: '/projets/$id/devis',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -190,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/projets/$id': typeof AuthenticatedProjetsIdRoute
   '/formation/cours/$slug': typeof FormationCoursSlugRoute
   '/projets/': typeof AuthenticatedProjetsIndexRoute
+  '/projets/$id/devis': typeof AuthenticatedProjetsIdDevisRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -216,6 +224,7 @@ export interface FileRoutesByTo {
   '/projets/$id': typeof AuthenticatedProjetsIdRoute
   '/formation/cours/$slug': typeof FormationCoursSlugRoute
   '/projets': typeof AuthenticatedProjetsIndexRoute
+  '/projets/$id/devis': typeof AuthenticatedProjetsIdDevisRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -244,6 +253,7 @@ export interface FileRoutesById {
   '/_authenticated/projets/$id': typeof AuthenticatedProjetsIdRoute
   '/formation/cours/$slug': typeof FormationCoursSlugRoute
   '/_authenticated/projets/': typeof AuthenticatedProjetsIndexRoute
+  '/_authenticated/projets/$id_/devis': typeof AuthenticatedProjetsIdDevisRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -272,6 +282,7 @@ export interface FileRouteTypes {
     | '/projets/$id'
     | '/formation/cours/$slug'
     | '/projets/'
+    | '/projets/$id/devis'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -298,6 +309,7 @@ export interface FileRouteTypes {
     | '/projets/$id'
     | '/formation/cours/$slug'
     | '/projets'
+    | '/projets/$id/devis'
   id:
     | '__root__'
     | '/'
@@ -325,6 +337,7 @@ export interface FileRouteTypes {
     | '/_authenticated/projets/$id'
     | '/formation/cours/$slug'
     | '/_authenticated/projets/'
+    | '/_authenticated/projets/$id_/devis'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -529,6 +542,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FormationCoursSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/projets/$id_/devis': {
+      id: '/_authenticated/projets/$id_/devis'
+      path: '/projets/$id/devis'
+      fullPath: '/projets/$id/devis'
+      preLoaderRoute: typeof AuthenticatedProjetsIdDevisRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -536,12 +556,14 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCompteRoute: typeof AuthenticatedCompteRoute
   AuthenticatedProjetsIdRoute: typeof AuthenticatedProjetsIdRoute
   AuthenticatedProjetsIndexRoute: typeof AuthenticatedProjetsIndexRoute
+  AuthenticatedProjetsIdDevisRoute: typeof AuthenticatedProjetsIdDevisRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCompteRoute: AuthenticatedCompteRoute,
   AuthenticatedProjetsIdRoute: AuthenticatedProjetsIdRoute,
   AuthenticatedProjetsIndexRoute: AuthenticatedProjetsIndexRoute,
+  AuthenticatedProjetsIdDevisRoute: AuthenticatedProjetsIdDevisRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

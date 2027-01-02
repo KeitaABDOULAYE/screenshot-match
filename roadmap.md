@@ -4,6 +4,9 @@
 - [x] Lot schémas : distribution unifilaire/multifilaire, raccordements L/N/PE, repères et caractéristiques, réorganisation, export SVG et affichage mobile vérifiés à l’écran ; 23 tests passent.
 - [ ] Schémas : sauvegarde/réouverture et rapport PDF intégrés aux projets existants, vérification en attente d’un compte PRO actif. Le rapport PDF contient les caractéristiques et raccordements, pas le dessin.
 - [ ] Schémas suivants : édition libre des composants et connexions, plusieurs différentiels, commande/puissance industrielle, développé, câblage, implantation.
-- [ ] Lots suivants : projets/devis ; générateur et bibliothèques ; aide, cours et quiz FREE/PRO, selon les priorités du document.
+- [x] Lot devis : éditeur de quantitatif, quantités/prix, main-d’œuvre, frais, observations, totaux, brouillon incomplet et export PDF. 28 tests réussis ; écran/PDF/mobile vérifiés avec données isolées et réponses Cloud simulées, sans écriture réelle ni changement d’abonnement. Accès FREE vérifié avec la session réelle.
+- [ ] Sauvegarde/récupération du devis en Lovable Cloud : intégrée aux projets ; contrôle réel en attente d’un compte PRO actif, sans prolongation artificielle.
+- [ ] Projets : enrichir l’identification, modèles et parcours des 10 étapes, progression, dépendances et résultats obsolètes.
+- [ ] Lots suivants : générateur et bibliothèques ; aide, cours et quiz FREE/PRO, selon les priorités du document.
 - [ ] Documentation fabricant : références et largeurs à fournir par l’utilisateur, aucune donnée constructeur inventée.
 - [ ] Paiements Wave / Orange Money, version installable et hors connexion : hors du lot actuel.

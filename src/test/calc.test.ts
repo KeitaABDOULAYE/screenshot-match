@@ -9,6 +9,7 @@ import { powerBalance } from "@/lib/calc/power-balance";
 import { fuseK3, selectProtection } from "@/lib/calc/protection";
 import { tempFactor } from "@/lib/calc/tables";
 import { DEFAULT_SCHEMA, schemaTopology } from "@/lib/calc/schema";
+import { EMPTY_QUOTE, quoteTotals } from "@/lib/calc/devis";
 import { voltageDrop } from "@/lib/calc/voltage-drop";
 import { isProActive, PRO_PRICE_FCFA, TRIAL_DAYS } from "@/lib/plan";
 
@@ -156,5 +157,33 @@ describe("raccordements des schémas", () => {
     const reversed = { ...DEFAULT_SCHEMA, circuits: [...DEFAULT_SCHEMA.circuits].reverse() };
     expect(schemaTopology(reversed).wires).toHaveLength(schemaTopology(DEFAULT_SCHEMA).wires.length);
     expect(() => schemaTopology({ ...DEFAULT_SCHEMA, circuits: [DEFAULT_SCHEMA.circuits[0]!, DEFAULT_SCHEMA.circuits[0]!] })).toThrow('dupliqués');
+  });
+});
+
+describe("devis modifiables", () => {
+  const line = { id: 'article1', designation: 'Câble', unit: 'm', quantity: 12.5, unitPrice: 1200 };
+  it("additionne les quantités × prix, la main-d’œuvre et les frais", () => {
+    expect(quoteTotals({ ...EMPTY_QUOTE, lines: [line], labor: 5000, fees: 1000 })).toMatchObject({ amounts: [15000], material: 15000, total: 21000, complete: true });
+  });
+  it("actualise le total après modification et suppression d’un article", () => {
+    const v = { ...EMPTY_QUOTE, labor: 0, fees: 0, lines: [line, { ...line, id: 'article2', quantity: 2, unitPrice: 300 }] };
+    expect(quoteTotals(v).total).toBe(15600);
+    expect(quoteTotals({ ...v, lines: [{ ...line, quantity: 3, unitPrice: 500 }] }).total).toBe(1500);
+  });
+  it("distingue les prix absents des valeurs nulles saisies explicitement", () => {
+    const incomplete = quoteTotals({ ...EMPTY_QUOTE, lines: [{ ...line, unitPrice: null }] });
+    expect(incomplete.complete).toBe(false);
+    expect(incomplete.amounts).toEqual([null]);
+    expect(incomplete.missing).toContain('Prix de la ligne 1');
+    expect(quoteTotals({ ...EMPTY_QUOTE, lines: [{ ...line, unitPrice: 0 }], labor: 0, fees: 0 }).complete).toBe(true);
+  });
+  it("arrondit à un franc par ligne et par forfait avant addition", () => {
+    expect(quoteTotals({ ...EMPTY_QUOTE, lines: [{ ...line, quantity: 1.5, unitPrice: 3 }], labor: 1.5, fees: 0.4 }).total).toBe(7);
+  });
+  it("refuse les quantités invalides, les montants négatifs et les identifiants dupliqués", () => {
+    expect(() => quoteTotals({ ...EMPTY_QUOTE, lines: [{ ...line, quantity: 0 }] })).toThrow('quantité');
+    expect(() => quoteTotals({ ...EMPTY_QUOTE, lines: [{ ...line, unitPrice: -1 }] })).toThrow('montant');
+    expect(() => quoteTotals({ ...EMPTY_QUOTE, lines: [line, line] })).toThrow('uniques');
+    expect(() => quoteTotals({ ...EMPTY_QUOTE, labor: NaN })).toThrow('montant');
   });
 });
